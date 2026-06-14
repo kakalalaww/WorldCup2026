@@ -7,6 +7,7 @@
       "Bash(pip *)",
       "Bash(echo *)",
       "Bash(mkdir *)",
+      "Bash(git *)",
       "Read(*)",
       "Write(data/*.json)",
       "Write(data/*.csv)",
@@ -25,7 +26,6 @@
     ],
     "deny": [
       "Bash(rm *)",
-      "Bash(git push *)",
       "Bash(curl *malware*)",
       "Write(/etc/*)",
       "Write(/home/*)",
