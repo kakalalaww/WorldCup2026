@@ -1,0 +1,98 @@
+{
+  "description": "World Cup 2026 中国体育彩票竞彩足球分析 — Claude Code 项目配置",
+  "version": "1.0",
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(pip *)",
+      "Bash(echo *)",
+      "Bash(mkdir *)",
+      "Read(*)",
+      "Write(data/*.json)",
+      "Write(data/*.csv)",
+      "Write(*.md)",
+      "Write(*.html)",
+      "Write(reports/*)",
+      "Edit(data/*.json)",
+      "Edit(src/**)",
+      "Edit(main.py)",
+      "Edit(requirements.txt)",
+      "Edit(CLAUDE.md)",
+      "Glob(*)",
+      "Grep(*)",
+      "WebFetch(*)",
+      "WebSearch(*)"
+    ],
+    "deny": [
+      "Bash(rm *)",
+      "Bash(git push *)",
+      "Bash(curl *malware*)",
+      "Write(/etc/*)",
+      "Write(/home/*)",
+      "Write(/root/*)"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "env": {
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONPATH": "${workspaceFolder}/src",
+    "LANG": "zh_CN.UTF-8"
+  },
+  "model": "claude-opus-4-8",
+  "hooks": {
+    "PreToolUse": [],
+    "PostToolUse": [
+      {
+        "matcher": "settle_bet|\\.settle\\(|bankroll\\.json",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import sys; sys.path.insert(0,'src'); from bankroll import Bankroll; b=Bankroll(); print(f'  💰 Bankroll: ¥{b.current_capital:,.0f} | DD: {b.current_drawdown:.1%} | Mode: {b.drawdown_mode}')\"",
+            "timeout": 10000
+          }
+        ]
+      }
+    ]
+  },
+  "startup": {
+    "showBankroll": true,
+    "autoLoadData": true
+  },
+  "bettingAgent": {
+    "name": "世界杯竞彩分析Agent",
+    "description": "2026 FIFA World Cup betting analysis agent for China Sports Lottery (中国体育彩票竞彩足球)",
+    "currency": "CNY",
+    "totalBudget": 2000,
+    "riskProfile": "aggressive",
+    "defaultKellyFraction": 0.25,
+    "maxDailyExposure": 0.18,
+    "preferredMarkets": [
+      "1X2",
+      "over_under_2.5",
+      "asian_handicap"
+    ],
+    "analysisLanguage": "zh-CN",
+    "confidenceTiers": {
+      "high": {
+        "minEdge": 0.1,
+        "emoji": "🟢",
+        "maxBetPct": 0.08
+      },
+      "medium": {
+        "minEdge": 0.05,
+        "emoji": "🟡",
+        "maxBetPct": 0.05
+      },
+      "low": {
+        "minEdge": 0.02,
+        "emoji": "🟠",
+        "maxBetPct": 0.03
+      }
+    }
+  },
+  "notifications": {
+    "onDrawdownThreshold": true,
+    "onValueFound": true,
+    "onSettlementDue": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "description": "WorldCup2026 betting workflow workspace settings",
+  "risk_profile": "aggressive",
+  "total_budget": 2000,
+  "currency": "CNY",
+  "updated_at": "2026-06-14T00:00:00+08:00",
+  "notes": "Default style switched to aggressive; CLI can override with --risk-profile conservative|balanced|aggressive."
+}

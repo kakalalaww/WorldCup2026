@@ -1,0 +1,8 @@
+[shell_environment_policy]
+inherit = "core"
+
+[shell_environment_policy.set]
+PYTHONIOENCODING = "utf-8"
+PYTHONPATH = "${workspaceFolder}/src"
+LANG = "zh_CN.UTF-8"
+WORLDCUP_RISK_PROFILE = "aggressive"

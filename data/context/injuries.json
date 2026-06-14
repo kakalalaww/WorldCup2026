@@ -1,0 +1,12 @@
+{
+  "Brazil": [
+    {
+      "player": "Neymar Jr",
+      "team": "Brazil",
+      "position": "FWD",
+      "status": "doubtful",
+      "importance": 0.95,
+      "description": "Ankle sprain"
+    }
+  ]
+}

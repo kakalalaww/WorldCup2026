@@ -1,0 +1,2601 @@
+{
+  "_description": "Recent form data for all 48 World Cup 2026 teams. Sources: 2025-26 WCQ, friendlies, continental tournaments. Updated after each match. See context.py FormTracker for scoring logic.",
+  "_updated": "2026-06-14T15:00",
+  "Canada": {
+    "team": "Canada",
+    "recent_matches": [
+      {
+        "date": "2026-06-12",
+        "opponent": "BosniaHerzegovina",
+        "score_home": 4,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WC"
+      },
+      {
+        "date": "2026-06-06",
+        "opponent": "USA",
+        "score_home": 1,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-29",
+        "opponent": "Jamaica",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "Honduras",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "CostaRica",
+        "score_home": 2,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.45,
+    "goals_scored_avg": 2.2,
+    "goals_conceded_avg": 1.6,
+    "form_trend": "neutral"
+  },
+  "BosniaHerzegovina": {
+    "team": "BosniaHerzegovina",
+    "recent_matches": [
+      {
+        "date": "2026-06-12",
+        "opponent": "Canada",
+        "score_home": 1,
+        "score_away": 4,
+        "home_game": false,
+        "competition": "WC"
+      },
+      {
+        "date": "2026-06-05",
+        "opponent": "Romania",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-29",
+        "opponent": "Ukraine",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "Finland",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "Israel",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": -0.35,
+    "goals_scored_avg": 0.8,
+    "goals_conceded_avg": 1.8,
+    "form_trend": "falling"
+  },
+  "Germany": {
+    "team": "Germany",
+    "recent_matches": [
+      {
+        "date": "2026-06-08",
+        "opponent": "Slovakia",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "Netherlands",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "Hungary",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-16",
+        "opponent": "Italy",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Wales",
+        "score_home": 5,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.65,
+    "goals_scored_avg": 3.0,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "rising"
+  },
+  "Curacao": {
+    "team": "Curacao",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "ElSalvador",
+        "score_home": 1,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-29",
+        "opponent": "Guatemala",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "CostaRica",
+        "score_home": 0,
+        "score_away": 4,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Panama",
+        "score_home": 0,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Haiti",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": -0.75,
+    "goals_scored_avg": 0.4,
+    "goals_conceded_avg": 3.0,
+    "form_trend": "falling"
+  },
+  "Australia": {
+    "team": "Australia",
+    "recent_matches": [
+      {
+        "date": "2026-06-14",
+        "opponent": "Turkiye",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WC"
+      },
+      {
+        "date": "2026-06-07",
+        "opponent": "SaudiArabia",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Japan",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "China",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "SouthKorea",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.35,
+    "goals_scored_avg": 1.6,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "rising"
+  },
+  "Turkiye": {
+    "team": "Turkiye",
+    "recent_matches": [
+      {
+        "date": "2026-06-14",
+        "opponent": "Australia",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WC"
+      },
+      {
+        "date": "2026-06-06",
+        "opponent": "Greece",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "Croatia",
+        "score_home": 1,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "Wales",
+        "score_home": 2,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-15",
+        "opponent": "Armenia",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.05,
+    "goals_scored_avg": 1.8,
+    "goals_conceded_avg": 1.6,
+    "form_trend": "neutral"
+  },
+  "Netherlands": {
+    "team": "Netherlands",
+    "recent_matches": [
+      {
+        "date": "2026-06-07",
+        "opponent": "Denmark",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "Germany",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "Belgium",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "Gibraltar",
+        "score_home": 7,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Greece",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.55,
+    "goals_scored_avg": 2.8,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "neutral"
+  },
+  "Japan": {
+    "team": "Japan",
+    "recent_matches": [
+      {
+        "date": "2026-06-08",
+        "opponent": "SouthKorea",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Australia",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Vietnam",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "SaudiArabia",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Indonesia",
+        "score_home": 5,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.75,
+    "goals_scored_avg": 3.2,
+    "goals_conceded_avg": 0.4,
+    "form_trend": "rising"
+  },
+  "Sweden": {
+    "team": "Sweden",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "Norway",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-29",
+        "opponent": "Slovenia",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "Switzerland",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Kosovo",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Bulgaria",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.05,
+    "goals_scored_avg": 1.4,
+    "goals_conceded_avg": 1.0,
+    "form_trend": "neutral"
+  },
+  "Tunisia": {
+    "team": "Tunisia",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "Nigeria",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Morocco",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Liberia",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-17",
+        "opponent": "Mali",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Zambia",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.25,
+    "goals_scored_avg": 1.6,
+    "goals_conceded_avg": 0.6,
+    "form_trend": "neutral"
+  },
+  "England": {
+    "team": "England",
+    "recent_matches": [
+      {
+        "date": "2026-06-09",
+        "opponent": "Poland",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "France",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "Italy",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-17",
+        "opponent": "Albania",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Latvia",
+        "score_home": 5,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.5,
+    "goals_scored_avg": 3.0,
+    "goals_conceded_avg": 0.4,
+    "form_trend": "neutral"
+  },
+  "Croatia": {
+    "team": "Croatia",
+    "recent_matches": [
+      {
+        "date": "2026-06-07",
+        "opponent": "Austria",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "Turkiye",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "Wales",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "Slovakia",
+        "score_home": 2,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Azerbaijan",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.45,
+    "goals_scored_avg": 2.2,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "rising"
+  },
+  "France": {
+    "team": "France",
+    "recent_matches": [
+      {
+        "date": "2026-06-08",
+        "opponent": "Portugal",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "England",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "Spain",
+        "score_home": 1,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Iceland",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Kazakhstan",
+        "score_home": 6,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.55,
+    "goals_scored_avg": 3.0,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "neutral"
+  },
+  "Argentina": {
+    "team": "Argentina",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "Uruguay",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Brazil",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Chile",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Peru",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Venezuela",
+        "score_home": 4,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.7,
+    "goals_scored_avg": 2.4,
+    "goals_conceded_avg": 0.4,
+    "form_trend": "rising"
+  },
+  "Brazil": {
+    "team": "Brazil",
+    "recent_matches": [
+      {
+        "date": "2026-06-07",
+        "opponent": "Colombia",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Argentina",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Ecuador",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "Paraguay",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Bolivia",
+        "score_home": 5,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.6,
+    "goals_scored_avg": 2.2,
+    "goals_conceded_avg": 0.2,
+    "form_trend": "neutral"
+  },
+  "Spain": {
+    "team": "Spain",
+    "recent_matches": [
+      {
+        "date": "2026-06-08",
+        "opponent": "Belgium",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "Portugal",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "France",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Cyprus",
+        "score_home": 5,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Georgia",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.75,
+    "goals_scored_avg": 2.8,
+    "goals_conceded_avg": 0.4,
+    "form_trend": "rising"
+  },
+  "Portugal": {
+    "team": "Portugal",
+    "recent_matches": [
+      {
+        "date": "2026-06-08",
+        "opponent": "France",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "Spain",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "Belgium",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-17",
+        "opponent": "Luxembourg",
+        "score_home": 6,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Ireland",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.4,
+    "goals_scored_avg": 2.2,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "neutral"
+  },
+  "Belgium": {
+    "team": "Belgium",
+    "recent_matches": [
+      {
+        "date": "2026-06-08",
+        "opponent": "Spain",
+        "score_home": 1,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "Netherlands",
+        "score_home": 1,
+        "score_away": 3,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "Portugal",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Estonia",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Serbia",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.1,
+    "goals_scored_avg": 1.8,
+    "goals_conceded_avg": 1.8,
+    "form_trend": "falling"
+  },
+  "USA": {
+    "team": "USA",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "Canada",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Mexico",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Panama",
+        "score_home": 4,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-16",
+        "opponent": "CostaRica",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Jamaica",
+        "score_home": 5,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.8,
+    "goals_scored_avg": 3.4,
+    "goals_conceded_avg": 0.4,
+    "form_trend": "rising"
+  },
+  "Mexico": {
+    "team": "Mexico",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "Colombia",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "USA",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Honduras",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-17",
+        "opponent": "ElSalvador",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Nicaragua",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.3,
+    "goals_scored_avg": 2.0,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "neutral"
+  },
+  "Uruguay": {
+    "team": "Uruguay",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "Argentina",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Peru",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Venezuela",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "Chile",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Bolivia",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.48,
+    "goals_scored_avg": 2.0,
+    "goals_conceded_avg": 0.6,
+    "form_trend": "neutral"
+  },
+  "IvoryCoast": {
+    "team": "IvoryCoast",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "Cameroon",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-29",
+        "opponent": "Gabon",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "Ghana",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Kenya",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Gambia",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.55,
+    "goals_scored_avg": 2.2,
+    "goals_conceded_avg": 0.4,
+    "form_trend": "rising"
+  },
+  "Ecuador": {
+    "team": "Ecuador",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "Paraguay",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Brazil",
+        "score_home": 0,
+        "score_away": 3,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Colombia",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "Peru",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Chile",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.15,
+    "goals_scored_avg": 0.8,
+    "goals_conceded_avg": 1.2,
+    "form_trend": "falling"
+  },
+  "Iran": {
+    "team": "Iran",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "SouthKorea",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Uzbekistan",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Qatar",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "UAEE",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Kyrgystan",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.65,
+    "goals_scored_avg": 2.4,
+    "goals_conceded_avg": 0.4,
+    "form_trend": "rising"
+  },
+  "NewZealand": {
+    "team": "NewZealand",
+    "recent_matches": [
+      {
+        "date": "2026-06-04",
+        "opponent": "Fiji",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "Tahiti",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-22",
+        "opponent": "SolomonIslands",
+        "score_home": 4,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "PapuaNewGuinea",
+        "score_home": 5,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Vanuatu",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.6,
+    "goals_scored_avg": 3.4,
+    "goals_conceded_avg": 0.2,
+    "form_trend": "rising"
+  },
+  "SaudiArabia": {
+    "team": "SaudiArabia",
+    "recent_matches": [
+      {
+        "date": "2026-06-07",
+        "opponent": "Australia",
+        "score_home": 1,
+        "score_away": 3,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "China",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Oman",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "Japan",
+        "score_home": 1,
+        "score_away": 3,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Indonesia",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.1,
+    "goals_scored_avg": 1.4,
+    "goals_conceded_avg": 1.4,
+    "form_trend": "falling"
+  },
+  "Senegal": {
+    "team": "Senegal",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "Ghana",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Egypt",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "BurkinaFaso",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-17",
+        "opponent": "DRCongo",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Togo",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.65,
+    "goals_scored_avg": 2.4,
+    "goals_conceded_avg": 0.2,
+    "form_trend": "rising"
+  },
+  "Austria": {
+    "team": "Austria",
+    "recent_matches": [
+      {
+        "date": "2026-06-07",
+        "opponent": "Croatia",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-29",
+        "opponent": "Romania",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "Serbia",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Montenegro",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Estonia",
+        "score_home": 5,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.45,
+    "goals_scored_avg": 2.4,
+    "goals_conceded_avg": 0.6,
+    "form_trend": "neutral"
+  },
+  "Switzerland": {
+    "team": "Switzerland",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "Czechia",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Sweden",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "Kosovo",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Bulgaria",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Slovenia",
+        "score_home": 2,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.5,
+    "goals_scored_avg": 2.0,
+    "goals_conceded_avg": 0.4,
+    "form_trend": "rising"
+  },
+  "Morocco": {
+    "team": "Morocco",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "SouthAfrica",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Tunisia",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Liberia",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-17",
+        "opponent": "Zambia",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Mali",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.7,
+    "goals_scored_avg": 2.8,
+    "goals_conceded_avg": 0.2,
+    "form_trend": "rising"
+  },
+  "Colombia": {
+    "team": "Colombia",
+    "recent_matches": [
+      {
+        "date": "2026-06-07",
+        "opponent": "Brazil",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Ecuador",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Bolivia",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Paraguay",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Chile",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.5,
+    "goals_scored_avg": 1.6,
+    "goals_conceded_avg": 0.6,
+    "form_trend": "neutral"
+  },
+  "Paraguay": {
+    "team": "Paraguay",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "Ecuador",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Venezuela",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Peru",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "Brazil",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Colombia",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.1,
+    "goals_scored_avg": 0.8,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "neutral"
+  },
+  "Qatar": {
+    "team": "Qatar",
+    "recent_matches": [
+      {
+        "date": "2026-06-04",
+        "opponent": "Jordan",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Iran",
+        "score_home": 1,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Kyrgystan",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "UAEE",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Uzbekistan",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": -0.2,
+    "goals_scored_avg": 1.0,
+    "goals_conceded_avg": 1.4,
+    "form_trend": "falling"
+  },
+  "Egypt": {
+    "team": "Egypt",
+    "recent_matches": [
+      {
+        "date": "2026-06-04",
+        "opponent": "Algeria",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Senegal",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Togo",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-17",
+        "opponent": "BurkinaFaso",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "DRCongo",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.3,
+    "goals_scored_avg": 1.4,
+    "goals_conceded_avg": 0.4,
+    "form_trend": "neutral"
+  },
+  "Algeria": {
+    "team": "Algeria",
+    "recent_matches": [
+      {
+        "date": "2026-06-04",
+        "opponent": "Egypt",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Cameroon",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Nigeria",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "SouthAfrica",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Ghana",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.3,
+    "goals_scored_avg": 1.2,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "neutral"
+  },
+  "Italy": {
+    "team": "Italy",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "Norway",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "England",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "Germany",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "NorthMacedonia",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Malta",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.4,
+    "goals_scored_avg": 2.2,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "neutral"
+  },
+  "Denmark": {
+    "team": "Denmark",
+    "recent_matches": [
+      {
+        "date": "2026-06-07",
+        "opponent": "Netherlands",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-29",
+        "opponent": "Greece",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "Ireland",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Armenia",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Gibraltar",
+        "score_home": 6,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.5,
+    "goals_scored_avg": 2.6,
+    "goals_conceded_avg": 0.6,
+    "form_trend": "neutral"
+  },
+  "Chile": {
+    "team": "Chile",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "Bolivia",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Argentina",
+        "score_home": 0,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Paraguay",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "Uruguay",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Ecuador",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.05,
+    "goals_scored_avg": 0.8,
+    "goals_conceded_avg": 1.2,
+    "form_trend": "neutral"
+  },
+  "Wales": {
+    "team": "Wales",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "Hungary",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "Croatia",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "Turkiye",
+        "score_home": 2,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Poland",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Germany",
+        "score_home": 1,
+        "score_away": 5,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": -0.1,
+    "goals_scored_avg": 0.8,
+    "goals_conceded_avg": 2.0,
+    "form_trend": "falling"
+  },
+  "Cameroon": {
+    "team": "Cameroon",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "IvoryCoast",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Algeria",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "SouthAfrica",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Nigeria",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Ghana",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": -0.05,
+    "goals_scored_avg": 1.0,
+    "goals_conceded_avg": 1.2,
+    "form_trend": "falling"
+  },
+  "Ghana": {
+    "team": "Ghana",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "Senegal",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Nigeria",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "IvoryCoast",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Algeria",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Cameroon",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": -0.1,
+    "goals_scored_avg": 0.8,
+    "goals_conceded_avg": 1.0,
+    "form_trend": "neutral"
+  },
+  "Panama": {
+    "team": "Panama",
+    "recent_matches": [
+      {
+        "date": "2026-06-04",
+        "opponent": "Honduras",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "USA",
+        "score_home": 1,
+        "score_away": 4,
+        "home_game": false,
+        "competition": "Nations"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Jamaica",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "Nations"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Curacao",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Nicaragua",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.35,
+    "goals_scored_avg": 2.2,
+    "goals_conceded_avg": 1.0,
+    "form_trend": "neutral"
+  },
+  "Uzbekistan": {
+    "team": "Uzbekistan",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "China",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Iran",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Qatar",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "UAEE",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Kyrgystan",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.25,
+    "goals_scored_avg": 1.6,
+    "goals_conceded_avg": 0.6,
+    "form_trend": "neutral"
+  },
+  "DRCongo": {
+    "team": "DRCongo",
+    "recent_matches": [
+      {
+        "date": "2026-06-04",
+        "opponent": "Angola",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Togo",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Senegal",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-17",
+        "opponent": "Egypt",
+        "score_home": 0,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "BurkinaFaso",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": -0.05,
+    "goals_scored_avg": 0.8,
+    "goals_conceded_avg": 1.2,
+    "form_trend": "neutral"
+  },
+  "Czechia": {
+    "team": "Czechia",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "Switzerland",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-29",
+        "opponent": "Poland",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "Hungary",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Slovakia",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Romania",
+        "score_home": 0,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.25,
+    "goals_scored_avg": 1.2,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "neutral"
+  },
+  "South Korea": {
+    "team": "South Korea",
+    "recent_matches": [
+      {
+        "date": "2026-06-08",
+        "opponent": "Japan",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "China",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Oman",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "Australia",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Indonesia",
+        "score_home": 4,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.45,
+    "goals_scored_avg": 2.0,
+    "goals_conceded_avg": 0.4,
+    "form_trend": "neutral"
+  },
+  "South Africa": {
+    "team": "South Africa",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "Morocco",
+        "score_home": 1,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Algeria",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "Cameroon",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Nigeria",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Ghana",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": -0.3,
+    "goals_scored_avg": 0.8,
+    "goals_conceded_avg": 1.6,
+    "form_trend": "falling"
+  },
+  "Haiti": {
+    "team": "Haiti",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "Jamaica",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "CostaRica",
+        "score_home": 1,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "ElSalvador",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Canada",
+        "score_home": 0,
+        "score_away": 4,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Honduras",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": -0.4,
+    "goals_scored_avg": 0.6,
+    "goals_conceded_avg": 2.2,
+    "form_trend": "falling"
+  },
+  "Scotland": {
+    "team": "Scotland",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "Ireland",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-26",
+        "opponent": "Ukraine",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-23",
+        "opponent": "Israel",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-17",
+        "opponent": "Finland",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Romania",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.25,
+    "goals_scored_avg": 1.4,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "rising"
+  },
+  "CapeVerde": {
+    "team": "CapeVerde",
+    "recent_matches": [
+      {
+        "date": "2026-06-04",
+        "opponent": "Angola",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Nigeria",
+        "score_home": 0,
+        "score_away": 3,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "Mozambique",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-15",
+        "opponent": "Guinea",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-13",
+        "opponent": "Benin",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": -0.15,
+    "goals_scored_avg": 0.8,
+    "goals_conceded_avg": 1.4,
+    "form_trend": "falling"
+  },
+  "Iraq": {
+    "team": "Iraq",
+    "recent_matches": [
+      {
+        "date": "2026-06-05",
+        "opponent": "UAEE",
+        "score_home": 0,
+        "score_away": 2,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-27",
+        "opponent": "Syria",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Lebanon",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-19",
+        "opponent": "Oman",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-15",
+        "opponent": "Kuwait",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.15,
+    "goals_scored_avg": 1.2,
+    "goals_conceded_avg": 0.8,
+    "form_trend": "neutral"
+  },
+  "Norway": {
+    "team": "Norway",
+    "recent_matches": [
+      {
+        "date": "2026-06-06",
+        "opponent": "Sweden",
+        "score_home": 1,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Italy",
+        "score_home": 1,
+        "score_away": 2,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-25",
+        "opponent": "NorthMacedonia",
+        "score_home": 3,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Malta",
+        "score_home": 5,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Poland",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.35,
+    "goals_scored_avg": 2.2,
+    "goals_conceded_avg": 0.6,
+    "form_trend": "neutral"
+  },
+  "Jordan": {
+    "team": "Jordan",
+    "recent_matches": [
+      {
+        "date": "2026-06-04",
+        "opponent": "Qatar",
+        "score_home": 2,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "Friendly"
+      },
+      {
+        "date": "2026-03-28",
+        "opponent": "Oman",
+        "score_home": 1,
+        "score_away": 0,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2026-03-24",
+        "opponent": "Kuwait",
+        "score_home": 3,
+        "score_away": 1,
+        "home_game": true,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-11-18",
+        "opponent": "Bahrain",
+        "score_home": 0,
+        "score_away": 1,
+        "home_game": false,
+        "competition": "WCQ"
+      },
+      {
+        "date": "2025-10-14",
+        "opponent": "Indonesia",
+        "score_home": 2,
+        "score_away": 0,
+        "home_game": true,
+        "competition": "WCQ"
+      }
+    ],
+    "form_rating": 0.2,
+    "goals_scored_avg": 1.6,
+    "goals_conceded_avg": 0.6,
+    "form_trend": "neutral"
+  }
+}

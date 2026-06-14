@@ -1,0 +1,26 @@
+{
+  "matches": [
+    {"date": "2026-06-11", "time": "20:00 CST", "group": "A", "home": "Mexico", "away": "South Africa", "odds": {"home": 1.34, "draw": 3.92, "away": 7.85}, "venue": "Mexico City"},
+    {"date": "2026-06-12", "time": "02:00 CST", "group": "A", "home": "South Korea", "away": "Czechia", "odds": {"home": 2.43, "draw": 2.84, "away": 2.74}, "venue": "Guadalajara"},
+    {"date": "2026-06-12", "time": "20:00 CST", "group": "B", "home": "Canada", "away": "BosniaHerzegovina", "odds": {"home": 1.59, "draw": 3.38, "away": 4.90}, "venue": "Toronto"},
+    {"date": "2026-06-13", "time": "02:00 CST", "group": "D", "home": "USA", "away": "Paraguay", "odds": {"home": 1.87, "draw": 3.02, "away": 3.80}, "venue": "Los Angeles"},
+    {"date": "2026-06-13", "time": "20:00 CST", "group": "B", "home": "Qatar", "away": "Switzerland", "odds": {"home": 1.98, "draw": 3.85, "away": 2.74}, "venue": "Vancouver"},
+    {"date": "2026-06-13", "time": "23:00 CST", "group": "C", "home": "Brazil", "away": "Morocco", "odds": {"home": 1.53, "draw": 3.50, "away": 5.25}, "venue": "New York/New Jersey"},
+    {"date": "2026-06-14", "time": "02:00 CST", "group": "C", "home": "Haiti", "away": "Scotland", "odds": {"home": 7.65, "draw": 4.25, "away": 1.31}, "venue": "Philadelphia"},
+    {"date": "2026-06-14", "time": "20:00 CST", "group": "E", "home": "Germany", "away": "Curacao", "odds": {"home": 1.94, "draw": 4.60, "away": 2.52}, "venue": "Houston"},
+    {"date": "2026-06-14", "time": "23:00 CST", "group": "F", "home": "Netherlands", "away": "Japan", "odds": {"home": 1.72, "draw": 3.30, "away": 4.10}, "venue": "Dallas"},
+    {"date": "2026-06-15", "time": "02:00 CST", "group": "E", "home": "IvoryCoast", "away": "Ecuador", "odds": {"home": 3.40, "draw": 2.95, "away": 2.05}, "venue": "San Francisco"},
+    {"date": "2026-06-15", "time": "20:00 CST", "group": "F", "home": "Sweden", "away": "Tunisia", "odds": {"home": 1.63, "draw": 3.25, "away": 4.90}, "venue": "Kansas City"},
+    {"date": "2026-06-15", "time": "23:00 CST", "group": "G", "home": "Belgium", "away": "Egypt", "odds": {"home": 1.46, "draw": 3.65, "away": 5.85}, "venue": "Atlanta"},
+    {"date": "2026-06-16", "time": "02:00 CST", "group": "G", "home": "Iran", "away": "NewZealand", "odds": {"home": 1.39, "draw": 3.85, "away": 7.00}, "venue": "Miami"},
+    {"date": "2026-06-16", "time": "20:00 CST", "group": "H", "home": "Spain", "away": "CapeVerde", "odds": {"home": 1.10, "draw": 6.50, "away": 15.00}, "venue": "Atlanta"},
+    {"date": "2026-06-16", "time": "23:00 CST", "group": "H", "home": "SaudiArabia", "away": "Uruguay", "odds": {"home": 6.80, "draw": 4.10, "away": 1.36}, "venue": "Boston"},
+    {"date": "2026-06-17", "time": "02:00 CST", "group": "I", "home": "France", "away": "Senegal", "odds": {"home": 1.38, "draw": 3.90, "away": 6.75}, "venue": "New York/New Jersey"},
+    {"date": "2026-06-17", "time": "20:00 CST", "group": "I", "home": "Iraq", "away": "Norway", "odds": {"home": 8.50, "draw": 4.60, "away": 1.27}, "venue": "Philadelphia"},
+    {"date": "2026-06-17", "time": "23:00 CST", "group": "J", "home": "Argentina", "away": "Algeria", "odds": {"home": 1.28, "draw": 4.25, "away": 8.90}, "venue": "Kansas City"},
+    {"date": "2026-06-18", "time": "02:00 CST", "group": "K", "home": "Portugal", "away": "DRCongo", "odds": {"home": 1.14, "draw": 5.70, "away": 13.00}, "venue": "Houston"},
+    {"date": "2026-06-18", "time": "20:00 CST", "group": "K", "home": "Uzbekistan", "away": "Colombia", "odds": {"home": 7.00, "draw": 4.00, "away": 1.37}, "venue": "Monterrey"},
+    {"date": "2026-06-18", "time": "23:00 CST", "group": "L", "home": "England", "away": "Croatia", "odds": {"home": 1.55, "draw": 3.40, "away": 5.25}, "venue": "Dallas"},
+    {"date": "2026-06-19", "time": "02:00 CST", "group": "L", "home": "Ghana", "away": "Panama", "odds": {"home": 1.62, "draw": 3.35, "away": 4.80}, "venue": "Toronto"}
+  ]
+}

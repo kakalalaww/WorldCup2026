@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "settle_bet|\\.settle\\(|bankroll\\.json",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import sys; sys.path.insert(0,'src'); from bankroll import Bankroll; b=Bankroll(); print(f'  💰 Bankroll: ¥{b.current_capital:,.0f} | DD: {b.current_drawdown:.1%} | Mode: {b.drawdown_mode}')\"",
+            "timeout": 10000
+          }
+        ]
+      }
+    ]
+  }
+}

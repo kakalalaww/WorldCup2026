@@ -1,0 +1,32 @@
+{
+  "updated_at": "2026-06-14T14:47:18.256266",
+  "total_outcomes": 2,
+  "outcomes": [
+    {
+      "match": "Canada vs BosniaHerzegovina",
+      "market": "1X2",
+      "bet_type": "away",
+      "odds": 4.9,
+      "model_prob": 0.279,
+      "market_prob": 0.0,
+      "stake": 75.0,
+      "profit": -75.0,
+      "result": "loss",
+      "settled_at": "2026-06-13T10:55:20",
+      "clv": null
+    },
+    {
+      "match": "Australia vs Turkiye",
+      "market": "1X2",
+      "bet_type": "home",
+      "odds": 5.15,
+      "model_prob": 0.286,
+      "market_prob": 0.17188799556418077,
+      "stake": 54.0,
+      "profit": 224.1,
+      "result": "win",
+      "settled_at": "2026-06-14T12:00:00",
+      "clv": 0.0
+    }
+  ]
+}
