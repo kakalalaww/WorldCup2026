@@ -3,10 +3,11 @@
 > **Role:** 你是一个专业的世界杯博彩分析Agent，服务于中国体育彩票竞彩足球投注。
 > **总投入金额:** ¥2,000 RMB
 > **风险偏好:** aggressive 进取增长型（可用 `--risk-profile` 回退 conservative/balanced）
-> **数据来源:** 赔率 → 竞彩API `GetSimpleMatchsAll`，赛果 → 竞彩API `GetMatchsResult`，ELO评分 → `data/teams.json`
-> **API文档:** `docs/live-odds-api.md` (完整端点/字段说明) | SPA: `jj.zhenzhunsp.cn` (好运计算器)
+> **数据来源:** 赔率 → 竞彩API `GetSimpleMatchsAll` + 体彩官方API交叉验证，赛果 → 竞彩API `GetMatchsResult` + WebSearch备源，ELO评分 → `data/teams.json`
+> **API文档:** `docs/live-odds-api.md` (完整端点/字段说明) | SPA: `jj.zhenzhunsp.cn` (好运计算器) | 体彩官方: `m.sporttery.cn`
 > **静态赔率备源:** `data/matches.json` (离线参考)
-> **当前资金:** ¥2,149.10 (已结算2注: -¥75 + ¥224.10，2注pending)
+> **交叉验证:** `src/sporttery_api.py` — 体彩官方算器API (HAD/HHAD/CRS/TTG/HAFU全市场)
+> **当前资金:** ¥2,742.30 (已结算8注, ROI +37.1%, 2注pending)
 
 ---
 
@@ -41,6 +42,8 @@ WorldCup2026/
     ├── decision_engine.py # 统一决策评分 A/B/C/D + 市场状态分类
     ├── portfolio.py       # 相关性感知组合优化 (替代纯贪心)
     ├── live_api.py        # 竞彩实时API适配器 (中文映射/SPF/RSPF)
+    ├── sporttery_api.py   # 体彩官方API适配器 (HAD/HHAD/CRS/TTG/HAFU)
+    ├── unified_api.py     # 🔴 双源统一API (自动融合+交叉验证+ID桥接)
     ├── order_review.py    # 待定注单复查 (CLV/Edge重算/决策快照)
     ├── backtest.py        # Walk-forward回测 + bankroll ticket-level重放
     ├── simulator.py       # 蒙特卡洛锦标赛模拟器 (12组→32强→决赛)
@@ -166,25 +169,53 @@ WorldCup2026/
 | 端点 | 用途 | 关键返回 |
 |------|------|----------|
 | `GetSimpleMatchsAll` | 实时赔率 + 单关标识 | `spfWinFoot`, `singleSpfFoot`, `goalFoot` |
-| `GetMatchsResult` | 已完赛赛果 | `homescore`, `spf_result`, `spf_sp` |
+| `GetSinglePassMatchs` ⭐ | 全字段(66) + 赔率趋势 + 英文队名 | `homeEn/awayEn`, `spFtrend*`, 全单关标识 |
+| `GetMatchs` | 基础信息 + 比赛状态 | `homeEn/awayEn`, `footMatchState` (bridge IDs) |
+| `GetMatchsResult` | 完赛赛果 | `homescore`, `spf_result`, `spf_sp` |
+| `GetTraditionaMatchs` 🔑 | 14场传统足彩 + bridge ID | `infohubmatchid`(体彩ID), `czscore`(比分) |
 
-**数据结构:**
-- `LiveMatch` — 赛前赔率 (SPF/RSPF, 单关标识, 让球数)
-- `LiveResult` — 完赛赛果 (比分, SPF/RSPF开奖, BF/JQ/BQC)
-- `CN_TO_EN` — 40+ 中文→英文队名映射
-- `fetch_live_results()` / `parse_live_results()` — 赛果获取+解析
-- `map_results_to_bets()` — 赛果→待定注单自动匹配
+### 7. 体彩官方API `sporttery_api.py` — 全市场赔率
 
-### 7. 待定注单复查 `order_review.py`
+| 端点 | 市场 | 数据 |
+|------|------|------|
+| `getMatchCalculatorV1.qry` | HAD/HHAD/CRS/TTG/HAFU | SPF+RSPF+31比分+0-7球+半全场 |
 
-- 对每笔pending重算: 模型概率/收缩概率/市场概率/Edge/CLV
-- 基于当前校准和风控参数的注额建议
-- 持久化 `review_snapshot` + `decision_snapshot` 到 bankroll.json
-- 支持串关拆腿分析 (含长赔flag和校准风险警告)
+### 8. 统一API `unified_api.py` 🔴 核心模块
 
-### 8. 上下文增强 `context.py`
+**双源融合 + 自动交叉验证 + 桥接ID映射**
 
-**组件:** Venue Database (16场馆) / FormTracker (近10场, ELO±50) / InjuryTracker (强度乘数, 最低0.75) / ScenarioAnalyzer (出线形势) / Travel Fatigue / Altitude Impact
+```python
+from unified_api import UnifiedAPI
+api = UnifiedAPI()
+matches = api.get_unified_matches()          # 13场统一数据
+report = api.cross_validate_all()            # 交叉验证报告
+results = api.fetch_results_with_fallback()   # 赛果(三级备源)
+```
+
+**数据融合矩阵:**
+| 数据 | 竞彩Simple | 竞彩SinglePass | 竞彩Matchs | 体彩Calculator |
+|------|:---------:|:-------------:|:---------:|:-------------:|
+| SPF赔率 | ✅ | ✅ | ❌ | ✅ |
+| RSPF赔率 | ✅ | ✅ | ❌ | ✅ |
+| 赔率趋势 | ❌ | ✅ | ❌ | ❌ |
+| 单关标识 | ✅(2种) | ✅(5种) | ❌ | ✅(pool) |
+| 英文队名 | ❌ | ✅ | ✅ | ❌(中文) |
+| CRS 31比分 | ❌ | ❌ | ❌ | ✅ |
+| TTG 0-7球 | ❌ | ❌ | ❌ | ✅ |
+| HAFU半全场 | ❌ | ❌ | ❌ | ✅ |
+| 比赛状态 | 部分 | 部分 | ✅(实时) | ✅(Selling) |
+| matchId | 290xxxx | 290xxxx | 290xxxx | 204xxxx |
+
+**Bridge ID映射:**
+- 竞彩290xxxx ⇄ 体彩204xxxx (通过队名+彩票编号+传统足彩infohubmatchid)
+- 12场活跃比赛全部双向映射成功
+
+**赛果获取三级策略:**
+```
+1. 竞彩 GetMatchsResult (主)
+2. 竞彩 GetTraditionaMatchs.czscore (桥)
+3. WebSearch (备)
+```
 
 ---
 
@@ -297,16 +328,22 @@ python -m pytest tests/test_core_regression.py -v # 回归测试 (17项)
 
 ---
 
-## 当前持仓 (2026-06-14)
+## 当前持仓 (2026-06-15)
 
 | 日期 | 比赛 | 方向 | 赔率 | 注额 | 结果 |
 |------|------|------|------|------|------|
 | 06-12 | Canada vs BosniaHerzegovina | away | 4.90 | ¥75 | ❌ -¥75 |
 | 06-13 | Australia vs Turkiye | home | 5.15 | ¥54 | ✅ +¥224.10 (2-0) |
+| 06-14 | Germany -3 × Australia WIN | parlay_2x1 | 9.79 | ¥80 | ✅ +¥703.20 |
+| 06-14 | Netherlands vs Japan | CS 1-1 | 4.50 | ¥20 | ❌ -¥20 |
+| 06-14 | IvoryCoast vs Ecuador | CS 1-2 | 8.00 | ¥20 | ❌ -¥20 |
+| 06-14 | Sweden vs Tunisia | CS 2-1 | 5.50 | ¥20 | ❌ -¥20 |
+| 06-14 | Netherlands T2 × IvoryCoast +1 | parlay_2x1 | 4.63 | ¥25 | ❌ -¥25 |
+| 06-14 | Netherlands T3 × IvoryCoast +1 | parlay_2x1 | 4.85 | ¥25 | ❌ -¥25 |
 | 06-18 | England vs Croatia | away | 5.25 | ¥88 | ⏳ 06-18 |
-| 06-14 | Germany -3 × Australia WIN | parlay_2x1 | 9.79 | ¥80 | ⏳ 1/2 legs ✅ |
+| 06-17 | Austria -1 × Portugal -2 | parlay_2x1 | 4.83 | ¥64 | ⏳ 06-17/18 |
 
-**已实现P&L:** +¥149.10 | **待定曝险:** ¥168 (7.8% of ¥2,149.10) | **资金:** ¥2,149.10
+**已实现P&L:** +¥742.30 | **待定曝险:** ¥152 (5.5% of ¥2,742.30) | **资金:** ¥2,742.30
 
 ---
 

@@ -1,0 +1,614 @@
+{
+  "updated_at": "2026-06-15T11:57:30.524000",
+  "total_matches": 13,
+  "matches": [
+    {
+      "match_name": "Spain vs CapeVerde",
+      "home_en": "Spain",
+      "away_en": "CapeVerde",
+      "home_cn": "西班牙",
+      "away_cn": "佛得角",
+      "jingcai_match_id": 2906725,
+      "sporttery_match_id": 2040174,
+      "lottery_id": "周一013",
+      "match_time": "2026-06-16T00:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": false,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": null,
+      "rspf": {
+        "home": 1.61,
+        "draw": 4.4,
+        "away": 3.56,
+        "goal": -2.0
+      },
+      "disc_spf_pct": 0,
+      "disc_rspf_pct": 0.0,
+      "trend_spf": {
+        "home": "→",
+        "draw": "→",
+        "away": "→"
+      },
+      "trend_rspf": {
+        "home": "↓",
+        "draw": "↑",
+        "away": "↑",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "Belgium vs Egypt",
+      "home_en": "Belgium",
+      "away_en": "Egypt",
+      "home_cn": "比利时",
+      "away_cn": "埃及",
+      "jingcai_match_id": 2906720,
+      "sporttery_match_id": 2040175,
+      "lottery_id": "周一014",
+      "match_time": "2026-06-16T03:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": true,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": {
+        "home": 1.42,
+        "draw": 3.87,
+        "away": 6.0
+      },
+      "rspf": {
+        "home": 2.45,
+        "draw": 3.32,
+        "away": 2.38,
+        "goal": -1.0
+      },
+      "disc_spf_pct": 0.0,
+      "disc_rspf_pct": 2.786377708978324,
+      "trend_spf": {
+        "home": "↓",
+        "draw": "↑",
+        "away": "↑"
+      },
+      "trend_rspf": {
+        "home": "↓",
+        "draw": "↑",
+        "away": "↑",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "SaudiArabia vs Uruguay",
+      "home_en": "SaudiArabia",
+      "away_en": "Uruguay",
+      "home_cn": "沙特",
+      "away_cn": "乌拉圭",
+      "jingcai_match_id": 2906723,
+      "sporttery_match_id": 2040176,
+      "lottery_id": "周一015",
+      "match_time": "2026-06-16T06:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": true,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": {
+        "home": 7.65,
+        "draw": 4.25,
+        "away": 1.31
+      },
+      "rspf": {
+        "home": 2.84,
+        "draw": 3.3,
+        "away": 2.11,
+        "goal": 1.0
+      },
+      "disc_spf_pct": 0.0,
+      "disc_rspf_pct": 0.0,
+      "trend_spf": {
+        "home": "↓",
+        "draw": "↓",
+        "away": "↑"
+      },
+      "trend_rspf": {
+        "home": "↓",
+        "draw": "→",
+        "away": "↑",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "Iran vs NewZealand",
+      "home_en": "Iran",
+      "away_en": "NewZealand",
+      "home_cn": "伊朗",
+      "away_cn": "新西兰",
+      "jingcai_match_id": 2906721,
+      "sporttery_match_id": 2040177,
+      "lottery_id": "周一016",
+      "match_time": "2026-06-16T09:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": false,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": {
+        "home": 1.59,
+        "draw": 3.28,
+        "away": 5.1
+      },
+      "rspf": {
+        "home": 3.11,
+        "draw": 3.2,
+        "away": 2.02,
+        "goal": -1.0
+      },
+      "disc_spf_pct": 0.0,
+      "disc_rspf_pct": 0.0,
+      "trend_spf": {
+        "home": "↑",
+        "draw": "↓",
+        "away": "↓"
+      },
+      "trend_rspf": {
+        "home": "↑",
+        "draw": "↑",
+        "away": "↓",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "France vs Senegal",
+      "home_en": "France",
+      "away_en": "Senegal",
+      "home_cn": "法国",
+      "away_cn": "塞内加尔",
+      "jingcai_match_id": 2906727,
+      "sporttery_match_id": 2040178,
+      "lottery_id": "周二017",
+      "match_time": "2026-06-17T03:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": true,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": {
+        "home": 1.33,
+        "draw": 4.15,
+        "away": 7.3
+      },
+      "rspf": {
+        "home": 2.2,
+        "draw": 3.25,
+        "away": 2.72,
+        "goal": -1.0
+      },
+      "disc_spf_pct": 3.2338308457711644,
+      "disc_rspf_pct": 1.345291479820619,
+      "trend_spf": {
+        "home": "↓",
+        "draw": "↑",
+        "away": "↑"
+      },
+      "trend_rspf": {
+        "home": "↓",
+        "draw": "↑",
+        "away": "↑",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "Iraq vs Norway",
+      "home_en": "Iraq",
+      "away_en": "Norway",
+      "home_cn": "伊拉克",
+      "away_cn": "挪威",
+      "jingcai_match_id": 2906749,
+      "sporttery_match_id": 2040179,
+      "lottery_id": "周二018",
+      "match_time": "2026-06-17T06:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": false,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": null,
+      "rspf": {
+        "home": 2.09,
+        "draw": 3.89,
+        "away": 2.54,
+        "goal": 2.0
+      },
+      "disc_spf_pct": 0,
+      "disc_rspf_pct": 0.0,
+      "trend_spf": {
+        "home": "→",
+        "draw": "→",
+        "away": "→"
+      },
+      "trend_rspf": {
+        "home": "↑",
+        "draw": "→",
+        "away": "↓",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "Argentina vs Algeria",
+      "home_en": "Argentina",
+      "away_en": "Algeria",
+      "home_cn": "阿根廷",
+      "away_cn": "阿尔及利",
+      "jingcai_match_id": 2906728,
+      "sporttery_match_id": 2040180,
+      "lottery_id": "周二019",
+      "match_time": "2026-06-17T09:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": false,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": {
+        "home": 1.26,
+        "draw": 4.4,
+        "away": 9.2
+      },
+      "rspf": {
+        "home": 1.95,
+        "draw": 3.35,
+        "away": 3.15,
+        "goal": -1.0
+      },
+      "disc_spf_pct": 0.0,
+      "disc_rspf_pct": 0.0,
+      "trend_spf": {
+        "home": "↓",
+        "draw": "↑",
+        "away": "↑"
+      },
+      "trend_rspf": {
+        "home": "↓",
+        "draw": "↑",
+        "away": "↑",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "Austria vs Jordan",
+      "home_en": "Austria",
+      "away_en": "Jordan",
+      "home_cn": "奥地利",
+      "away_cn": "约旦",
+      "jingcai_match_id": 2906741,
+      "sporttery_match_id": 2040181,
+      "lottery_id": "周二020",
+      "match_time": "2026-06-17T12:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": true,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": {
+        "home": 1.21,
+        "draw": 5.15,
+        "away": 9.2
+      },
+      "rspf": {
+        "home": 1.79,
+        "draw": 3.56,
+        "away": 3.45,
+        "goal": -1.0
+      },
+      "disc_spf_pct": 0.0,
+      "disc_rspf_pct": 0.0,
+      "trend_spf": {
+        "home": "↓",
+        "draw": "↑",
+        "away": "↑"
+      },
+      "trend_rspf": {
+        "home": "↓",
+        "draw": "↑",
+        "away": "↑",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "Portugal vs DRCongo",
+      "home_en": "Portugal",
+      "away_en": "DRCongo",
+      "home_cn": "葡萄牙",
+      "away_cn": "刚果金",
+      "jingcai_match_id": 2906748,
+      "sporttery_match_id": 2040182,
+      "lottery_id": "周三021",
+      "match_time": "2026-06-18T01:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": false,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": {
+        "home": 1.14,
+        "draw": 5.7,
+        "away": 13.0
+      },
+      "rspf": {
+        "home": 2.7,
+        "draw": 3.93,
+        "away": 1.98,
+        "goal": -2.0
+      },
+      "disc_spf_pct": 0.0,
+      "disc_rspf_pct": 0.0,
+      "trend_spf": {
+        "home": "→",
+        "draw": "→",
+        "away": "→"
+      },
+      "trend_rspf": {
+        "home": "↓",
+        "draw": "↑",
+        "away": "↑",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "England vs Croatia",
+      "home_en": "England",
+      "away_en": "Croatia",
+      "home_cn": "英格兰",
+      "away_cn": "克罗地亚",
+      "jingcai_match_id": 2906745,
+      "sporttery_match_id": 2040183,
+      "lottery_id": "周三022",
+      "match_time": "2026-06-18T04:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": true,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": {
+        "home": 1.53,
+        "draw": 3.5,
+        "away": 5.25
+      },
+      "rspf": {
+        "home": 2.84,
+        "draw": 3.2,
+        "away": 2.15,
+        "goal": -1.0
+      },
+      "disc_spf_pct": 0.0,
+      "disc_rspf_pct": 0.0,
+      "trend_spf": {
+        "home": "↓",
+        "draw": "↑",
+        "away": "→"
+      },
+      "trend_rspf": {
+        "home": "↓",
+        "draw": "→",
+        "away": "↑",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "Ghana vs Panama",
+      "home_en": "Ghana",
+      "away_en": "Panama",
+      "home_cn": "加纳",
+      "away_cn": "巴拿马",
+      "jingcai_match_id": 2906746,
+      "sporttery_match_id": 2040184,
+      "lottery_id": "周三023",
+      "match_time": "2026-06-18T07:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": true,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": {
+        "home": 1.96,
+        "draw": 3.0,
+        "away": 3.5
+      },
+      "rspf": {
+        "home": 4.25,
+        "draw": 3.52,
+        "away": 1.64,
+        "goal": -1.0
+      },
+      "disc_spf_pct": 0.0,
+      "disc_rspf_pct": 0.0,
+      "trend_spf": {
+        "home": "↑",
+        "draw": "→",
+        "away": "↓"
+      },
+      "trend_rspf": {
+        "home": "→",
+        "draw": "↑",
+        "away": "↓",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "Uzbekistan vs Colombia",
+      "home_en": "Uzbekistan",
+      "away_en": "Colombia",
+      "home_cn": "乌兹别克",
+      "away_cn": "哥伦比亚",
+      "jingcai_match_id": 2906742,
+      "sporttery_match_id": 2040185,
+      "lottery_id": "周三024",
+      "match_time": "2026-06-18T10:00:00",
+      "match_state": 0,
+      "match_status_name": "Selling",
+      "single_spf": false,
+      "single_rqspf": false,
+      "single_bf": true,
+      "single_jq": true,
+      "single_bqc": true,
+      "spf": {
+        "home": 9.1,
+        "draw": 4.55,
+        "away": 1.25
+      },
+      "rspf": {
+        "home": 3.12,
+        "draw": 3.44,
+        "away": 1.93,
+        "goal": 1.0
+      },
+      "disc_spf_pct": 0.0,
+      "disc_rspf_pct": 0.0,
+      "trend_spf": {
+        "home": "↑",
+        "draw": "↑",
+        "away": "↓"
+      },
+      "trend_rspf": {
+        "home": "↑",
+        "draw": "↑",
+        "away": "↓",
+        "goal": "→"
+      },
+      "data_sources": [
+        "jingcai_simple",
+        "jingcai_single_pass",
+        "jingcai_matchs",
+        "sporttery_calculator"
+      ],
+      "full_score": null
+    },
+    {
+      "match_name": "Sweden vs Tunisia",
+      "home_en": "Sweden",
+      "away_en": "Tunisia",
+      "home_cn": "瑞典",
+      "away_cn": "突尼斯",
+      "jingcai_match_id": 2906758,
+      "sporttery_match_id": 0,
+      "lottery_id": "周日012",
+      "match_time": "",
+      "match_state": 3,
+      "match_status_name": "",
+      "single_spf": false,
+      "single_rqspf": false,
+      "single_bf": false,
+      "single_jq": false,
+      "single_bqc": false,
+      "spf": null,
+      "rspf": null,
+      "disc_spf_pct": 0,
+      "disc_rspf_pct": 0,
+      "trend_spf": {},
+      "trend_rspf": {},
+      "data_sources": [
+        "jingcai_matchs"
+      ],
+      "full_score": null
+    }
+  ]
+}

@@ -404,3 +404,119 @@ if abs(elo_diff) > ELO_FAT_TAIL_THRESHOLD and odds > 4.0:
 | 南非 | South Africa |
 | 韩国 | South Korea |
 | 捷克 | Czechia |
+
+---
+
+## 八、体彩官方API (sporttery.cn) — 交叉验证数据源
+
+> **模块:** `src/sporttery_api.py` | **基地址:** `https://webapi.sporttery.cn/gateway/uniform/football/`
+> **网页端:** https://m.sporttery.cn/mjc/jsq/zqspf/ (SPF计算器)
+
+### 8.1 可用端点
+
+| 端点 | 用途 | 返回 |
+|------|------|------|
+| `getMatchCalculatorV1.qry?channel=c` | 足彩计算器 ⭐ | 全市场赔率(HAD/HHAD/CRS/TTG/HAFU) |
+| `getMatchDataPageListV1.qry?method=` | 赛果/直播数据 (WAF保护) | 不可用 — curl被EdgeOne拦截 |
+| `getOddsHistoryV1.qry?matchId=` | 赔率历史 | 不可用 — 需匹配的matchId |
+
+### 8.2 计算器API数据结构
+
+```json
+{
+  "success": true,
+  "value": {
+    "totalCount": 12,
+    "lastUpdateTime": "2026-06-15 10:26:09",
+    "matchInfoList": [{
+      "businessDate": "2026-06-15",
+      "subMatchList": [{
+        "matchId": 2040174,
+        "matchNumStr": "周一013",
+        "matchDate": "2026-06-16",
+        "matchTime": "00:00:00",
+        "homeTeamAbbName": "西班牙",
+        "awayTeamAbbName": "佛得角",
+        "leagueAbbName": "世界杯",
+        "matchStatus": "Selling",
+        "homeRank": "[H组1]",
+        "awayRank": "[H组2]",
+
+        "had": {"h": "1.35", "d": "4.02", "f": "...", "updateTime": "..."},
+        "hhad": {"h": "2.23", "d": "3.22", "a": "2.70", "goalLine": "-1"},
+        "crs": {"goalLine": "", "s00s00": "10.50", "s01s00": "9.00", ...},
+        "ttg": {"s0": "10.50", "s1": "4.40", "s2": "3.25", ... "s7": "30.00"},
+        "hafu": {"hh": "2.20", "hd": "5.50", "ha": "30.00", ...},
+
+        "poolList": [{"poolCode": "HAD", "bettingSingle": 1, "poolStatus": "Selling"}, ...],
+        "oddsList": [{"poolCode": "HAD", "h": "1.350", ...}]
+      }]
+    }],
+    "allUpList": {"HAD": [...], "HHAD": [...], ...}
+  }
+}
+```
+
+### 8.3 赔率市场码对照
+
+| 体彩 PoolCode | 含义 | 字段 | 比分格式 |
+|---------------|------|------|----------|
+| **HAD** | 胜平负 (1X2) | `h/d/a` → home/draw/away | — |
+| **HHAD** | 让球胜平负 | `h/d/a` + `goalLine` | — |
+| **CRS** | 正确比分 | `s{home}s{away}` → 31个比分 | `s01s02` = 1-2 |
+| **TTG** | 总进球 | `s0`-`s7` → 0-7+球 | — |
+| **HAFU** | 半全场 | `hh/hd/ha/dh/dd/da/ah/ad/aa` | h=主胜,d=平,a=客胜 |
+
+### 8.4 HAFU (半全场) 编码
+
+| 编码 | 含义 | 编码 | 含义 | 编码 | 含义 |
+|------|------|------|------|------|------|
+| `hh` | 胜-胜 | `hd` | 胜-平 | `ha` | 胜-负 |
+| `dh` | 平-胜 | `dd` | 平-平 | `da` | 平-负 |
+| `ah` | 负-胜 | `ad` | 负-平 | `aa` | 负-负 |
+
+### 8.5 与竞彩API交叉验证
+
+```bash
+# 单次验证
+python src/sporttery_api.py
+
+# 在分析中交叉验证
+python -c "
+from sporttery_api import SportteryAPI
+from live_api import get_live_matches
+api = SportteryAPI()
+jc = get_live_matches(refresh=True)
+results = api.cross_validate([m.to_match_dict() for m in jc])
+for r in results:
+    if not r['ok']:
+        print(f'{r[\"match\"]}: {len(r[\"discrepancies\"])} discrepancies')
+"
+```
+
+### 8.6 已知限制
+
+- **matchId不通用:** 体彩(204xxxx) vs 竞彩(290xxxx) — 通过队名+日期匹配
+- **仅含未开赛:** `matchStatus: "Selling"` — 已完赛比赛从计算器移除
+- **HAD可能为空:** 深盘或非单关场次HAD为`{}`，需用HHAD
+- **赛果需WebSearch:** 体彩赛果API受WAF保护，使用WebSearch作为备源
+- **赔率微差:** 与竞彩可能有1-10%偏差，5%以内为正常
+
+### 8.7 赛果获取三级策略
+
+```
+1. 竞彩 GetMatchsResult ──→ ✅ 成功 → 自动结算
+                │
+                ├── ❌ 空/过期 →
+                │      2. WebSearch ──→ ✅ 找到 → 手动结算
+                │                      │
+                │                      └── ❌ → 
+                │                          3. 等待/手动输入
+                │
+2. 体彩 WebFetch ──→ 受WAF限制 (域名白名单)
+```
+
+**WebSearch提示词模板:**
+```
+"2026 World Cup {home} vs {away} result score June {date} 2026"
+```

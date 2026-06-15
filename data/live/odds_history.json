@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-06-14T06:53:41.257256+00:00",
-  "snapshot_count": 174,
+  "updated_at": "2026-06-15T03:46:33.688405+00:00",
+  "snapshot_count": 649,
   "snapshots": [
     {
       "timestamp": "2026-06-14T06:46:45.169729+00:00",
@@ -1561,6 +1561,4281 @@
     },
     {
       "timestamp": "2026-06-14T06:53:41.211258+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Germany vs Curacao",
+      "market": "rspf",
+      "odds_home": 1.68,
+      "odds_draw": 4.85,
+      "odds_away": 3.05,
+      "goal": -3
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Netherlands vs Japan",
+      "market": "spf",
+      "odds_home": 1.86,
+      "odds_draw": 3.38,
+      "odds_away": 3.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Netherlands vs Japan",
+      "market": "rspf",
+      "odds_home": 4.0,
+      "odds_draw": 3.4,
+      "odds_away": 1.71,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "IvoryCoast vs Ecuador",
+      "market": "spf",
+      "odds_home": 3.15,
+      "odds_draw": 2.65,
+      "odds_away": 2.3,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "IvoryCoast vs Ecuador",
+      "market": "rspf",
+      "odds_home": 1.45,
+      "odds_draw": 3.8,
+      "odds_away": 5.65,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Sweden vs Tunisia",
+      "market": "spf",
+      "odds_home": 1.69,
+      "odds_draw": 3.3,
+      "odds_away": 4.26,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Sweden vs Tunisia",
+      "market": "rspf",
+      "odds_home": 3.35,
+      "odds_draw": 3.22,
+      "odds_away": 1.92,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.71,
+      "odds_draw": 4.25,
+      "odds_away": 3.25,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.43,
+      "odds_draw": 3.84,
+      "odds_away": 5.9,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.56,
+      "odds_draw": 3.2,
+      "odds_away": 2.35,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.56,
+      "odds_draw": 3.3,
+      "odds_away": 5.4,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.1,
+      "odds_draw": 3.1,
+      "odds_away": 2.07,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.35,
+      "odds_draw": 4.02,
+      "odds_away": 7.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.23,
+      "odds_draw": 3.22,
+      "odds_away": 2.7,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T12:51:33.135096+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Germany vs Curacao",
+      "market": "rspf",
+      "odds_home": 1.68,
+      "odds_draw": 4.85,
+      "odds_away": 3.05,
+      "goal": -3
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Netherlands vs Japan",
+      "market": "spf",
+      "odds_home": 1.86,
+      "odds_draw": 3.38,
+      "odds_away": 3.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Netherlands vs Japan",
+      "market": "rspf",
+      "odds_home": 4.0,
+      "odds_draw": 3.4,
+      "odds_away": 1.71,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "IvoryCoast vs Ecuador",
+      "market": "spf",
+      "odds_home": 3.15,
+      "odds_draw": 2.65,
+      "odds_away": 2.3,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "IvoryCoast vs Ecuador",
+      "market": "rspf",
+      "odds_home": 1.45,
+      "odds_draw": 3.8,
+      "odds_away": 5.65,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Sweden vs Tunisia",
+      "market": "spf",
+      "odds_home": 1.69,
+      "odds_draw": 3.3,
+      "odds_away": 4.26,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Sweden vs Tunisia",
+      "market": "rspf",
+      "odds_home": 3.35,
+      "odds_draw": 3.22,
+      "odds_away": 1.92,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.71,
+      "odds_draw": 4.25,
+      "odds_away": 3.25,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.43,
+      "odds_draw": 3.84,
+      "odds_away": 5.9,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.56,
+      "odds_draw": 3.2,
+      "odds_away": 2.35,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.56,
+      "odds_draw": 3.3,
+      "odds_away": 5.4,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.1,
+      "odds_draw": 3.1,
+      "odds_away": 2.07,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.35,
+      "odds_draw": 4.02,
+      "odds_away": 7.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.23,
+      "odds_draw": 3.22,
+      "odds_away": 2.7,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:12.132435+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Germany vs Curacao",
+      "market": "rspf",
+      "odds_home": 1.68,
+      "odds_draw": 4.85,
+      "odds_away": 3.05,
+      "goal": -3
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Netherlands vs Japan",
+      "market": "spf",
+      "odds_home": 1.86,
+      "odds_draw": 3.38,
+      "odds_away": 3.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Netherlands vs Japan",
+      "market": "rspf",
+      "odds_home": 4.0,
+      "odds_draw": 3.4,
+      "odds_away": 1.71,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "IvoryCoast vs Ecuador",
+      "market": "spf",
+      "odds_home": 3.15,
+      "odds_draw": 2.65,
+      "odds_away": 2.3,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "IvoryCoast vs Ecuador",
+      "market": "rspf",
+      "odds_home": 1.45,
+      "odds_draw": 3.8,
+      "odds_away": 5.65,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Sweden vs Tunisia",
+      "market": "spf",
+      "odds_home": 1.69,
+      "odds_draw": 3.3,
+      "odds_away": 4.26,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Sweden vs Tunisia",
+      "market": "rspf",
+      "odds_home": 3.35,
+      "odds_draw": 3.22,
+      "odds_away": 1.92,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.71,
+      "odds_draw": 4.25,
+      "odds_away": 3.25,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.43,
+      "odds_draw": 3.84,
+      "odds_away": 5.9,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.56,
+      "odds_draw": 3.2,
+      "odds_away": 2.35,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.56,
+      "odds_draw": 3.3,
+      "odds_away": 5.4,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.1,
+      "odds_draw": 3.1,
+      "odds_away": 2.07,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.35,
+      "odds_draw": 4.02,
+      "odds_away": 7.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.23,
+      "odds_draw": 3.22,
+      "odds_away": 2.7,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:30.133374+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Germany vs Curacao",
+      "market": "rspf",
+      "odds_home": 1.68,
+      "odds_draw": 4.85,
+      "odds_away": 3.05,
+      "goal": -3
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Netherlands vs Japan",
+      "market": "spf",
+      "odds_home": 1.86,
+      "odds_draw": 3.38,
+      "odds_away": 3.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Netherlands vs Japan",
+      "market": "rspf",
+      "odds_home": 4.0,
+      "odds_draw": 3.4,
+      "odds_away": 1.71,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "IvoryCoast vs Ecuador",
+      "market": "spf",
+      "odds_home": 3.15,
+      "odds_draw": 2.65,
+      "odds_away": 2.3,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "IvoryCoast vs Ecuador",
+      "market": "rspf",
+      "odds_home": 1.45,
+      "odds_draw": 3.8,
+      "odds_away": 5.65,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Sweden vs Tunisia",
+      "market": "spf",
+      "odds_home": 1.69,
+      "odds_draw": 3.3,
+      "odds_away": 4.26,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Sweden vs Tunisia",
+      "market": "rspf",
+      "odds_home": 3.35,
+      "odds_draw": 3.22,
+      "odds_away": 1.92,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.71,
+      "odds_draw": 4.25,
+      "odds_away": 3.25,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.43,
+      "odds_draw": 3.84,
+      "odds_away": 5.9,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.56,
+      "odds_draw": 3.2,
+      "odds_away": 2.35,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.56,
+      "odds_draw": 3.3,
+      "odds_away": 5.4,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.1,
+      "odds_draw": 3.1,
+      "odds_away": 2.07,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.35,
+      "odds_draw": 4.02,
+      "odds_away": 7.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.23,
+      "odds_draw": 3.22,
+      "odds_away": 2.7,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:49.546737+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Germany vs Curacao",
+      "market": "rspf",
+      "odds_home": 1.68,
+      "odds_draw": 4.85,
+      "odds_away": 3.05,
+      "goal": -3
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Netherlands vs Japan",
+      "market": "spf",
+      "odds_home": 1.86,
+      "odds_draw": 3.38,
+      "odds_away": 3.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Netherlands vs Japan",
+      "market": "rspf",
+      "odds_home": 4.0,
+      "odds_draw": 3.4,
+      "odds_away": 1.71,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "IvoryCoast vs Ecuador",
+      "market": "spf",
+      "odds_home": 3.15,
+      "odds_draw": 2.65,
+      "odds_away": 2.3,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "IvoryCoast vs Ecuador",
+      "market": "rspf",
+      "odds_home": 1.45,
+      "odds_draw": 3.8,
+      "odds_away": 5.65,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Sweden vs Tunisia",
+      "market": "spf",
+      "odds_home": 1.69,
+      "odds_draw": 3.3,
+      "odds_away": 4.26,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Sweden vs Tunisia",
+      "market": "rspf",
+      "odds_home": 3.35,
+      "odds_draw": 3.22,
+      "odds_away": 1.92,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.71,
+      "odds_draw": 4.25,
+      "odds_away": 3.25,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.43,
+      "odds_draw": 3.84,
+      "odds_away": 5.9,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.56,
+      "odds_draw": 3.2,
+      "odds_away": 2.35,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.56,
+      "odds_draw": 3.3,
+      "odds_away": 5.4,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.1,
+      "odds_draw": 3.1,
+      "odds_away": 2.07,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.35,
+      "odds_draw": 4.02,
+      "odds_away": 7.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.23,
+      "odds_draw": 3.22,
+      "odds_away": 2.7,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-14T13:34:53.156929+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.71,
+      "odds_draw": 4.25,
+      "odds_away": 3.25,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.43,
+      "odds_draw": 3.84,
+      "odds_away": 5.9,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.56,
+      "odds_draw": 3.2,
+      "odds_away": 2.35,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.56,
+      "odds_draw": 3.3,
+      "odds_away": 5.4,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.1,
+      "odds_draw": 3.1,
+      "odds_away": 2.07,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.35,
+      "odds_draw": 4.02,
+      "odds_away": 7.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.23,
+      "odds_draw": 3.22,
+      "odds_away": 2.7,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T02:07:08.858562+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.71,
+      "odds_draw": 4.25,
+      "odds_away": 3.25,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.43,
+      "odds_draw": 3.84,
+      "odds_away": 5.9,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.56,
+      "odds_draw": 3.2,
+      "odds_away": 2.35,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.56,
+      "odds_draw": 3.3,
+      "odds_away": 5.4,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.1,
+      "odds_draw": 3.1,
+      "odds_away": 2.07,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.35,
+      "odds_draw": 4.02,
+      "odds_away": 7.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.23,
+      "odds_draw": 3.22,
+      "odds_away": 2.7,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T02:11:07.791179+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:44.800649+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:35:48.953711+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:05.514795+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:36:41.156358+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:05.081207+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:13.620407+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:25.673975+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:37:43.646647+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:38:10.646935+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:31.251226+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:45:47.069615+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:17.344501+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "rspf",
+      "odds_home": 3.12,
+      "odds_draw": 3.44,
+      "odds_away": 1.93,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Spain vs CapeVerde",
+      "market": "rspf",
+      "odds_home": 1.61,
+      "odds_draw": 4.4,
+      "odds_away": 3.56,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "spf",
+      "odds_home": 1.42,
+      "odds_draw": 3.87,
+      "odds_away": 6.0,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Belgium vs Egypt",
+      "market": "rspf",
+      "odds_home": 2.45,
+      "odds_draw": 3.32,
+      "odds_away": 2.38,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "spf",
+      "odds_home": 7.65,
+      "odds_draw": 4.25,
+      "odds_away": 1.31,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "SaudiArabia vs Uruguay",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.3,
+      "odds_away": 2.11,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "spf",
+      "odds_home": 1.59,
+      "odds_draw": 3.28,
+      "odds_away": 5.1,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Iran vs NewZealand",
+      "market": "rspf",
+      "odds_home": 3.11,
+      "odds_draw": 3.2,
+      "odds_away": 2.02,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "France vs Senegal",
+      "market": "spf",
+      "odds_home": 1.33,
+      "odds_draw": 4.15,
+      "odds_away": 7.3,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "France vs Senegal",
+      "market": "rspf",
+      "odds_home": 2.2,
+      "odds_draw": 3.25,
+      "odds_away": 2.72,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Iraq vs Norway",
+      "market": "rspf",
+      "odds_home": 2.09,
+      "odds_draw": 3.89,
+      "odds_away": 2.54,
+      "goal": 2
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "spf",
+      "odds_home": 1.26,
+      "odds_draw": 4.4,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Argentina vs Algeria",
+      "market": "rspf",
+      "odds_home": 1.95,
+      "odds_draw": 3.35,
+      "odds_away": 3.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "spf",
+      "odds_home": 1.21,
+      "odds_draw": 5.15,
+      "odds_away": 9.2,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Austria vs Jordan",
+      "market": "rspf",
+      "odds_home": 1.79,
+      "odds_draw": 3.56,
+      "odds_away": 3.45,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "spf",
+      "odds_home": 1.14,
+      "odds_draw": 5.7,
+      "odds_away": 13.0,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Portugal vs DRCongo",
+      "market": "rspf",
+      "odds_home": 2.7,
+      "odds_draw": 3.93,
+      "odds_away": 1.98,
+      "goal": -2
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "England vs Croatia",
+      "market": "spf",
+      "odds_home": 1.53,
+      "odds_draw": 3.5,
+      "odds_away": 5.25,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "England vs Croatia",
+      "market": "rspf",
+      "odds_home": 2.84,
+      "odds_draw": 3.2,
+      "odds_away": 2.15,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "spf",
+      "odds_home": 1.96,
+      "odds_draw": 3.0,
+      "odds_away": 3.5,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Ghana vs Panama",
+      "market": "rspf",
+      "odds_home": 4.25,
+      "odds_draw": 3.52,
+      "odds_away": 1.64,
+      "goal": -1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
+      "match_key": "Uzbekistan vs Colombia",
+      "market": "spf",
+      "odds_home": 9.1,
+      "odds_draw": 4.55,
+      "odds_away": 1.25,
+      "goal": 1
+    },
+    {
+      "timestamp": "2026-06-15T03:46:33.581736+00:00",
       "match_key": "Uzbekistan vs Colombia",
       "market": "rspf",
       "odds_home": 3.12,
