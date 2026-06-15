@@ -46,25 +46,26 @@
       "legs": [],
       "book_snapshot": {},
       "review_snapshot": {
-        "reviewed_at": "2026-06-15T13:10:31",
+        "reviewed_at": "2026-06-15T14:08:51",
         "status": "watch",
         "current_odds": 5.25,
-        "model_prob_raw": 0.26913547631737705,
-        "model_prob_shrunk": 0.24400036756861126,
+        "model_prob_raw": 0.25856295452125183,
+        "model_prob_shrunk": 0.23607097622151735,
         "market_prob": 0.16859504132231404,
-        "fair_odds_raw": 3.7156008330197,
-        "edge_at_bet": 0.41296125066622946,
-        "edge_live": 0.41296125066622946,
-        "edge_shrunk_at_bet": 0.2810019297352091,
-        "edge_shrunk_live": 0.2810019297352091,
-        "ev_at_bet": 36.340590058628194,
-        "ev_live": 36.340590058628194,
+        "fair_odds_raw": 3.867530063815882,
+        "edge_at_bet": 0.35745551123657204,
+        "edge_live": 0.35745551123657204,
+        "edge_shrunk_at_bet": 0.23937262516296598,
+        "edge_shrunk_live": 0.23937262516296598,
+        "ev_at_bet": 31.45608498881834,
+        "ev_live": 31.45608498881834,
         "clv": 0.0,
-        "recommended_stake_raw": 125.66032688070352,
+        "recommended_stake_raw": 83.33289248289145,
         "warnings": [
           "longshot ticket; model calibration risk is high",
           "longshot odds cap confidence≤medium; high->medium",
-          "longshot odds; stake x85%"
+          "longshot odds; stake x85%",
+          "edge CI not significant; stake x85%"
         ],
         "details": {
           "lottery_id": "周三022",
@@ -72,32 +73,34 @@
           "goal": -1,
           "single_spf": true,
           "single_rqspf": false,
-          "shrinkage_pct": 0.7499999999999997,
+          "shrinkage_pct": 0.7499999999999996,
           "sizing_confidence_base": "high",
           "sizing_confidence_adjusted": "medium",
-          "sizing_risk_multiplier": 0.85
+          "sizing_risk_multiplier": 0.7224999999999999
         }
       },
       "decision_snapshot": {
-        "scored_at": "2026-06-15T13:10:31",
-        "score": 0.7901172156367884,
-        "grade": "A",
+        "scored_at": "2026-06-15T14:08:51",
+        "score": 0.6567046082624193,
+        "grade": "B",
         "action": "bet",
         "market_regime": "volatile",
-        "stake_multiplier": 0.82,
+        "stake_multiplier": 0.6396,
         "reject_reason": "",
         "notes": [
           "volatile regime",
           "longshot calibration haircut",
+          "weak edge confidence interval penalty",
           "longshot ticket; model calibration risk is high",
           "longshot odds cap confidence≤medium; high->medium",
-          "longshot odds; stake x85%"
+          "longshot odds; stake x85%",
+          "edge CI not significant; stake x85%"
         ],
-        "calibrated_prob": 0.22213282295718506,
-        "calibration_reliability": 0.71,
+        "calibrated_prob": 0.2144786770537723,
+        "calibration_reliability": 0.6799999999999999,
         "odds_used": 5.25,
         "market_prob_used": 0.16859504132231404,
-        "edge_live_calibrated": 0.16619732052522163
+        "edge_live_calibrated": 0.1260130545323046
       },
       "source_snapshot_hash": "",
       "strategy_version": "v4"
@@ -611,7 +614,7 @@
       ],
       "book_snapshot": {},
       "review_snapshot": {
-        "reviewed_at": "2026-06-15T13:10:31",
+        "reviewed_at": "2026-06-15T14:08:51",
         "status": "watch",
         "current_odds": null,
         "model_prob_raw": 0.252,
@@ -636,8 +639,8 @@
         }
       },
       "decision_snapshot": {
-        "scored_at": "2026-06-15T13:10:31",
-        "score": 0.4919992951534348,
+        "scored_at": "2026-06-15T14:08:51",
+        "score": 0.5019992951534349,
         "grade": "C",
         "action": "small_bet",
         "market_regime": "volatile",
@@ -751,8 +754,63 @@
       "notes": "Add-on: 新规则¥5000适配, 推荐注额¥148→已持¥88→追加¥60。Edge +28.1%, CLV 0%.",
       "legs": [],
       "book_snapshot": {},
-      "review_snapshot": {},
-      "decision_snapshot": {},
+      "review_snapshot": {
+        "reviewed_at": "2026-06-15T14:08:51",
+        "status": "watch",
+        "current_odds": 5.25,
+        "model_prob_raw": 0.25856295452125183,
+        "model_prob_shrunk": 0.23607097622151735,
+        "market_prob": 0.16859504132231404,
+        "fair_odds_raw": 3.867530063815882,
+        "edge_at_bet": 0.35745551123657204,
+        "edge_live": 0.35745551123657204,
+        "edge_shrunk_at_bet": 0.23937262516296598,
+        "edge_shrunk_live": 0.23937262516296598,
+        "ev_at_bet": 21.447330674194323,
+        "ev_live": 21.447330674194323,
+        "clv": 0.0,
+        "recommended_stake_raw": 83.33289248289145,
+        "warnings": [
+          "longshot ticket; model calibration risk is high",
+          "longshot odds cap confidence≤medium; high->medium",
+          "longshot odds; stake x85%",
+          "edge CI not significant; stake x85%"
+        ],
+        "details": {
+          "lottery_id": "周三022",
+          "match_time": "2026-06-18T04:00:00",
+          "goal": -1,
+          "single_spf": true,
+          "single_rqspf": false,
+          "shrinkage_pct": 0.7499999999999996,
+          "sizing_confidence_base": "high",
+          "sizing_confidence_adjusted": "medium",
+          "sizing_risk_multiplier": 0.7224999999999999
+        }
+      },
+      "decision_snapshot": {
+        "scored_at": "2026-06-15T14:08:51",
+        "score": 0.6567046082624193,
+        "grade": "B",
+        "action": "bet",
+        "market_regime": "volatile",
+        "stake_multiplier": 0.6396,
+        "reject_reason": "",
+        "notes": [
+          "volatile regime",
+          "longshot calibration haircut",
+          "weak edge confidence interval penalty",
+          "longshot ticket; model calibration risk is high",
+          "longshot odds cap confidence≤medium; high->medium",
+          "longshot odds; stake x85%",
+          "edge CI not significant; stake x85%"
+        ],
+        "calibrated_prob": 0.2144786770537723,
+        "calibration_reliability": 0.6799999999999999,
+        "odds_used": 5.25,
+        "market_prob_used": 0.16859504132231404,
+        "edge_live_calibrated": 0.1260130545323046
+      },
       "source_snapshot_hash": "",
       "strategy_version": "v4"
     }

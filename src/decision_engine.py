@@ -125,13 +125,13 @@ class DecisionEngine:
         significance_bonus = 0.07 if edge_significant else -0.02
         single_bonus = 0.03 if is_single_available else (-0.04 if is_single_available is False else 0.0)
         regime_adj = {'stable': 0.06, 'volatile': 0.00, 'suspect': -0.10}[regime]
-        longshot_adj = -0.05 if odds >= 6.0 else (-0.01 if odds >= 4.0 else 0.0)
-        draw_adj = -0.03 if bet_type in ('draw', 'rspf_draw') else 0.0
-        note_penalty = -0.01 * min(4, len(risk_notes))
         clv_adj = 0.40 * clv_bias
+        # Removed longshot_adj and note_penalty: these factors are already
+        # accounted for in ProbabilityCalibrator (reliability) and
+        # _risk_multiplier (stake sizing). Draw adjustment is minimal.
 
         score = (
-            0.32
+            0.28  # reduced from 0.32 to avoid bias toward marginal trades
             + 0.24 * edge_component
             + 0.12 * raw_edge_component
             + 0.22 * reliability_component
@@ -139,9 +139,6 @@ class DecisionEngine:
             + significance_bonus
             + single_bonus
             + regime_adj
-            + longshot_adj
-            + draw_adj
-            + note_penalty
             + clv_adj
         )
         score = self._clamp(score, 0.0, 1.0)

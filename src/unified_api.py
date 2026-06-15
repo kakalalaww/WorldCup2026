@@ -30,6 +30,8 @@ from __future__ import annotations
 import json
 import os
 import urllib.request
+import urllib.error
+import time as time_module
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -761,37 +763,112 @@ class UnifiedAPI:
     # Utilities
     # ==================================================================
 
+    # Cache TTLs in seconds
+    CACHE_TTL_ODDS = 300       # 5 minutes for live odds
+    CACHE_TTL_RESULTS = 600    # 10 minutes for settled results
+    CACHE_TTL_STATIC = 3600    # 1 hour for schedule/teams
+
     @staticmethod
     def _http_get(url: str, user_agent: str, cache_path: str = "",
-                  referer: str = "", timeout: int = 15) -> Dict:
-        """HTTP GET with optional caching."""
-        # Try cache first
-        if cache_path and os.path.exists(cache_path):
+                  referer: str = "", timeout: int = 15,
+                  max_retries: int = 3, cache_ttl: int = 0,
+                  force_refresh: bool = False) -> Dict:
+        """HTTP GET with retry, backoff, caching with TTL, and error handling.
+
+        Args:
+            max_retries: Number of retry attempts (3 = 1 primary + 2 retries).
+            cache_ttl: Cache validity in seconds. 0 = use default based on URL type.
+            force_refresh: If True, skip cache and force a fresh fetch.
+        """
+        # --- Cache check with TTL ---
+        if cache_path and os.path.exists(cache_path) and not force_refresh:
             try:
-                with open(cache_path, "r", encoding="utf-8-sig") as f:
-                    return json.load(f)
+                mtime = os.path.getmtime(cache_path)
+                age = time_module.time() - mtime
+                # Infer TTL from URL if not explicitly set
+                ttl = cache_ttl
+                if ttl == 0:
+                    if "Result" in url or "result" in url.lower():
+                        ttl = UnifiedAPI.CACHE_TTL_RESULTS
+                    elif "GetSimple" in url or "SinglePass" in url:
+                        ttl = UnifiedAPI.CACHE_TTL_ODDS
+                    else:
+                        ttl = UnifiedAPI.CACHE_TTL_STATIC
+                if age < ttl:
+                    try:
+                        with open(cache_path, "r", encoding="utf-8-sig") as f:
+                            data = json.load(f)
+                        # Don't return cached errors
+                        if isinstance(data, dict) and data.get("code") != -1:
+                            return data
+                    except Exception:
+                        pass
             except Exception:
                 pass
 
+        # --- HTTP request with retry + exponential backoff ---
         headers = {"User-Agent": user_agent}
         if referer:
             headers["Referer"] = referer
-        req = urllib.request.Request(url, headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                body = resp.read().decode("utf-8-sig")
-            data = json.loads(body)
 
-            # Save cache
-            if cache_path:
-                os.makedirs(os.path.dirname(cache_path), exist_ok=True)
-                with open(cache_path, "w", encoding="utf-8") as f:
-                    json.dump(data, f, indent=2, ensure_ascii=False)
+        last_error = ""
+        for attempt in range(max_retries):
+            try:
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    body = resp.read().decode("utf-8-sig")
+                data = json.loads(body)
 
-            return data
-        except Exception as e:
-            # Return empty structure on failure
-            return {"code": -1, "data": [], "error": str(e)}
+                # Validate response structure
+                if isinstance(data, dict) and data.get("code") not in (None, -1):
+                    code = data.get("code")
+                    if code != 0 and code != 200:
+                        last_error = f"API error code {code}: {data.get('info', data.get('message', 'unknown'))}"
+                        if attempt < max_retries - 1:
+                            time_module.sleep(2 ** attempt)
+                            continue
+
+                # Save cache on success
+                if cache_path and isinstance(data, dict) and data.get("code", -1) != -1:
+                    os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+                    tmp = cache_path + ".tmp"
+                    with open(tmp, "w", encoding="utf-8") as f:
+                        json.dump(data, f, indent=2, ensure_ascii=False)
+                    try:
+                        os.replace(tmp, cache_path)
+                    except OSError:
+                        pass
+
+                return data
+
+            except urllib.error.HTTPError as e:
+                last_error = f"HTTP {e.code}: {e.reason}"
+                if attempt < max_retries - 1:
+                    time_module.sleep(2 ** attempt)
+            except urllib.error.URLError as e:
+                last_error = f"URL error: {e.reason}"
+                if attempt < max_retries - 1:
+                    time_module.sleep(2 ** attempt)
+            except json.JSONDecodeError as e:
+                last_error = f"JSON parse error: {e}"
+                if attempt < max_retries - 1:
+                    time_module.sleep(2 ** attempt)
+            except Exception as e:
+                last_error = str(e)
+                if attempt < max_retries - 1:
+                    time_module.sleep(2 ** attempt)
+
+        # --- All retries exhausted: try stale cache as last resort ---
+        if cache_path and os.path.exists(cache_path):
+            try:
+                with open(cache_path, "r", encoding="utf-8-sig") as f:
+                    stale = json.load(f)
+                if isinstance(stale, dict) and stale.get("code") != -1:
+                    return stale
+            except Exception:
+                pass
+
+        return {"code": -1, "data": [], "error": last_error}
 
     def _resolve_match_name(self, home_cn: str, away_cn: str) -> str:
         """Resolve English match name from Chinese team names."""

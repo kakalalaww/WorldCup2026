@@ -11,11 +11,67 @@ from __future__ import annotations
 import json
 import os
 import urllib.request
+import urllib.error
+import time as time_module
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Dict, Iterable, List, Optional
 
 from odds_history import OddsTracker
+
+
+def _http_get_with_retry(url: str, timeout: int = 15, max_retries: int = 3,
+                          cache_path: str = "", cache_ttl: int = 300) -> Dict:
+    """Robust HTTP GET with retry, exponential backoff, and optional cache."""
+    import os as _os
+    # Cache hit with TTL
+    if cache_path and _os.path.exists(cache_path):
+        try:
+            mtime = _os.path.getmtime(cache_path)
+            if time_module.time() - mtime < cache_ttl:
+                with open(cache_path, "r", encoding="utf-8-sig") as f:
+                    data = json.load(f)
+                if isinstance(data, dict) and data.get("code") not in (-1,):
+                    return data
+        except Exception:
+            pass
+
+    last_error = ""
+    for attempt in range(max_retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = resp.read().decode("utf-8-sig")
+            data = json.loads(body)
+            if cache_path:
+                _os.makedirs(_os.path.dirname(cache_path), exist_ok=True)
+                tmp = cache_path + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump(data, f, indent=2, ensure_ascii=False)
+                try:
+                    _os.replace(tmp, cache_path)
+                except OSError:
+                    pass
+            return data
+        except urllib.error.HTTPError as e:
+            last_error = f"HTTP {e.code}"
+        except urllib.error.URLError as e:
+            last_error = f"URL: {e.reason}"
+        except json.JSONDecodeError as e:
+            last_error = f"JSON: {e}"
+        except Exception as e:
+            last_error = str(e)
+        if attempt < max_retries - 1:
+            time_module.sleep(2 ** attempt)
+
+    # Stale cache fallback
+    if cache_path and _os.path.exists(cache_path):
+        try:
+            with open(cache_path, "r", encoding="utf-8-sig") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {"code": -1, "data": [], "error": last_error}
 
 
 API_URL = "https://justpost.haoyun999.cn/api/Game/GetSimpleMatchsAll"
@@ -174,14 +230,9 @@ class LiveResult:
 def fetch_live_results(url: str = RESULTS_API_URL, timeout: int = 15,
                        cache_path: str = "data/live/match_results.json") -> List[LiveResult]:
     """Fetch completed match results from the 竞彩 API and cache the raw JSON."""
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        payload = json.loads(resp.read().decode("utf-8-sig"))
-
-    if cache_path:
-        os.makedirs(os.path.dirname(cache_path), exist_ok=True)
-        with open(cache_path, "w", encoding="utf-8") as f:
-            json.dump(payload, f, indent=2, ensure_ascii=False)
+    payload = _http_get_with_retry(url, timeout=timeout, cache_path=cache_path, cache_ttl=600)
+    if payload.get("code") == -1:
+        raise RuntimeError(f"Results API unreachable: {payload.get('error', 'unknown')}")
     return parse_live_results(payload)
 
 
@@ -288,16 +339,8 @@ def _odds_or_none(raw: Dict, keys: Iterable[str], names: Iterable[str]) -> Optio
 
 def fetch_live_payload(url: str = API_URL, timeout: int = 15,
                        cache_path: str = "data/live/current_odds.json") -> Dict:
-    """Fetch live API JSON and persist the raw snapshot."""
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        payload = json.loads(resp.read().decode("utf-8-sig"))
-
-    if cache_path:
-        os.makedirs(os.path.dirname(cache_path), exist_ok=True)
-        with open(cache_path, "w", encoding="utf-8") as f:
-            json.dump(payload, f, indent=2, ensure_ascii=False)
-    return payload
+    """Fetch live API JSON with retry + cache TTL (5 min for live odds)."""
+    return _http_get_with_retry(url, timeout=timeout, cache_path=cache_path, cache_ttl=300)
 
 
 def load_live_payload(path: str = "data/live/current_odds.json") -> Dict:

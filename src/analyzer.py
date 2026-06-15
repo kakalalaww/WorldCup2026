@@ -129,12 +129,14 @@ def remove_vig_shin(odds: Dict[str, float], max_iter: int = 100,
         # z = 0 is the solution
         return shin_probs(0.0)
 
-    # Binary search
+    # Binary search with convergence guard
+    converged = False
     for _ in range(max_iter):
         z_mid = (z_lo + z_hi) / 2.0
         resid = shin_residual(z_mid)
 
         if abs(resid - 1.0) < tol:
+            converged = True
             break
 
         if resid > 1.0:
@@ -142,7 +144,12 @@ def remove_vig_shin(odds: Dict[str, float], max_iter: int = 100,
         else:
             z_hi = z_mid
 
-    return shin_probs((z_lo + z_hi) / 2.0)
+    z_final = (z_lo + z_hi) / 2.0
+    if not converged:
+        # Shin didn't converge — fall back to multiplicative vig removal
+        return remove_vig_multiplicative(odds)
+
+    return shin_probs(z_final)
 
 
 def remove_vig_power(odds: Dict[str, float], max_iter: int = 100,
@@ -601,17 +608,8 @@ class ValueDetector:
             model_p, market_odds, confidence, bet_date=match.get('date'))
         stake *= risk_mult * decision.stake_multiplier
 
-        if stake < self.bankroll.MIN_BET and decision.action in ('bet', 'small_bet') and edge > min_edge:
-            execution_floor = self.bankroll.MIN_BET if decision.grade in ('A', 'B') else self.bankroll.MIN_BET * 0.8
-            available_floor = min(
-                self.bankroll.available_daily_exposure(match.get('date')),
-                self.bankroll.available_total_pending_exposure(),
-                self.bankroll.max_bet_for_confidence(confidence),
-            )
-            if available_floor >= self.bankroll.MIN_BET:
-                stake = execution_floor
-                risk_notes.append("execution floor applied for decision-qualified edge")
-
+        # Execution floor removed per audit: forcing bets the Kelly model rejects
+        # as too small is negative-EV.  If Kelly says "not worth it", don't bet.
         if stake < self.bankroll.MIN_BET:
             return None
         if decision.action == 'reject':
@@ -679,7 +677,10 @@ class ValueDetector:
             value_bets = self.analyze_match(match)
             all_value_bets.extend(value_bets)
 
-        all_value_bets.sort(key=lambda x: x.edge, reverse=True)
+        all_value_bets.sort(
+            key=lambda x: (x.raw_details.get('decision_score', 0.0), x.edge),
+            reverse=True,
+        )
         return all_value_bets
 
     def analyze_matches(self, matches: List[Dict]) -> List[ValueBet]:
@@ -687,7 +688,10 @@ class ValueDetector:
         all_value_bets: List[ValueBet] = []
         for match in matches:
             all_value_bets.extend(self.analyze_match(match))
-        all_value_bets.sort(key=lambda x: x.edge, reverse=True)
+        all_value_bets.sort(
+            key=lambda x: (x.raw_details.get('decision_score', 0.0), x.edge),
+            reverse=True,
+        )
         return all_value_bets
 
     def build_manual_decision_snapshot(self, *,
@@ -769,13 +773,7 @@ class ValueDetector:
             calibrated_prob, odds, confidence, bet_date=bet_date
         )
         stake *= risk_mult * decision.stake_multiplier
-        if stake < self.bankroll.MIN_BET and decision.action in ('bet', 'small_bet') and calibrated_edge > self.bankroll.MIN_EDGE:
-            if min(
-                self.bankroll.available_daily_exposure(bet_date),
-                self.bankroll.available_total_pending_exposure(),
-                self.bankroll.max_bet_for_confidence(confidence),
-            ) >= self.bankroll.MIN_BET:
-                stake = self.bankroll.MIN_BET if decision.grade in ('A', 'B') else self.bankroll.MIN_BET * 0.8
+        # No execution floor — if Kelly says don't bet, don't bet.
 
         return {
             'scored_at': datetime.now().isoformat(timespec='seconds'),
@@ -1067,8 +1065,11 @@ class PickGenerator:
             value_bets = self.detector.analyze_match(match)
             all_value_bets.extend(value_bets)
 
-        # Sort by edge (best first)
-        all_value_bets.sort(key=lambda x: x.edge, reverse=True)
+        # Sort by decision score (not raw edge). Portfolio optimizer uses score.
+        all_value_bets.sort(
+            key=lambda x: (x.raw_details.get('decision_score', 0.0), x.edge),
+            reverse=True,
+        )
 
         daily_limit = self.bankroll.available_daily_exposure(date)
         self.optimizer.max_match_pct = getattr(

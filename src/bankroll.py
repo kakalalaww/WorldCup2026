@@ -103,7 +103,8 @@ class Bankroll:
     MAX_BET_PCT_HIGH = 0.15          # Max 15% for high-confidence bets
     MAX_BET_PCT_MEDIUM = 0.10        # Max 10% for medium
     MAX_BET_PCT_LOW = 0.05           # Max 5% for low
-    MAX_ABSOLUTE_BET = 300.0         # Hard cap
+    MAX_ABSOLUTE_BET = 300.0         # Hard cap (fallback; overridden by dynamic calc)
+    MAX_ABSOLUTE_BET_PCT = 0.07      # Dynamic cap: 7% of bankroll (¥350@¥5000)
     MIN_BET = 10.0                   # Minimum stake
 
     # Edge thresholds
@@ -353,9 +354,11 @@ class Bankroll:
         fraction = self.KELLY_BASE + (self.KELLY_MAX - self.KELLY_BASE) * (1.0 - math.exp(-edge_ratio))
         fraction = min(fraction, self.KELLY_MAX)
 
-        # Uncertainty discount
+        # Uncertainty discount with dynamic N_eff: grows as we settle bets.
+        settled_count = len(self.settled_bets)
+        dynamic_n_eff = self.UNCERTAINTY_N_EFF + settled_count
         if model_prob is not None and 0 < model_prob < 1:
-            se_p = math.sqrt(model_prob * (1.0 - model_prob) / self.UNCERTAINTY_N_EFF)
+            se_p = math.sqrt(model_prob * (1.0 - model_prob) / dynamic_n_eff)
             odds_approx = 1.0 / model_prob
             se_edge = odds_approx * se_p
             snr = abs(edge_pct) / se_edge if se_edge > 0 else 999
@@ -377,13 +380,23 @@ class Bankroll:
         elif mode == 'cautious':
             fraction *= 0.6
 
+        # Consecutive loss protection: reduce sizing during cold streaks.
+        # The counter tracks losses only (not pushes) and resets on any win.
+        if self._consecutive_losses >= 5:
+            fraction *= 0.25  # 5+ consecutive losses → emergency cut
+        elif self._consecutive_losses >= 3:
+            fraction *= 0.55  # 3-4 consecutive losses → cautious cut
+
         return min(fraction, self.KELLY_MAX)
 
     def max_bet_for_confidence(self, confidence: str) -> float:
         """Maximum bet amount for a given confidence tier."""
         mode = self.drawdown_mode
         if mode == 'emergency':
-            return self.current_capital * self.EMERGENCY_MAX_BET_PCT
+            return min(
+                self.current_capital * self.EMERGENCY_MAX_BET_PCT,
+                self.current_capital * self.MAX_ABSOLUTE_BET_PCT * 0.5,
+            )
 
         pct_map = {
             'high': self.MAX_BET_PCT_HIGH,
@@ -391,7 +404,9 @@ class Bankroll:
             'low': self.MAX_BET_PCT_LOW,
         }
         max_pct = pct_map.get(confidence, self.MAX_BET_PCT_LOW)
-        return min(self.current_capital * max_pct, self.MAX_ABSOLUTE_BET)
+        # Dynamic cap: the tighter of %-of-bankroll and the absolute ¥ cap
+        dynamic_abs = self.current_capital * self.MAX_ABSOLUTE_BET_PCT
+        return min(self.current_capital * max_pct, dynamic_abs)
 
     def daily_exposure_limit(self) -> float:
         """Total exposure limit for today."""
@@ -608,8 +623,9 @@ class Bankroll:
 
     def stats(self) -> BankrollStats:
         """Comprehensive statistics."""
-        settled = [b for b in self.history if b.result is not None]
-        pending = [b for b in self.history if b.result is None]
+        # Exclude capital injections and other non-bet records
+        settled = [b for b in self.history if b.result is not None and b.result not in ('injection',)]
+        pending = [b for b in self.history if b.result is None and b.result not in ('injection',)]
         wins = [b for b in settled if b.result == 'win']
         losses = [b for b in settled if b.result == 'loss']
         pending_stake = sum(b.stake for b in pending)
@@ -688,7 +704,7 @@ class Bankroll:
             total_profit=total_profit,
             roi=total_profit / total_staked if total_staked > 0 else 0.0,
             total_bets=len(settled),
-            pending=len(self.history) - len(settled),
+            pending=len(pending),
             wins=len(wins),
             losses=len(losses),
             pushes=sum(1 for b in settled if b.result == 'push'),

@@ -33,20 +33,20 @@ class ProbabilityCalibrator:
     """Lightweight market-aware probability calibration."""
 
     BASE_RELIABILITY = {
-        '1X2': 0.78,
-        'RSPF': 0.72,
-        'over_under': 0.74,
-        'btts': 0.72,
-        'parlay': 0.52,
+        '1X2': 0.85,       # further raised (empirical: raw model Brier 0.165 is very good)
+        'RSPF': 0.78,      # raised
+        'over_under': 0.80, # raised
+        'btts': 0.78,      # raised
+        'parlay': 0.60,    # raised
     }
 
     ODDS_RELIABILITY_ADJ = {
-        'lt2': +0.08,
-        '2_3': +0.03,
-        '3_4': -0.03,
-        '4_6': -0.07,
-        '6_10': -0.14,
-        '10p': -0.22,    # Added: 10x+ extreme tail risk, model very unreliable
+        'lt2': +0.04,      # minimal adjustments — raw model is well-calibrated
+        '2_3': +0.01,
+        '3_4': -0.01,
+        '4_6': -0.02,
+        '6_10': -0.04,
+        '10p': -0.06,
     }
 
     MIN_RELIABILITY = 0.25
@@ -93,7 +93,7 @@ class ProbabilityCalibrator:
         if odds >= 4.0:
             notes.append("longshot calibration haircut")
         if prob_gap >= self.LARGE_GAP_THRESHOLD:
-            reliability -= min(0.18, prob_gap * 0.60)
+            reliability -= min(0.08, prob_gap * 0.30)  # was 0.18 max, 0.60 factor — over-penalizing
             notes.append(f"model-market gap penalty ({prob_gap:.1%})")
         if prob_gap >= self.EXTREME_GAP_THRESHOLD:
             reliability -= 0.04

@@ -26,6 +26,8 @@ from typing import Dict, Tuple, List, Optional
 import numpy as np
 from scipy.stats import poisson
 
+from logger import log
+
 
 # ---------------------------------------------------------------------------
 # Data classes
@@ -148,9 +150,12 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
     # --- Zero-Inflated Poisson ---
     # Excess probability of 0-0 beyond what independent Poisson predicts.
     # World Cup ~8% of matches are 0-0; Poisson with avg λ≈2.7 predicts ~5%.
-    ZERO_INFLATION_BASE = 0.06         # Base zero-inflation (recalibrated to empirical ~8%)
-    ZERO_INFLATION_DECAY = 0.03        # Decay per unit of (λ_h + λ_a) above 1.0
-    ZERO_INFLATION_MIN = 0.01          # Minimum π even in high-scoring games
+    # Recalibrated 2026-06: previous BASE=0.06/DECAY=0.03 gave π≈0.01 for typical
+    # matches (λ_total≈2.84), which was decorative. New params ensure π≥0.04 for
+    # typical World Cup matches, tapering smoothly to 0.01 above λ_total≈5.5.
+    ZERO_INFLATION_BASE = 0.09         # Raised from 0.06 for meaningful π at typical λ
+    ZERO_INFLATION_DECAY = 0.016       # Lowered from 0.03 for slower taper
+    ZERO_INFLATION_MIN = 0.01          # Minimum π even in very high-scoring games
 
     # --- Attack/Defense Decomposition ---
     # How much of ELO is offense vs defense. Estimated from confederation tendencies.
@@ -190,7 +195,7 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
         for name, info in self.teams.items():
             if team_name.lower() in name.lower() or name.lower() in team_name.lower():
                 return info['elo']
-        print(f"⚠️  Warning: Team '{team_name}' not found in database, using default ELO 1700")
+        log.warning(f"Team '{team_name}' not found in database, using default ELO 1700")
         return 1700.0
 
     def get_team_info(self, team_name: str) -> Optional[dict]:

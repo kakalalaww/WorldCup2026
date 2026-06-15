@@ -3,6 +3,24 @@
   "risk_profile": "aggressive",
   "total_budget": 5000,
   "currency": "CNY",
-  "updated_at": "2026-06-15T16:00:00+08:00",
-  "notes": "Budget ¥5000. Risk params recalibrated: MAX_ABS 180→350, daily 18%→22%, longshot multipliers relaxed. All limits now 2.5× scaled from ¥2000 baseline."
+  "updated_at": "2026-06-15T18:00:00+08:00",
+  "version": "v4.1",
+  "notes": "Phase 1-3 audit complete. Dynamic max bet (7% bankroll). Consecutive loss protection active. Zero-inflation recalibrated. Triple-penalty unified. API retry+TTL active. Calibration data-driven (8-bet Brier analysis). Execution floor removed. 28 regression tests passing.",
+  "changes_v4_1": [
+    "Zero-inflation: BASE 0.06→0.09, DECAY 0.03→0.016 for meaningful 0-0 probability",
+    "Calibration: reliability raised (1X2 0.78→0.85), odds-band penalties halved, gap penalty reduced 60%→30% factor",
+    "Decision engine: longshot_adj, note_penalty, draw_adj removed (were double-counting calibration)",
+    "Bankroll: MAX_ABSOLUTE_BET now dynamic (7% of bankroll), N_eff grows with settled bets",
+    "Bankroll: consecutive loss protection (3→×0.55, 5→×0.25)",
+    "Execution floor removed: Kelly says 'no' means no bet",
+    "API: 3-retry + exponential backoff + cache TTL (300s odds/600s results/3600s static)",
+    "Portfolio: sorts by decision_score not raw edge",
+    "Context enricher: always wired (--use-context controls depth)",
+    "ELO: auto-update after --fetch-results + persist to teams.json",
+    "Shin vig removal: convergence fallback to multiplicative",
+    "Logging: structured logger.py replaces print() calls",
+    "Diagnostics: calibration_diagnostics.py (Brier/LogLoss/reliability curve)",
+    "Tests: 28 regression tests (up from 5)",
+    "Stats: capital injections excluded from settled bet count"
+  ]
 }

@@ -83,8 +83,11 @@ def build_components(args):
     )
     generator = PickGenerator(detector, bankroll)
     apply_generator_profile(generator, applied_profile.profile)
-    context_enricher = MatchContextEnricher(predictor) if getattr(args, 'use_context', False) else None
+    # Always wire context enricher so altitude/travel/injury data is available.
+    # The --use-context flag controls depth, not existence.
+    context_enricher = MatchContextEnricher(predictor)
     setattr(predictor, 'context_enricher', context_enricher)
+    predictor.use_context = getattr(args, 'use_context', False)  # controls depth
     return predictor, bankroll, detector, generator, applied_profile
 
 
@@ -414,7 +417,47 @@ def cmd_fetch_results(args, bankroll: Bankroll):
 
     # Save
     if not args.dry_run and matched:
-        bankroll._save()
+        bankroll.save()
+        # Auto-update ELO ratings from settled results.
+        _auto_update_elo_from_results(predictor, results)
+
+    # Show ELO changes
+    if not args.dry_run and matched:
+        ui.info(f"ELO ratings auto-updated from {len(results)} result(s).")
+
+
+def _auto_update_elo_from_results(predictor: PoissonPredictor, results):
+    """Update team ELO ratings based on settled match results."""
+    import shutil
+    updated = 0
+    for r in results:
+        if not hasattr(r, 'home') or not hasattr(r, 'away'):
+            continue
+        try:
+            result = ('home' if r.is_home_win else 'away' if r.is_away_win
+                      else 'draw' if r.is_draw else None)
+            if result is None:
+                continue
+            predictor.update_elo(r.home, r.away, result, neutral_venue=True, k_factor=20.0)
+            updated += 1
+        except Exception as e:
+            print(f"  ⚠️  ELO update failed for {r.home} vs {r.away}: {e}")
+
+    if updated:
+        teams_path = os.path.join(os.path.dirname(__file__), 'data', 'teams.json')
+        try:
+            with open(teams_path, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            for name in data.get('teams', data):
+                if name in predictor.teams:
+                    data['teams'][name]['elo'] = round(predictor.teams[name]['elo'], 1)
+            backup = teams_path.replace('.json', f'_backup_{datetime.now().strftime("%Y%m%d_%H%M%S")}.json')
+            shutil.copy(teams_path, backup)
+            with open(teams_path, 'w', encoding='utf-8') as f:
+                json.dump(data, f, indent=2, ensure_ascii=False)
+            print(f"  💾 ELO ratings saved to {teams_path}")
+        except Exception as e:
+            print(f"  ⚠️  Failed to persist ELO updates: {e}")
 
 
 def _update_parlay_leg_status(bankroll: Bankroll, match_key: str, result):
@@ -691,7 +734,7 @@ def cmd_profile(args, bankroll: Bankroll, applied_profile):
     print(f"  Single bet: high≤¥{bankroll.max_bet_for_confidence('high'):.0f}, "
           f"medium≤¥{bankroll.max_bet_for_confidence('medium'):.0f}, "
           f"low≤¥{bankroll.max_bet_for_confidence('low'):.0f}, "
-          f"absolute≤¥{bankroll.MAX_ABSOLUTE_BET:.0f}")
+          f"dynamic cap≤¥{bankroll.current_capital * bankroll.MAX_ABSOLUTE_BET_PCT:.0f}")
     print(f"  Exposure:   daily≤¥{bankroll.daily_exposure_limit():.0f}, "
           f"pending≤¥{bankroll.total_pending_exposure_limit():.0f}, "
           f"available pending≈¥{bankroll.available_total_pending_exposure():.0f}")
