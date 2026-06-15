@@ -163,23 +163,23 @@ AGGRESSIVE = RiskProfile(
     bankroll={
         "KELLY_BASE": 0.25,
         "KELLY_MAX": 0.55,
-        "KELLY_EDGE_SCALE": 0.06,
+        "KELLY_EDGE_SCALE": 0.05,          # 更低=Edge→Kelly映射更陡 (¥5000适配)
         "UNCERTAINTY_N_EFF": 96,
         "UNCERTAINTY_MIN_DISCOUNT": 0.35,
-        "MAX_BET_PCT_HIGH": 0.08,
-        "MAX_BET_PCT_MEDIUM": 0.05,
-        "MAX_BET_PCT_LOW": 0.03,
-        "MAX_ABSOLUTE_BET": 180.0,
+        "MAX_BET_PCT_HIGH": 0.10,          # ¥500→574@¥5742 (受¥350硬上限约束)
+        "MAX_BET_PCT_MEDIUM": 0.06,        # ¥300→344
+        "MAX_BET_PCT_LOW": 0.04,           # ¥200→230
+        "MAX_ABSOLUTE_BET": 350.0,         # ¥2000→¥5000: 180×2.5=450, 取350留缓冲
         "MIN_BET": 10.0,
         "MIN_EDGE": 0.015,
-        "MAX_DAILY_EXPOSURE": 0.18,
-        "MAX_DAILY_EXPOSURE_DRAWDOWN": 0.12,
-        "EMERGENCY_MAX_BET_PCT": 0.03,
-        "EMERGENCY_MAX_DAILY": 0.08,
-        "MAX_TOTAL_PENDING_EXPOSURE": 0.50,
-        "MAX_TOTAL_PENDING_EXPOSURE_DRAWDOWN": 0.30,
-        "EMERGENCY_MAX_TOTAL_PENDING": 0.15,
-        "MAX_MATCH_EXPOSURE": 0.15,
+        "MAX_DAILY_EXPOSURE": 0.22,        # ¥5000×22% = ¥1,100/day
+        "MAX_DAILY_EXPOSURE_DRAWDOWN": 0.15,
+        "EMERGENCY_MAX_BET_PCT": 0.04,
+        "EMERGENCY_MAX_DAILY": 0.10,
+        "MAX_TOTAL_PENDING_EXPOSURE": 0.60,
+        "MAX_TOTAL_PENDING_EXPOSURE_DRAWDOWN": 0.38,
+        "EMERGENCY_MAX_TOTAL_PENDING": 0.18,
+        "MAX_MATCH_EXPOSURE": 0.18,        # 单场最大曝险 ¥900+
     },
     detector={
         "MARKET_MIN_EDGE": {
@@ -194,15 +194,15 @@ AGGRESSIVE = RiskProfile(
         "REQUIRE_SIGNIFICANT_EDGE": False,
         "MAX_PROB_GAP_HIGH_ODDS": 0.12,
         "LONGSHOT_ODDS": 4.0,
-        "LONGSHOT_STAKE_MULT": 0.75,
-        "EXTREME_LONGSHOT_STAKE_MULT": 0.45,
+        "LONGSHOT_STAKE_MULT": 0.85,            # ¥5000适配: 0.75→0.85
+        "EXTREME_LONGSHOT_STAKE_MULT": 0.55,   # 0.45→0.55
         "ULTRA_LONGSHOT_ODDS": 10.0,
-        "ULTRA_LONGSHOT_STAKE_MULT": 0.22,
+        "ULTRA_LONGSHOT_STAKE_MULT": 0.30,     # 0.22→0.30
         "EDGE_NOT_SIGNIFICANT_STAKE_MULT": 0.85,
-        "ELO_LONGSHOT_STAKE_MULT": 0.70,
+        "ELO_LONGSHOT_STAKE_MULT": 0.75,       # 0.70→0.75
         "ELO_LONGSHOT_THRESHOLD": 140,
-        "LONGSHOT_MAX_CONFIDENCE": "medium",
-        "EXTREME_LONGSHOT_MAX_CONFIDENCE": "low",
+        "LONGSHOT_MAX_CONFIDENCE": "medium",   # 允许长赔上medium
+        "EXTREME_LONGSHOT_MAX_CONFIDENCE": "medium",  # low→medium (¥5000缓冲)
         "ULTRA_LONGSHOT_MAX_CONFIDENCE": "low",
         "WEAK_CI_MAX_CONFIDENCE": "medium",
     },

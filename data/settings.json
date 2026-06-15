@@ -3,6 +3,6 @@
   "risk_profile": "aggressive",
   "total_budget": 5000,
   "currency": "CNY",
-  "updated_at": "2026-06-15T14:00:00+08:00",
-  "notes": "Budget increased from 2000 to 4000 per user request"
+  "updated_at": "2026-06-15T16:00:00+08:00",
+  "notes": "Budget ¥5000. Risk params recalibrated: MAX_ABS 180→350, daily 18%→22%, longshot multipliers relaxed. All limits now 2.5× scaled from ¥2000 baseline."
 }

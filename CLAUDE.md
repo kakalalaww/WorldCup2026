@@ -113,11 +113,11 @@ WorldCup2026/
 
 | 模式 | 触发条件 | Kelly折扣 | 单注上限 | 日曝险上限 | 总待定曝险 |
 |------|----------|-----------|----------|------------|-----------|
-| 🟢 normal | DD < 15% | 1.0× | 高8%/中5%/低3% | 18% | 50% |
-| 🟡 cautious | DD ≥ 15% | 0.6× | 按折扣 | 12% | 30% |
-| 🔴 emergency | DD ≥ 25% | 0.3× | 统一3% | 8% | 15% |
+| 🟢 normal | DD < 15% | 1.0× | 高10%/中6%/低4% | 22% | 60% |
+| 🟡 cautious | DD ≥ 15% | 0.6× | 按折扣 | 15% | 38% |
+| 🔴 emergency | DD ≥ 25% | 0.3× | 统一4% | 10% | 18% |
 
-**硬性限制:** 单注¥180(agg)/¥150(bal)/¥120(con) | 最低¥10 | 单场曝险≤15% | 资金<80%自动降conservative | 资金<70%自动paused(暂停新增)
+**硬性限制:** 单注¥350(agg)/¥150(bal)/¥120(con) | 最低¥10 | 单场曝险≤18% | 资金<80%自动降conservative | 资金<70%自动paused(暂停新增)
 
 ### 3. 价值发现 `analyzer.py` — ValueDetector v2
 
@@ -283,12 +283,12 @@ python -m pytest tests/test_core_regression.py -v # 回归测试 (17项)
 | 配置项 | aggressive | balanced | conservative |
 |--------|-----------|----------|-------------|
 | Kelly base/max | 0.25/0.55 | 0.20/0.48 | 0.15/0.40 |
-| Max absolute bet | ¥180 | ¥150 | ¥120 |
-| Daily exposure (normal) | 18% | 15% | 12% |
-| Total pending exposure | 50% | 40% | 30% |
+| Max absolute bet | ¥350 | ¥150 | ¥120 |
+| Daily exposure (normal) | 22% | 15% | 12% |
+| Total pending exposure | 60% | 40% | 30% |
 | Min edge | 1.5% | 1.8% | 2.0% |
 | Shrinkage (market weight) | 25% | 30% | 35% |
-| Longshot stake mult | ×0.75 | ×0.62 | ×0.50 |
+| Longshot stake mult | ×0.85 | ×0.62 | ×0.50 |
 | Longshot max confidence | medium | medium | low |
 
 **自动降级:** 资金<80%→conservative | 资金<70%→paused(暂停新增, 仅结算/复盘)
