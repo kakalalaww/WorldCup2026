@@ -92,12 +92,43 @@ CN_TO_EN = {
 }
 EN_TO_CN = {v: k for k, v in CN_TO_EN.items() if len(k) < 10}
 
-# Normalize English team names from different API sources
+
+def _translate_team(cn_name: str) -> str:
+    """CN→EN translate + normalize. Single entry point for all team name resolution."""
+    en = CN_TO_EN.get(cn_name, cn_name)
+    return EN_NAME_NORMALIZE.get(en, en)
+
+
+# Normalize English team names from different API sources.
+# v4.2: Centralized normalization — all API responses pass through this
+# before being used as match keys.  Space variants, FIFA-style names, and
+# short/long aliases are all resolved to canonical CamelCase keys matching
+# teams.json and EN_NAME_NORMALIZE in predictor.py.
 EN_NAME_NORMALIZE = {
+    # Space → CamelCase (API sources disagree on spacing)
     "Cape Verde": "CapeVerde",
     "Saudi Arabia": "SaudiArabia",
     "New Zealand": "NewZealand",
+    "South Africa": "SouthAfrica",
+    "South Korea": "SouthKorea",
+    "Korea Republic": "SouthKorea",
+    "North Korea": "NorthKorea",
+    "Costa Rica": "CostaRica",
+    "El Salvador": "ElSalvador",
+    "Ivory Coast": "IvoryCoast",
+    "Cote d'Ivoire": "IvoryCoast",
+    "Bosnia Herzegovina": "BosniaHerzegovina",
+    "Bosnia-Herzegovina": "BosniaHerzegovina",
+    "Trinidad Tobago": "TrinidadTobago",
+    "Trinidad and Tobago": "TrinidadTobago",
+    "Solomon Islands": "SolomonIslands",
+    # FIFA-style → canonical
+    "USA": "USA",
+    "United States": "USA",
+    "DR Congo": "DRCongo",
     "Democratic Rep Congo": "DRCongo",
+    "Congo DR": "DRCongo",
+}
     "South Africa": "SouthAfrica",
     "South Korea": "SouthKorea",
     "Bosnia Herzegovina": "BosniaHerzegovina",
@@ -418,8 +449,8 @@ class UnifiedAPI:
                 if czscore and czscore != "":
                     home_cn = m.get("masterteamname", "").strip()
                     away_cn = m.get("guestteamname", "").strip()
-                    home_en = CN_TO_EN.get(home_cn, home_cn)
-                    away_en = CN_TO_EN.get(away_cn, away_cn)
+                    home_en = _translate_team(home_cn)
+                    away_en = _translate_team(away_cn)
                     parts = czscore.split(":")
                     if len(parts) == 2:
                         results.append({
@@ -479,8 +510,8 @@ class UnifiedAPI:
             for raw in group.get("list", []):
                 home_cn = raw.get("homeChs", "")
                 away_cn = raw.get("awayChs", "")
-                home_en = CN_TO_EN.get(home_cn, home_cn)
-                away_en = CN_TO_EN.get(away_cn, away_cn)
+                home_en = _translate_team(home_cn)
+                away_en = _translate_team(away_cn)
                 key = make_match_key(home_en, away_en)
 
                 m = merged.get(key, UnifiedMatch(
@@ -608,8 +639,8 @@ class UnifiedAPI:
             for raw in day_block.get("subMatchList", []):
                 home_cn = raw.get("homeTeamAbbName", "")
                 away_cn = raw.get("awayTeamAbbName", "")
-                home_en = CN_TO_EN.get(home_cn, home_cn)
-                away_en = CN_TO_EN.get(away_cn, away_cn)
+                home_en = _translate_team(home_cn)
+                away_en = _translate_team(away_cn)
                 key = make_match_key(home_en, away_en)
 
                 if key in merged:
@@ -734,8 +765,8 @@ class UnifiedAPI:
                 sporttery_id = raw.get("infohubmatchid", "0")
                 home_cn = raw.get("masterteamname", "").strip()
                 away_cn = raw.get("guestteamname", "").strip()
-                home_en = CN_TO_EN.get(home_cn, home_cn)
-                away_en = CN_TO_EN.get(away_cn, away_cn)
+                home_en = _translate_team(home_cn)
+                away_en = _translate_team(away_cn)
                 key = make_match_key(home_en, away_en)
 
                 if key in merged:
@@ -872,8 +903,8 @@ class UnifiedAPI:
 
     def _resolve_match_name(self, home_cn: str, away_cn: str) -> str:
         """Resolve English match name from Chinese team names."""
-        home_en = CN_TO_EN.get(home_cn, home_cn)
-        away_en = CN_TO_EN.get(away_cn, away_cn)
+        home_en = _translate_team(home_cn)
+        away_en = _translate_team(away_cn)
         return make_match_key(home_en, away_en)
 
     def _save_unified_cache(self) -> None:

@@ -131,11 +131,11 @@ class DecisionEngine:
         # _risk_multiplier (stake sizing). Draw adjustment is minimal.
 
         score = (
-            0.28  # reduced from 0.32 to avoid bias toward marginal trades
+            0.28  # base intercept
             + 0.24 * edge_component
             + 0.12 * raw_edge_component
             + 0.22 * reliability_component
-            - 0.16 * gap_penalty
+            - 0.08 * gap_penalty     # reduced from 0.16 — calibration handles primary gap adj
             + significance_bonus
             + single_bonus
             + regime_adj

@@ -53,6 +53,8 @@ class ProbabilityCalibrator:
     MAX_RELIABILITY = 0.92
     LARGE_GAP_THRESHOLD = 0.12
     EXTREME_GAP_THRESHOLD = 0.18
+    GAP_MAX_PENALTY = 0.04          # Reduced from 0.08 — gap also affects regime + score
+    GAP_PENALTY_FACTOR = 0.15       # Reduced from 0.30 — milder discount per % gap
 
     def odds_band(self, odds: float) -> str:
         if odds < 2.0:
@@ -93,7 +95,7 @@ class ProbabilityCalibrator:
         if odds >= 4.0:
             notes.append("longshot calibration haircut")
         if prob_gap >= self.LARGE_GAP_THRESHOLD:
-            reliability -= min(0.08, prob_gap * 0.30)  # was 0.18 max, 0.60 factor — over-penalizing
+            reliability -= min(self.GAP_MAX_PENALTY, prob_gap * self.GAP_PENALTY_FACTOR)
             notes.append(f"model-market gap penalty ({prob_gap:.1%})")
         if prob_gap >= self.EXTREME_GAP_THRESHOLD:
             reliability -= 0.04

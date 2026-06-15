@@ -234,8 +234,10 @@ class ValueDetector:
 
     # Bayesian shrinkage: blend model probability toward market-implied
     # weight=0 means pure model, weight=1 means pure market
-    SHRINKAGE_WEIGHT = 0.35        # 35% market, 65% model (was implicitly 100% model)
-    SHRINKAGE_PRIOR_STRENGTH = 40  # Effective sample size of market prior (pseudo-counts)
+    # v4.2: Weights reduced — calibration already adds market weight (1-reliability).
+    # Net model weight after both layers: (1-0.25) × reliability ≈ 0.75×0.85 = 0.64
+    SHRINKAGE_WEIGHT = 0.25        # 25% market, 75% model (was 0.35; aggressive profile: 0.20)
+    SHRINKAGE_PRIOR_STRENGTH = 30  # Effective sample size of market prior (was 40)
 
     # Edge confidence interval
     EDGE_CI_LEVEL = 0.80           # 80% confidence interval on edge estimates
@@ -993,19 +995,21 @@ class ValueDetector:
 
     def _risk_multiplier(self, pred: MatchPrediction, bet_type: str, market_odds: float,
                          model_p_raw: float, market_imp: float, edge_ci: Dict) -> Tuple[float, List[str]]:
-        """Haircut stakes for fragile model-vs-market disagreement."""
+        """Structural risk haircuts for stake sizing.
+
+        v4.2: Gap-based haircut removed — ProbabilityCalibrator and DecisionEngine
+        now handle model-market divergence. This method only applies structural
+        variance discounts (extreme odds, weak CI, ELO mismatch).
+        """
         mult = 1.0
         notes: List[str] = []
-        prob_gap = abs(model_p_raw - market_imp)
 
         if market_odds >= self.ULTRA_LONGSHOT_ODDS:
-            # Tier 3: 10x+ — extreme tail risk, Kelly × 0.15
+            # Tier 3: 10x+ — extreme tail risk, Kelly × 0.50
             mult *= self.ULTRA_LONGSHOT_STAKE_MULT
             notes.append(f"ultra-longshot ≥10x; stake x{self.ULTRA_LONGSHOT_STAKE_MULT:.0%}")
-        elif market_odds >= self.LONGSHOT_ODDS and prob_gap >= self.MAX_PROB_GAP_HIGH_ODDS:
-            mult *= self.EXTREME_LONGSHOT_STAKE_MULT
-            notes.append(f"large model-market gap on longshot ({prob_gap:.1%}); stake x{self.EXTREME_LONGSHOT_STAKE_MULT:.0%}")
         elif market_odds >= self.LONGSHOT_ODDS:
+            # Tier 1: 4-10x — longshot variance, Kelly × LONGSHOT_STAKE_MULT
             mult *= self.LONGSHOT_STAKE_MULT
             notes.append(f"longshot odds; stake x{self.LONGSHOT_STAKE_MULT:.0%}")
 

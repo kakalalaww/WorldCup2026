@@ -585,9 +585,9 @@ class CoreRegressionTests(unittest.TestCase):
                 json.dump({'initial_capital': 5000, 'current_capital': 5000, 'history': []}, f)
             br = Bankroll(initial_capital=5000, save_path=path)
             apply_risk_profile(br, requested_name='aggressive')
-            # Dynamic cap = 5000 * 0.07 = 350 (with float tolerance)
+            # Dynamic cap = 5000 * 0.10 = 500 (v4.2: raised from 0.07)
             max_high = br.max_bet_for_confidence('high')
-            self.assertAlmostEqual(max_high, 350.0, delta=0.01)
+            self.assertAlmostEqual(max_high, 500.0, delta=0.01)
             self.assertGreater(max_high, 0)
         finally:
             for suffix in ('', '.bak', '.tmp'):

@@ -306,7 +306,9 @@ class Bankroll:
 
     @property
     def settled_bets(self) -> List[Bet]:
-        return [b for b in self.history if b.result is not None]
+        """Settled bets excluding capital injections and other non-bet records."""
+        return [b for b in self.history
+                if b.result is not None and b.result not in ('injection',)]
 
     @property
     def current_drawdown(self) -> float:
@@ -344,8 +346,15 @@ class Bankroll:
         return max(0.0, kelly)
 
     def adaptive_kelly_fraction(self, edge_pct: float, confidence: str = 'low',
-                                 model_prob: float = None) -> float:
-        """Compute adaptive Kelly fraction with uncertainty discount."""
+                                 model_prob: float = None, odds: float = None) -> float:
+        """Compute adaptive Kelly fraction with uncertainty discount.
+
+        Args:
+            edge_pct: edge as decimal (e.g. 0.15 = 15%)
+            confidence: 'high'/'medium'/'low'
+            model_prob: model-implied probability
+            odds: actual market odds (used for SE calculation, not 1/model_prob)
+        """
         if edge_pct < self.MIN_EDGE:
             return 0.0
 
@@ -357,10 +366,12 @@ class Bankroll:
         # Uncertainty discount with dynamic N_eff: grows as we settle bets.
         settled_count = len(self.settled_bets)
         dynamic_n_eff = self.UNCERTAINTY_N_EFF + settled_count
-        if model_prob is not None and 0 < model_prob < 1:
+        if model_prob is not None and 0 < model_prob < 1 and odds is not None and odds > 1.0:
             se_p = math.sqrt(model_prob * (1.0 - model_prob) / dynamic_n_eff)
-            odds_approx = 1.0 / model_prob
-            se_edge = odds_approx * se_p
+            # Use actual market odds for SE, not 1/model_prob.
+            # Using fair odds systematically underestimates SE for +EV bets
+            # (where odds > 1/model_prob), making SNR look artificially high.
+            se_edge = odds * se_p
             snr = abs(edge_pct) / se_edge if se_edge > 0 else 999
             uncertainty_discount = 1.0 / (1.0 + 1.0 / (snr * snr)) if snr > 0 else 0.0
             uncertainty_discount = max(self.UNCERTAINTY_MIN_DISCOUNT, uncertainty_discount)
@@ -464,7 +475,7 @@ class Bankroll:
                 'max_allowed': 0.0,
             }
 
-        kelly_frac = self.adaptive_kelly_fraction(edge_pct, confidence, model_prob)
+        kelly_frac = self.adaptive_kelly_fraction(edge_pct, confidence, model_prob, odds)
         kelly_stake = kelly_full * kelly_frac * self.current_capital
 
         max_by_conf = self.max_bet_for_confidence(confidence)

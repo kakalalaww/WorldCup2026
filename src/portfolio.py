@@ -85,7 +85,13 @@ class PortfolioOptimizer:
 
             pair_penalty = self._pair_penalty(vb, selected)
             effective_score = vb.raw_details.get('decision_score', 0.0) - pair_penalty
-            if effective_score < 0.42:
+            # v4.2: Threshold lowered from 0.42→0.30. Old threshold excluded all
+            # C-grade bets (score 0.36-0.56) because minimum correlation penalty
+            # (0.08) pushed them below 0.42. New threshold uses 55% of base score
+            # so C-grade bets can survive mild penalties but not heavy clustering.
+            min_effective = vb.raw_details.get('decision_score', 0.0) * 0.55
+            threshold = max(0.30, min_effective)
+            if effective_score < threshold:
                 rejected.append((vb, f'portfolio correlation penalty too high ({pair_penalty:.2f})'))
                 continue
 

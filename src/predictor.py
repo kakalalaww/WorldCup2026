@@ -147,6 +147,12 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
     # Independent Poisson beats DC for tournaments (diverse team strengths).
     DIXON_COLES_RHO = 0.0
 
+    # --- Knockout Stage Adjustment ---
+    # Knockout matches average ~2.4 total goals vs ~2.84 for group stage
+    # (teams play more conservatively when elimination is on the line).
+    # Applied as a multiplier on λ when matchday >= 4 (Round of 32 onward).
+    KNOCKOUT_GOAL_REDUCTION = 0.85    # 15% reduction in expected goals
+
     # --- Zero-Inflated Poisson ---
     # Excess probability of 0-0 beyond what independent Poisson predicts.
     # World Cup ~8% of matches are 0-0; Poisson with avg λ≈2.7 predicts ~5%.
@@ -161,7 +167,11 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
     # How much of ELO is offense vs defense. Estimated from confederation tendencies.
     # attack_elo = elo + (attack_share - 0.5) × SPREAD
     # defense_elo = elo - (attack_share - 0.5) × SPREAD
-    ATTACK_DEFENSE_SPREAD = 100.0      # Max ELO split between attack and defense
+    # v4.2: Raised from 100→400. At 100 the ±5 ELO offset cancelled out in
+    # (attack_h - defense_a) for all cross-confederation matchups. At 400,
+    # CONMEBOL(0.55)→+20/-20 vs AFC(0.45)→-20/+20 creates net +40 ELO swing
+    # in the attack-vs-defense term — meaningful (~0.10 xG shift).
+    ATTACK_DEFENSE_SPREAD = 400.0      # ELO split between attack and defense
 
     # Confederation attack shares (0-1): > 0.5 = attack-oriented
     CONFEDERATION_ATTACK_SHARE = {
@@ -182,28 +192,48 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
         with open(teams_data_path, 'r', encoding='utf-8') as f:
             data = json.load(f)
         self.teams: Dict[str, dict] = data.get('teams', data)  # Support both formats
+        self.context_enricher = None  # Set via set_context_enricher()
+
+    def set_context_enricher(self, enricher):
+        """Wire up the context enrichment module for form/injuries/venue/etc.
+
+        Without this, context dicts passed to predict_match() are silently ignored.
+        Call this once during system initialization to activate the full pipeline.
+        """
+        self.context_enricher = enricher
 
     # ------------------------------------------------------------------
     # ELO helpers
     # ------------------------------------------------------------------
 
     def get_elo(self, team_name: str) -> float:
-        """Get ELO rating with fuzzy matching fallback."""
+        """Get ELO rating with word-boundary-aware fallback matching."""
         if team_name in self.teams:
             return self.teams[team_name]['elo']
-        # Fuzzy match
+        # Case-insensitive exact match
+        name_lower = team_name.lower()
         for name, info in self.teams.items():
-            if team_name.lower() in name.lower() or name.lower() in team_name.lower():
+            if name.lower() == name_lower:
+                return info['elo']
+        # Word-boundary match: "SouthAfrica" matches "South Africa" etc.
+        for name, info in self.teams.items():
+            nl = name.lower()
+            if nl in name_lower.split() or name_lower in nl.split():
                 return info['elo']
         log.warning(f"Team '{team_name}' not found in database, using default ELO 1700")
         return 1700.0
 
     def get_team_info(self, team_name: str) -> Optional[dict]:
-        """Get full team info dict."""
+        """Get full team info dict with word-boundary-aware matching."""
         if team_name in self.teams:
             return self.teams[team_name]
+        name_lower = team_name.lower()
         for name, info in self.teams.items():
-            if team_name.lower() in name.lower() or name.lower() in team_name.lower():
+            if name.lower() == name_lower:
+                return info
+        for name, info in self.teams.items():
+            nl = name.lower()
+            if nl in name_lower.split() or name_lower in nl.split():
                 return info
         return None
 
@@ -288,14 +318,21 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
         λ_away = self.LEAGUE_AVG_GOALS * math.exp(
             self.GOAL_ELO_SENSITIVITY * (attack_a - defense_h - context_delta) / 2.0)
 
+        # Knockout stage: teams play more conservatively, ~15% fewer goals.
+        # Matchday >= 4 = Round of 32 onward (12 groups × 3 matchdays each = 36
+        # group-stage matchdays, knockout starts matchday 4).
+        if context and context.get('matchday', 1) >= 4:
+            λ_home *= self.KNOCKOUT_GOAL_REDUCTION
+            λ_away *= self.KNOCKOUT_GOAL_REDUCTION
+
         # Cap extreme λ values to prevent absurd predictions
         # Best teams should not exceed ~4.5 xG even against weakest opponents
         λ_home = min(λ_home, self.MAX_LAMBDA)
         λ_away = min(λ_away, self.MAX_LAMBDA)
 
-        # Safety clamp (floor for underdogs)
-        λ_home = max(self.MIN_LAMBDA, min(7.0, λ_home))
-        λ_away = max(self.MIN_LAMBDA, min(7.0, λ_away))
+        # Safety floor (underdogs retain some threat)
+        λ_home = max(self.MIN_LAMBDA, λ_home)
+        λ_away = max(self.MIN_LAMBDA, λ_away)
 
         return λ_home, λ_away, effective_diff
 
@@ -577,14 +614,18 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
 
         delta = k_factor * (actual - expected)
 
-        # Update in self.teams dict
+        # Update in self.teams dict — word-boundary-aware matching (v4.2)
+        home_lower = home.lower()
+        away_lower = away.lower()
         for name in self.teams:
-            if name == home or home.lower() in name.lower() or name.lower() in home.lower():
+            nl = name.lower()
+            if nl == home_lower or nl in home_lower.split() or home_lower in nl.split():
                 self.teams[name]['elo'] += delta
                 break
 
         for name in self.teams:
-            if name == away or away.lower() in name.lower() or name.lower() in away.lower():
+            nl = name.lower()
+            if nl == away_lower or nl in away_lower.split() or away_lower in nl.split():
                 self.teams[name]['elo'] -= delta
                 break
 

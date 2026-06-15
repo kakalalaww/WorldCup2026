@@ -155,31 +155,32 @@ BALANCED = RiskProfile(
 
 AGGRESSIVE = RiskProfile(
     name="aggressive",
-    label="Aggressive / value-growth",
+    label="Aggressive / value-growth (v4.2 ¥10K-targeted)",
     description=(
-        "当前工作区默认模式：提高模型权重和 Kelly 分数，放宽高赔折扣，"
-        "但仍保留总待定曝险、单场曝险和回撤自动降级。"
+        "v4.2: 合并冗余折扣层, 提升Kelly基数, 扩大敞口上限。"
+        "目标: 80场内从¥5742→¥10,000。仍保留回撤自动降级和连败保护。"
     ),
     bankroll={
-        "KELLY_BASE": 0.25,
-        "KELLY_MAX": 0.55,
-        "KELLY_EDGE_SCALE": 0.05,          # 更低=Edge→Kelly映射更陡 (¥5000适配)
+        "KELLY_BASE": 0.35,              # 0.25→0.35: 更强的Edge→Kelly转换
+        "KELLY_MAX": 0.65,               # 0.55→0.65: 强信号上限提升
+        "KELLY_EDGE_SCALE": 0.05,        # 保持: Edge→Kelly映射陡峭度
         "UNCERTAINTY_N_EFF": 96,
-        "UNCERTAINTY_MIN_DISCOUNT": 0.35,
-        "MAX_BET_PCT_HIGH": 0.10,          # ¥500→574@¥5742 (受¥350硬上限约束)
-        "MAX_BET_PCT_MEDIUM": 0.06,        # ¥300→344
-        "MAX_BET_PCT_LOW": 0.04,           # ¥200→230
-        "MAX_ABSOLUTE_BET": 350.0,         # ¥2000→¥5000: 180×2.5=450, 取350留缓冲
+        "UNCERTAINTY_MIN_DISCOUNT": 0.40, # 0.35→0.40: 提高不确定性折扣下限
+        "MAX_BET_PCT_HIGH": 0.14,        # 0.10→0.14: ¥804@¥5742
+        "MAX_BET_PCT_MEDIUM": 0.08,      # 0.06→0.08: ¥459@¥5742
+        "MAX_BET_PCT_LOW": 0.05,         # 0.04→0.05: ¥287@¥5742
+        "MAX_ABSOLUTE_BET": 500.0,       # 350→500: 随资金增长留空间
         "MIN_BET": 10.0,
         "MIN_EDGE": 0.015,
-        "MAX_DAILY_EXPOSURE": 0.22,        # ¥5000×22% = ¥1,100/day
-        "MAX_DAILY_EXPOSURE_DRAWDOWN": 0.15,
-        "EMERGENCY_MAX_BET_PCT": 0.04,
-        "EMERGENCY_MAX_DAILY": 0.10,
-        "MAX_TOTAL_PENDING_EXPOSURE": 0.60,
-        "MAX_TOTAL_PENDING_EXPOSURE_DRAWDOWN": 0.38,
-        "EMERGENCY_MAX_TOTAL_PENDING": 0.18,
-        "MAX_MATCH_EXPOSURE": 0.18,        # 单场最大曝险 ¥900+
+        "MAX_DAILY_EXPOSURE": 0.35,      # 0.22→0.35: ¥2,010/day
+        "MAX_DAILY_EXPOSURE_DRAWDOWN": 0.20,  # 0.15→0.20
+        "EMERGENCY_MAX_BET_PCT": 0.05,   # 0.04→0.05
+        "EMERGENCY_MAX_DAILY": 0.12,     # 0.10→0.12
+        "MAX_TOTAL_PENDING_EXPOSURE": 0.70,   # 0.60→0.70
+        "MAX_TOTAL_PENDING_EXPOSURE_DRAWDOWN": 0.45,  # 0.38→0.45
+        "EMERGENCY_MAX_TOTAL_PENDING": 0.22,   # 0.18→0.22
+        "MAX_MATCH_EXPOSURE": 0.22,      # 0.18→0.22: 单场最大曝险
+        "MAX_ABSOLUTE_BET_PCT": 0.10,    # 0.07→0.10: 动态上限更宽松
     },
     detector={
         "MARKET_MIN_EDGE": {
@@ -188,26 +189,26 @@ AGGRESSIVE = RiskProfile(
             "btts": 0.025,
             "asian_handicap": 0.012,
         },
-        "SHRINKAGE_WEIGHT": 0.25,
-        "SHRINKAGE_PRIOR_STRENGTH": 30,
+        "SHRINKAGE_WEIGHT": 0.20,        # 0.25→0.20: 减轻向市场收缩(保留模型信号)
+        "SHRINKAGE_PRIOR_STRENGTH": 25,  # 30→25: 减少伪计数,模型权重更高
         "EDGE_MIN_SNR": 1.20,
         "REQUIRE_SIGNIFICANT_EDGE": False,
-        "MAX_PROB_GAP_HIGH_ODDS": 0.12,
+        "MAX_PROB_GAP_HIGH_ODDS": 0.14,
         "LONGSHOT_ODDS": 4.0,
-        "LONGSHOT_STAKE_MULT": 0.85,            # ¥5000适配: 0.75→0.85
-        "EXTREME_LONGSHOT_STAKE_MULT": 0.55,   # 0.45→0.55
+        "LONGSHOT_STAKE_MULT": 0.90,     # 0.85→0.90: v4.2 gap-tier移除后恢复
+        "EXTREME_LONGSHOT_STAKE_MULT": 0.75,  # 0.55→0.75: v4.2不再触发(仅fallback)
         "ULTRA_LONGSHOT_ODDS": 10.0,
-        "ULTRA_LONGSHOT_STAKE_MULT": 0.30,     # 0.22→0.30
-        "EDGE_NOT_SIGNIFICANT_STAKE_MULT": 0.85,
-        "ELO_LONGSHOT_STAKE_MULT": 0.75,       # 0.70→0.75
+        "ULTRA_LONGSHOT_STAKE_MULT": 0.50,    # 0.30→0.50: 极端长赔仍有结构折扣
+        "EDGE_NOT_SIGNIFICANT_STAKE_MULT": 0.90,  # 0.85→0.90
+        "ELO_LONGSHOT_STAKE_MULT": 0.80,   # 0.75→0.80
         "ELO_LONGSHOT_THRESHOLD": 140,
-        "LONGSHOT_MAX_CONFIDENCE": "medium",   # 允许长赔上medium
-        "EXTREME_LONGSHOT_MAX_CONFIDENCE": "medium",  # low→medium (¥5000缓冲)
+        "LONGSHOT_MAX_CONFIDENCE": "medium",
+        "EXTREME_LONGSHOT_MAX_CONFIDENCE": "medium",
         "ULTRA_LONGSHOT_MAX_CONFIDENCE": "low",
         "WEAK_CI_MAX_CONFIDENCE": "medium",
     },
     generator={
-        "MAX_MATCH_EXPOSURE_PCT": 0.15,
+        "MAX_MATCH_EXPOSURE_PCT": 0.18,  # 0.15→0.18
     },
 )
 

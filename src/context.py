@@ -539,10 +539,40 @@ class MatchContextEnricher:
 
         return net_advantage
 
+    # City coordinates (lat, lon) for haversine distance
+    CITY_COORDS = {
+        # Mexico
+        'Mexico City': (19.43, -99.13), 'Monterrey': (25.67, -100.31),
+        'Guadalajara': (20.66, -103.35),
+        # USA
+        'New York/New Jersey': (40.82, -74.07), 'Dallas': (32.78, -96.80),
+        'Kansas City': (39.10, -94.58), 'Atlanta': (33.75, -84.39),
+        'Los Angeles': (33.94, -118.41), 'San Francisco': (37.71, -122.15),
+        'Houston': (29.75, -95.34), 'Philadelphia': (39.90, -75.17),
+        'Boston': (42.09, -71.26), 'Miami': (25.96, -80.14),
+        'Seattle': (47.60, -122.33),
+        # Canada
+        'Toronto': (43.68, -79.63), 'Vancouver': (49.28, -123.12),
+    }
+
+    @staticmethod
+    def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+        """Great-circle distance between two (lat, lon) points in km."""
+        r = 6371.0
+        dlat = math.radians(lat2 - lat1)
+        dlon = math.radians(lon2 - lon1)
+        a = (math.sin(dlat / 2) ** 2 +
+             math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) *
+             math.sin(dlon / 2) ** 2)
+        return r * 2.0 * math.atan2(math.sqrt(a), math.sqrt(1.0 - a))
+
     def travel_fatigue(self, home: str, away: str) -> float:
         """
-        Estimate travel fatigue in ELO points.
-        Longer travel → more fatigue → slight disadvantage.
+        Estimate travel fatigue in ELO points using haversine distance.
+
+        City coords are pre-defined for all 2026 World Cup host cities.
+        ~10 ELO points per 3000 km travel.
+        Returns a negative value (fatigue reduces effective ELO).
         """
         home_base = TEAM_BASES.get(home, '')
         away_base = TEAM_BASES.get(away, '')
@@ -550,23 +580,16 @@ class MatchContextEnricher:
         if not home_base or not away_base:
             return 0.0
 
-        home_venue = self.get_venue(home_base)
-        away_venue = self.get_venue(away_base)
+        coords_h = self.CITY_COORDS.get(home_base)
+        coords_a = self.CITY_COORDS.get(away_base)
 
-        if not home_venue or not away_venue:
+        if not coords_h or not coords_a:
             return 0.0
 
-        # Rough distance calculation (simplified — use haversine in production)
-        lat_diff = abs(home_venue.altitude_m - away_venue.altitude_m)  # placeholder
-        # In reality: haversine(home_coords, away_coords)
-
-        # ~10 ELO points per 3000km travel (approximate)
-        estimated_distance_km = abs(
-            (ord(home_base[0]) - ord(away_base[0])) * 111 +
-            (ord(home_base[-1]) - ord(away_base[-1])) * 80
-        ) if home_base and away_base else 500
-
-        return -abs(estimated_distance_km) / 3000 * 10
+        dist_km = self._haversine_km(coords_h[0], coords_h[1],
+                                      coords_a[0], coords_a[1])
+        # ~10 ELO points per 3000 km travel
+        return -dist_km / 3000.0 * 10.0
 
     def enrich_elo_diff(self, home: str, away: str,
                         venue_name: str = '',

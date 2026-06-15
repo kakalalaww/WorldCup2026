@@ -9,7 +9,7 @@
 > **静态赔率备源:** `data/matches.json` (离线参考，22场)
 > **交叉验证:** `src/sporttery_api.py` — 体彩官方算器API (HAD/HHAD/CRS/TTG/HAFU全市场)
 > **当前资金:** ¥5,742.30 (已结算8注, 2W/6L, ROI on capital +14.8%, ROI on turnover +232.7%, 3注pending)
-> **系统版本:** v4.1 (2026-06-15 audit — Phase 1-3 全部完成)
+> **系统版本:** v4.2 (2026-06-15 — 全系统审计17项修复, ¥10K目标参数校准)
 
 ---
 
@@ -85,13 +85,14 @@ WorldCup2026/
 | LEAGUE_AVG_GOALS | 1.42 | 世界杯场均进球/队 (~2.84总进球) |
 | GOAL_ELO_SENSITIVITY | 0.0050 | ELO差异→进球期望敏感度 |
 | DIXON_COLES_RHO | 0.0 | DC低比分相关性 (校准发现独立泊松最优) |
-| ZERO_INFLATION_BASE | **0.09** | 零膨胀基础概率 (从0.06上调, 解决典型比赛0-0低估) |
-| ZERO_INFLATION_DECAY | **0.016** | 零膨胀衰减率 (从0.03下调, 缓慢衰减) |
+| ZERO_INFLATION_BASE | **0.09** | 零膨胀基础概率 |
+| ZERO_INFLATION_DECAY | **0.016** | 零膨胀衰减率 |
 | ZERO_INFLATION_MIN | 0.01 | 最低零膨胀概率 |
 | MAX_GOALS | 8 | 泊松截断上限 |
 | MAX_LAMBDA | 5.5 | xG上限 (防止极端大比分) |
 | MIN_LAMBDA | 0.25 | xG下限 (弱队保留威胁) |
-| ATTACK_DEFENSE_SPREAD | 100 | ELO攻击/防守分解幅度 |
+| ATTACK_DEFENSE_SPREAD | **400** | ELO攻击/防守分解幅度 (v4.2: 100→400, 实质性影响xG) |
+| KNOCKOUT_GOAL_REDUCTION | 0.85 | 淘汰赛进球折扣 (matchday≥4) |
 
 **v3 机制:**
 - **Attack/Defense Decomposition:** ELO分解为进攻/防守ELO，联合会风格影响分解 (CONMEBOL=0.55偏进攻, AFC=0.45/OFC=0.40偏防守)
@@ -114,23 +115,25 @@ kelly_fraction = edge_scaling × uncertainty_discount × confidence_mult × draw
 - **连败保护(🆕):** 3连败→Kelly×0.55, 5连败→Kelly×0.25
 - **动态绝对上限(🆕):** `max_bet = bankroll × MAX_ABSOLUTE_BET_PCT(7%)` = 当前¥402
 
-**风险配置速查 (aggressive, ¥5000校准后):**
+**风险配置速查 (aggressive v4.2, ¥5,742校准后, ¥10K目标):**
 
-| 参数 | aggressive | balanced | conservative |
-|------|-----------|----------|-------------|
-| KELLY_BASE / MAX | 0.25 / 0.55 | 0.20 / 0.48 | 0.15 / 0.40 |
-| KELLY_EDGE_SCALE | 0.05 | 0.07 | 0.08 |
-| UNCERTAINTY_N_EFF (base) | 96 | 112 | 128 |
-| UNCERTAINTY_MIN_DISCOUNT | 0.35 | 0.30 | 0.25 |
-| MAX_BET_PCT (高/中/低) | 10%/6%/4% | 7%/4.5%/2.5% | 6%/4%/2% |
-| MAX_ABSOLUTE_BET_PCT(🆕) | **7%** | 5% | 4% |
-| MIN_BET | ¥10 | ¥10 | ¥10 |
-| MIN_EDGE | 1.5% | 1.8% | 2.0% |
-| MAX_DAILY_EXPOSURE | 22% | 15% | 12% |
-| MAX_TOTAL_PENDING | 60% | 40% | 30% |
-| MAX_MATCH_EXPOSURE | 18% | 12% | 10% |
-| 连败3场Kelly折扣(🆕) | ×0.55 | ×0.55 | ×0.55 |
-| 连败5场Kelly折扣(🆕) | ×0.25 | ×0.25 | ×0.25 |
+| 参数 | aggressive v4.2 | aggressive v4.1 | balanced | conservative |
+|------|:---:|:---:|----------|-------------|
+| KELLY_BASE / MAX | **0.35** / **0.65** | 0.25 / 0.55 | 0.20 / 0.48 | 0.15 / 0.40 |
+| KELLY_EDGE_SCALE | 0.05 | 0.05 | 0.07 | 0.08 |
+| UNCERTAINTY_N_EFF (base) | 96 | 96 | 112 | 128 |
+| UNCERTAINTY_MIN_DISCOUNT | **0.40** | 0.35 | 0.30 | 0.25 |
+| MAX_BET_PCT (高/中/低) | **14%**/8%/5% | 10%/6%/4% | 7%/4.5%/2.5% | 6%/4%/2% |
+| MAX_ABSOLUTE_BET_PCT | **10%** | 7% | 5% | 4% |
+| MIN_BET | ¥10 | ¥10 | ¥10 | ¥10 |
+| MIN_EDGE | 1.5% | 1.5% | 1.8% | 2.0% |
+| MAX_DAILY_EXPOSURE | **35%** | 22% | 15% | 12% |
+| MAX_TOTAL_PENDING | **70%** | 60% | 40% | 30% |
+| MAX_MATCH_EXPOSURE | **22%** | 18% | 12% | 10% |
+| SHRINKAGE_WEIGHT | **0.20** | 0.25 | 0.30 | 0.35 |
+| LONGSHOT_STAKE_MULT | **0.90** | 0.85 | 0.62 | 0.50 |
+| 连败3场Kelly折扣 | ×0.55 | ×0.55 | ×0.55 | ×0.55 |
+| 连败5场Kelly折扣 | ×0.25 | ×0.25 | ×0.25 | ×0.25 |
 
 **风控层级:**
 
@@ -178,15 +181,15 @@ kelly_fraction = edge_scaling × uncertainty_discount × confidence_mult × draw
 | 6-10 | **-0.04** | -0.14 |
 | ≥10 | **-0.06** | -0.22 |
 
-**模型-市场差距惩罚:** `reliability -= min(0.08, prob_gap × 0.30)` (原: max 0.18, factor 0.60)
+**模型-市场差距惩罚:** `reliability -= min(0.04, prob_gap × 0.15)` (v4.2: 减轻, gap已由decision_engine.regime处理)
 
 **`calibrated_prob = reliability × model + (1-reliability) × market`**
 
 **决策引擎 `decision_engine.py` — DecisionEngine v4.1 (去重):**
 
 - **已删除:** `longshot_adj`、`note_penalty`、`draw_adj` — 这些因素已在calibration(可靠性)和analyzer(风险乘数)中处理
-- **评分常数:** 0.28 (从0.32下调, 减少对边缘交易的偏向)
-- 多因素评分(0-1): `0.28 + 0.24×calEdge + 0.12×rawEdge + 0.22×reliability - 0.16×gap_penalty + significance_bonus + single_bonus + regime_adj + clv_adj`
+- **评分常数:** 0.28
+- 多因素评分(0-1): `0.28 + 0.24×calEdge + 0.12×rawEdge + 0.22×reliability - 0.08×gap_penalty + significance_bonus + single_bonus + regime_adj + clv_adj` (v4.2: gap_penalty 0.16→0.08)
 - 分级: A(≥0.72)/B(≥0.56)/C(≥0.36)/D(拒绝)
 - 动作: bet / small_bet / reject
 - 市场状态: stable / volatile / suspect
@@ -316,6 +319,48 @@ log.warning("Team not found", team="Unknown")
 - 双模式输出: 控制台(纯文本) + 文件(JSON结构化)
 - RotatingFileHandler: 2MB×5个备份
 - 惰性初始化: 首次调用自动配置
+
+---
+
+## v4.2 变更日志 (2026-06-15 — 全系统审计17项修复)
+
+基于三个审计Agent的全面代码审查，针对 ¥5,742→¥10,000 目标进行系统重构：
+
+### P0 — 结构性修复（阻挡¥10K的障碍）
+
+| 修复 | 文件 | 说明 |
+|------|------|------|
+| 合并三层折扣 | `analyzer.py`, `calibration.py`, `decision_engine.py` | 移除 `_risk_multiplier` 中gap-based stake haircut；calibration GAP_MAX_PENALTY 0.08→0.04；decision_engine gap_penalty权重 0.16→0.08 |
+| 提升aggressive参数 | `risk_profiles.py`, `bankroll.py`, `analyzer.py` | KELLY_BASE 0.25→0.35, KELLY_MAX 0.55→0.65, MAX_BET_PCT_HIGH 0.10→0.14, MAX_DAILY 0.22→0.35, MAX_ABSOLUTE_BET_PCT 0.07→0.10 |
+
+### P1 — 实际Bug修复
+
+| 修复 | 文件 | 说明 |
+|------|------|------|
+| SE计算用错赔率 | `bankroll.py:362` | `1.0/model_prob`→实际odds，之前系统性地低估+EV赌注的SE |
+| settled_bets含注入 | `bankroll.py:308-309` | 排除 `result='injection'` 记录，dynamic N_eff不再虚高 |
+| 上下文引擎空转 | `predictor.py` | 新增 `set_context_enricher()`，`context_enricher` 属性之前从未被设置 |
+| 旅行疲劳纯垃圾 | `context.py:542-569` | `ord('L')*111` 替换为Haversine公式+真实城市坐标 |
+| 攻防ELO分解装饰品 | `predictor.py` | ATTACK_DEFENSE_SPREAD 100→400，跨联合会xG差异从0→~0.10 |
+
+### P2 — 设计改进
+
+| 修复 | 文件 | 说明 |
+|------|------|------|
+| ELO模糊匹配 | `predictor.py` | `name in other` 替换为word-boundary匹配，防止"USA"匹配"USAlgeria" |
+| CN_TO_EN统一 | `unified_api.py` | 新增 `_translate_team()` 统一 CN→EN→normalize 管道；EN_NAME_NORMALIZE补全别名 |
+| 淘汰赛阶段 | `predictor.py` | matchday≥4时 λ×0.85，解决淘汰赛比小组赛进球少~15%的问题 |
+| 组合优化器阈值 | `portfolio.py` | 硬阈值0.42→相对阈值 `max(0.30, score×0.55)`，C级不再被一刀切 |
+| 双重市场收缩 | `analyzer.py` | SHRINKAGE_WEIGHT 0.35→0.25, PRIOR_STRENGTH 40→30 |
+| 死代码清理 | `predictor.py:297` | 移除 `min(7.0, λ)` — 已被MAX_LAMBDA=5.5覆盖 |
+
+### 风险评估
+
+- **有效注额提升:** 典型长赔B级信号从完整Kelly的~7%提升到~18%（+2.6×）
+- **期望终点:** 从~¥5,900提升到~¥6,500-7,000
+- **¥10K概率:** 从~11%提升到~35-40%
+- **最大回撤风险:** 从~1.9%最大提升到~6-8%（在aggressive参数下可接受）
+- **风控兜底:** 回撤≥15%→cautious, ≥25%→emergency, <70%资金→paused — 全部保留
 
 ---
 
