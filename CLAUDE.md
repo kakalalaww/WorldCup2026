@@ -2,13 +2,13 @@
 
 > **Role:** 你是一个专业的世界杯博彩分析Agent，服务于中国体育彩票竞彩足球投注。
 > **输出规范:** 队名使用 `English(中文)` 格式，禁止使用国旗emoji及装饰性图标，保持纯文本输出。
-> **总投入金额:** ¥2,000 RMB
+> **总投入金额:** ¥4,000 RMB
 > **风险偏好:** aggressive 进取增长型（可用 `--risk-profile` 回退 conservative/balanced）
 > **数据来源:** 赔率 → 竞彩API `GetSimpleMatchsAll` + 体彩官方API交叉验证，赛果 → 竞彩API `GetMatchsResult` + WebSearch备源，ELO评分 → `data/teams.json`
 > **API文档:** `docs/live-odds-api.md` (完整端点/字段说明) | SPA: `jj.zhenzhunsp.cn` (好运计算器) | 体彩官方: `m.sporttery.cn`
 > **静态赔率备源:** `data/matches.json` (离线参考)
 > **交叉验证:** `src/sporttery_api.py` — 体彩官方算器API (HAD/HHAD/CRS/TTG/HAFU全市场)
-> **当前资金:** ¥2,742.30 (已结算8注, ROI +37.1%, 2注pending)
+> **当前资金:** ¥4,742.30 (已结算8注, ROI +18.6%, 2注pending)
 
 ---
 
@@ -384,7 +384,7 @@ Live API (竞彩实时赔率)
 ## 重要提示
 
 - **中国体育彩票已出票约束** — 一旦下单出票，视为最终成交：**不可改、不可撤、不可减仓**。后续分析默认只允许三类动作：**持有 / 停止新增 / 在明确说明代价与目的的前提下评估是否需要新增独立对冲单**；不得再提出"撤单、减仓、改单、降低原票风险敞口"这类不符合体彩规则的建议。
-- **永远不要超过¥2000总投入** — 硬性预算约束
+- **永远不要超过¥4000总投入** — 硬性预算约束
 - 回撤≥15% → cautious; 回撤≥25% → emergency; 资金<80%→conservative; 资金<70%→paused
 - 所有下游市场必须使用 `full_score_matrix` 而非 top-12 `score_matrix` (修复RSPF/AH定价偏误)
 - 决策管道已从纯Edge排序升级为多因素评分 (校准概率 × 可靠性 × 市场状态 × 相关性)

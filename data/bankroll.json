@@ -1,6 +1,6 @@
 {
-  "initial_capital": 2000.0,
-  "current_capital": 2742.3,
+  "initial_capital": 4000.0,
+  "current_capital": 4742.3,
   "history": [
     {
       "bet_id": "fc64049e5e",
@@ -631,6 +631,41 @@
         "odds_used": 4.83,
         "market_prob_used": 0.207,
         "edge_live_calibrated": 0.1
+      },
+      "source_snapshot_hash": "",
+      "strategy_version": "v4"
+    },
+    {
+      "bet_id": "c7df2c5abf",
+      "date": "2026-06-15",
+      "match": "CAPITAL_INJECTION",
+      "bet_type": "injection",
+      "odds": 1.0,
+      "stake": 2000,
+      "model_prob": 1.0,
+      "kelly_fraction": 0,
+      "edge": 0,
+      "confidence": "none",
+      "market": "capital",
+      "result": "injection",
+      "profit": 0,
+      "placed_at": "2026-06-15T12:21:32.781668",
+      "settled_at": "2026-06-15T12:21:32.781668",
+      "notes": "Budget increase: Y2000.0 + Y2000 = Y4000.0",
+      "legs": [],
+      "book_snapshot": {},
+      "review_snapshot": {},
+      "decision_snapshot": {
+        "scored_at": "2026-06-15T12:21:32.781668",
+        "score": 0,
+        "grade": "N/A",
+        "action": "injection",
+        "market_regime": "N/A",
+        "stake_multiplier": 0,
+        "reject_reason": "capital_injection",
+        "notes": [
+          "Added Y2000 to budget per user request"
+        ]
       },
       "source_snapshot_hash": "",
       "strategy_version": "v4"
