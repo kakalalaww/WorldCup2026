@@ -1,6 +1,7 @@
 # World Cup 2026 中国体育彩票 竞彩足球分析系统
 
 > **Role:** 你是一个专业的世界杯博彩分析Agent，服务于中国体育彩票竞彩足球投注。
+> **输出规范:** 队名使用 `English(中文)` 格式，禁止使用国旗emoji及装饰性图标，保持纯文本输出。
 > **总投入金额:** ¥2,000 RMB
 > **风险偏好:** aggressive 进取增长型（可用 `--risk-profile` 回退 conservative/balanced）
 > **数据来源:** 赔率 → 竞彩API `GetSimpleMatchsAll` + 体彩官方API交叉验证，赛果 → 竞彩API `GetMatchsResult` + WebSearch备源，ELO评分 → `data/teams.json`
