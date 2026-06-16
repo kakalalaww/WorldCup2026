@@ -91,6 +91,7 @@ def _ensure_utf8_stdio() -> None:
 def build_components(args):
     """Initialize core components and apply the workspace risk profile."""
     predictor = PoissonPredictor()
+    predictor.strict_team_lookup = True
     bankroll = Bankroll(initial_capital=args.capital)
     detector = ValueDetector(predictor, bankroll, vig_method='shin')
     applied_profile = apply_risk_profile(
@@ -120,7 +121,8 @@ def cmd_today(args, bankroll: Bankroll, generator: PickGenerator):
               f"Profile: {getattr(bankroll, 'risk_profile', 'unconfigured')}")
 
     if args.live:
-        live = get_live_matches(refresh=not args.offline)
+        generator.detector.predictor.clear_identity_quarantine()
+        live = get_live_matches(refresh=not args.offline, predictor=generator.detector.predictor)
         matches = live_matches_to_analyzer_matches(
             live,
             include_non_single=args.include_non_single,
@@ -129,6 +131,8 @@ def cmd_today(args, bankroll: Bankroll, generator: PickGenerator):
         result = generator.daily_picks_from_matches(target_date, matches)
         ui.info(f"Live odds mode: {len(live)} API matches loaded; "
                 f"{len(matches)} analyzer rows.")
+        if generator.detector.predictor.identity_quarantine:
+            ui.warning(f"Identity quarantine: skipped {len(generator.detector.predictor.identity_quarantine)} unresolved rows")
     else:
         result = generator.daily_picks(target_date)
 
@@ -172,7 +176,8 @@ def cmd_all(args, bankroll: Bankroll, detector: ValueDetector):
               f"Profile: {getattr(bankroll, 'risk_profile', 'unconfigured')}")
 
     if args.live:
-        live = get_live_matches(refresh=not args.offline)
+        detector.predictor.clear_identity_quarantine()
+        live = get_live_matches(refresh=not args.offline, predictor=detector.predictor)
         matches = live_matches_to_analyzer_matches(
             live,
             include_non_single=args.include_non_single,
@@ -181,6 +186,8 @@ def cmd_all(args, bankroll: Bankroll, detector: ValueDetector):
         value_bets = detector.analyze_matches(matches)
         ui.info(f"Live odds mode: {len(live)} API matches loaded; "
                 f"{len(matches)} analyzer rows.")
+        if detector.predictor.identity_quarantine:
+            ui.warning(f"Identity quarantine: skipped {len(detector.predictor.identity_quarantine)} unresolved rows")
     else:
         value_bets = detector.analyze_all_matches()
 
@@ -435,21 +442,21 @@ def _settle_parlay_bet(bet, result_map):
 
 
 def cmd_fetch_results(args, bankroll: Bankroll, predictor: PoissonPredictor):
-    """Fetch match results with multi-tier fallback (API → cache → WebSearch)."""
-    ui.header("Fetching Match Results", "竞彩 API → GetMatchsResult + 本地缓存备源")
+    """Fetch match results with the unified result store."""
+    ui.header("Fetching Match Results", "竞彩 API / 传统足彩桥 / 本地缓存 / 内置已知赛果")
 
     try:
-        from results_fetcher import fetch_results_with_fallback
-        results = fetch_results_with_fallback()
-        src_label = "API + cache" if results else "multi-tier"
+        from result_store import fetch_live_results_with_fallback
+        results = fetch_live_results_with_fallback()
+        src_label = "result_store"
         ui.success(f"Fetched {len(results)} finished match(es) [{src_label}]")
     except Exception as e:
         ui.error(f"Failed to fetch results: {e}")
         return
 
     if not results:
-        ui.info("No finished matches found (API + cache both empty). "
-                "Try: WebSearch for results, then add via results_fetcher.add_manual_result()")
+        ui.info("No finished matches found. "
+                "You can still add a manual cache result via results_fetcher.add_manual_result().")
         return
 
     # Display results
@@ -716,11 +723,11 @@ def cmd_backtest(args):
             replayable_matches = []
         if replayable_matches:
             print()
-            print(f"  Replayable 1X2 settled wins/pushes also available: {len(replayable_matches)} "
+            print(f"  Replayable 1X2 settled wins/pushes subset also available: {len(replayable_matches)} "
                   f"({replayable_matches[0].date} → {replayable_matches[-1].date})")
         else:
             print()
-            print("  Note: no trustworthy match-level replay slice available yet; "
+            print("  Note: no trustworthy match-level replay subset available yet; "
                   "current bankroll contains no uniquely reconstructable settled 1X2 tickets.")
         return
     elif not real_data_path and os.path.exists('data/matches.json'):
@@ -806,7 +813,12 @@ def cmd_export(args):
 
 def cmd_live(args, bankroll: Bankroll, detector: ValueDetector):
     """Show live API odds availability and best model edges."""
-    live = get_live_matches(refresh=not args.offline, world_cup_only=not args.allow_non_world_cup)
+    detector.predictor.clear_identity_quarantine()
+    live = get_live_matches(
+        refresh=not args.offline,
+        world_cup_only=not args.allow_non_world_cup,
+        predictor=detector.predictor,
+    )
     matches = live_matches_to_analyzer_matches(
         live,
         include_non_single=args.include_non_single,
@@ -818,6 +830,8 @@ def cmd_live(args, bankroll: Bankroll, detector: ValueDetector):
         "Live Odds Snapshot",
         f"{len(live)} matches from API | Profile: {getattr(bankroll, 'risk_profile', 'unconfigured')}",
     )
+    if detector.predictor.identity_quarantine:
+        ui.warning(f"Identity quarantine: skipped {len(detector.predictor.identity_quarantine)} unresolved match rows")
     print(f"  Analyzer rows: {len(matches)} | include_rspf={args.include_rspf} | "
           f"include_non_single={args.include_non_single}")
     print()
@@ -878,8 +892,13 @@ def _parse_json_arg(raw: str, label: str):
 
 def cmd_review_orders(args, bankroll: Bankroll, predictor: PoissonPredictor, detector: ValueDetector):
     """Re-evaluate pending orders against live odds."""
-    live = get_live_matches(refresh=not args.offline, world_cup_only=not args.allow_non_world_cup)
-    reviews = review_pending_orders(bankroll, predictor, detector, live)
+    predictor.clear_identity_quarantine()
+    live = get_live_matches(
+        refresh=not args.offline,
+        world_cup_only=not args.allow_non_world_cup,
+        predictor=predictor,
+    )
+    reviews = review_pending_orders(bankroll, predictor, detector, live, persist=not args.offline)
 
     ui.header("Pending Order Re-evaluation", f"{len(reviews)} pending orders")
     if not reviews:
@@ -957,6 +976,7 @@ def cmd_place_bet(args, bankroll: Bankroll):
     decision_snapshot = {}
     try:
         predictor = PoissonPredictor()
+        predictor.strict_team_lookup = True
         detector = ValueDetector(predictor, bankroll, vig_method='shin')
         apply_risk_profile(bankroll, detector, requested_name=getattr(args, 'risk_profile', None))
         decision_snapshot = detector.build_manual_decision_snapshot(
@@ -1069,7 +1089,7 @@ Examples:
     parser.add_argument('--data', type=str,
                        help='Backtest data JSON with settled real matches')
     parser.add_argument('--backtest-from-bankroll', action='store_true',
-                       help='Analyze settled bankroll tickets directly (no fabricated match results)')
+                        help='Run ticket replay analytics from bankroll history (not a historical market backtest)')
     parser.add_argument('--compare', action='store_true',
                        help='Compare multiple strategies in backtest')
 

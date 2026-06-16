@@ -565,30 +565,42 @@ class MatchContextEnricher:
              math.sin(dlon / 2) ** 2)
         return r * 2.0 * math.atan2(math.sqrt(a), math.sqrt(1.0 - a))
 
-    def travel_fatigue(self, home: str, away: str) -> float:
+    def travel_to_venue(self, team: str, venue_name: str) -> float:
         """
-        Estimate travel fatigue in ELO points using haversine distance.
+        Estimate one team's travel burden to the venue in ELO points.
 
-        City coords are pre-defined for all 2026 World Cup host cities.
-        ~10 ELO points per 3000 km travel.
-        Returns a negative value (fatigue reduces effective ELO).
+        Returns a negative value because travel is a fatigue cost.
         """
-        home_base = TEAM_BASES.get(home, '')
-        away_base = TEAM_BASES.get(away, '')
-
-        if not home_base or not away_base:
+        if not venue_name:
             return 0.0
 
-        coords_h = self.CITY_COORDS.get(home_base)
-        coords_a = self.CITY_COORDS.get(away_base)
-
-        if not coords_h or not coords_a:
+        base_city = TEAM_BASES.get(team, '')
+        venue = self.get_venue(venue_name)
+        if not base_city or not venue:
             return 0.0
 
-        dist_km = self._haversine_km(coords_h[0], coords_h[1],
-                                      coords_a[0], coords_a[1])
-        # ~10 ELO points per 3000 km travel
+        coords_base = self.CITY_COORDS.get(base_city)
+        coords_venue = self.CITY_COORDS.get(venue.city)
+        if not coords_base or not coords_venue:
+            return 0.0
+
+        dist_km = self._haversine_km(
+            coords_base[0], coords_base[1],
+            coords_venue[0], coords_venue[1],
+        )
         return -dist_km / 3000.0 * 10.0
+
+    def travel_diff(self, home: str, away: str, venue_name: str) -> float:
+        """
+        Relative travel effect in home-minus-away ELO space.
+
+        If away travels more, the modifier is positive for the home team.
+        """
+        if not venue_name:
+            return 0.0
+        home_cost = self.travel_to_venue(home, venue_name)
+        away_cost = self.travel_to_venue(away, venue_name)
+        return home_cost - away_cost
 
     def enrich_elo_diff(self, home: str, away: str,
                         venue_name: str = '',
@@ -597,10 +609,6 @@ class MatchContextEnricher:
                         neutral_venue: bool = True) -> float:
         """
         Calculate enriched ELO differential including all context factors.
-
-        v5: Returns (effective_diff, warnings).  When context data is missing
-        (empty form/injury databases), the delta is zero and a warning is
-        emitted so the caller knows the enrichment is a no-op.
 
         Returns: effective ELO difference (home - away).
         """
@@ -636,8 +644,8 @@ class MatchContextEnricher:
                 if abs(alt_mod) > 5:
                     modifiers.append((f'Altitude ({venue.altitude_m}m)', alt_mod))
 
-        # 4. Travel fatigue — always computed (uses hardcoded city coords)
-        travel_mod = self.travel_fatigue(home, away)
+        # 4. Travel fatigue — only meaningful when the venue is known
+        travel_mod = self.travel_diff(home, away, venue_name)
         if abs(travel_mod) > 5:
             modifiers.append(('Travel', travel_mod))
 

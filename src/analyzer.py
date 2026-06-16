@@ -44,6 +44,9 @@ class ValueBet:
     recommended_stake: float
     confidence: str            # 'high', 'medium', 'low'
     analysis: str
+    probability_layer: str = 'exec'
+    market_prob_source: str = 'de_vig'
+    market_prob_quality: str = 'de_vigged'
     raw_details: Dict = field(default_factory=dict)
 
 
@@ -482,12 +485,12 @@ class ValueDetector:
                             odds_1x2: Dict[str, float], market_name: str) -> List[ValueBet]:
         implied_1x2 = self.implied_probabilities(odds_1x2)
         outcomes_1x2 = [
-            ('home', pred.prob_home, odds_1x2['home'], implied_1x2['home'],
-             pred.fair_odds_home, pred.home),
-            ('draw', pred.prob_draw, odds_1x2['draw'], implied_1x2['draw'],
-             pred.fair_odds_draw, 'Draw'),
-            ('away', pred.prob_away, odds_1x2['away'], implied_1x2['away'],
-             pred.fair_odds_away, pred.away),
+            ('home', pred.exec_prob_home, odds_1x2['home'], implied_1x2['home'],
+             pred.exec_fair_odds_home, pred.home),
+            ('draw', pred.exec_prob_draw, odds_1x2['draw'], implied_1x2['draw'],
+             pred.exec_fair_odds_draw, 'Draw'),
+            ('away', pred.exec_prob_away, odds_1x2['away'], implied_1x2['away'],
+             pred.exec_fair_odds_away, pred.away),
         ]
 
         bets: List[ValueBet] = []
@@ -616,6 +619,7 @@ class ValueDetector:
         details = {
             'expected_goals': (pred.expected_goals_home, pred.expected_goals_away),
             'elo_diff': pred.elo_diff,
+            'probability_layer': 'exec' if market == '1X2' else 'raw',
             'model_prob_raw': model_p_raw,
             'model_prob_shrunk': model_p_shrunk,
             'model_prob_calibrated': model_p,
@@ -657,6 +661,9 @@ class ValueDetector:
             fair_odds=1.0 / model_p if model_p > 0 else 999,
             recommended_stake=stake,
             confidence=confidence,
+            probability_layer='exec' if market == '1X2' else 'raw',
+            market_prob_source='de_vig',
+            market_prob_quality='de_vigged',
             analysis=self._build_1x2_analysis(
                 pred, bet_type, model_p, market_imp, edge, market_odds,
                 fair_odds, edge_ci, model_p_raw, shrinkage, market,
@@ -708,7 +715,7 @@ class ValueDetector:
         calibration / decision / replay analytics used by auto-generated picks.
         """
         market_key = self._normalize_market_name(market)
-        market_prob = self._infer_market_probability(
+        market_prob, market_prob_source, market_prob_quality = self._infer_market_probability(
             market=market_key,
             bet_type=bet_type,
             odds=odds,
@@ -784,6 +791,8 @@ class ValueDetector:
             'reject_reason': decision.reject_reason,
             'notes': calibration.notes + confidence_notes + risk_notes + decision.notes,
             'market_prob': market_prob,
+            'market_prob_source': market_prob_source,
+            'market_prob_quality': market_prob_quality,
             'raw_prob': model_prob_raw,
             'shrunk_prob': model_p_shrunk,
             'calibrated_prob': calibrated_prob,
@@ -813,13 +822,13 @@ class ValueDetector:
         return market
 
     def _infer_market_probability(self, *, market: str, bet_type: str, odds: float,
-                                  book_snapshot: Optional[Dict[str, Any]] = None) -> float:
+                                  book_snapshot: Optional[Dict[str, Any]] = None) -> Tuple[float, str, str]:
         book_snapshot = dict(book_snapshot or {})
         for key in ('market_prob', 'implied_prob', 'selection_implied_prob'):
             value = book_snapshot.get(key)
             try:
                 if value is not None:
-                    return float(value)
+                    return float(value), key, 'provided'
             except (TypeError, ValueError):
                 pass
 
@@ -832,7 +841,7 @@ class ValueDetector:
         if market == '1X2' and odds_map and bet_type in ('home', 'draw', 'away'):
             try:
                 implied = self.implied_probabilities({k: float(v) for k, v in odds_map.items()})
-                return float(implied[bet_type])
+                return float(implied[bet_type]), 'odds_map_de_vig', 'de_vigged'
             except (TypeError, ValueError, KeyError):
                 pass
 
@@ -840,10 +849,10 @@ class ValueDetector:
         try:
             ref_odds = float(current_odds if current_odds is not None else odds)
             if ref_odds > 1.0:
-                return 1.0 / ref_odds
+                return 1.0 / ref_odds, 'single_odds_inverse', 'weak_inverse'
         except (TypeError, ValueError, ZeroDivisionError):
             pass
-        return 0.0
+        return 0.0, 'missing', 'missing'
 
     @staticmethod
     def _infer_single_available(market: str, book_snapshot: Optional[Dict[str, Any]] = None) -> Optional[bool]:
@@ -1096,6 +1105,9 @@ class PickGenerator:
                         'home': pred.prob_home,
                         'draw': pred.prob_draw,
                         'away': pred.prob_away,
+                        'home_raw': pred.raw_prob_home,
+                        'draw_raw': pred.raw_prob_draw,
+                        'away_raw': pred.raw_prob_away,
                     },
                     'expected_goals': (pred.expected_goals_home, pred.expected_goals_away),
                     'elo_diff': pred.elo_diff,

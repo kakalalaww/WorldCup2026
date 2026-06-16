@@ -351,11 +351,13 @@ def format_diagnostics_report(
 
 def main():
     import argparse
+    from calibration import ProbabilityCalibrator
     parser = argparse.ArgumentParser(description="Calibration Diagnostics")
     parser.add_argument("--brief", action="store_true", help="Summary only")
     parser.add_argument("--bankroll", type=str, default="data/bankroll.json")
     args = parser.parse_args()
 
+    ProbabilityCalibrator().save_registry()
     points = extract_calibration_points(args.bankroll)
     print(format_diagnostics_report(points, brief=args.brief))
 

@@ -41,6 +41,7 @@ class CoreRegressionTests(unittest.TestCase):
         h, push, a = pred.handicap_prob(-3.0)
         self.assertAlmostEqual(h + push + a, 1.0, places=8)
         self.assertGreater(len(pred.full_score_matrix), len(pred.score_matrix))
+        self.assertAlmostEqual(pred.prob_home + pred.prob_draw + pred.prob_away, 1.0, places=8)
 
     def test_pending_stats_and_settlement_do_not_duplicate_history(self):
         fd, path = tempfile.mkstemp(suffix='.json')
@@ -89,10 +90,10 @@ class CoreRegressionTests(unittest.TestCase):
             apply_risk_profile(bankroll, requested_name='aggressive')
             today = date.today().isoformat()
             bankroll.place_bet(today, 'Today Match', 'home', 2.0, 0.55, 50, 'medium', persist=True)
-            bankroll.place_bet('2026-06-18', 'Future Match', 'away', 5.0, 0.25, 200, 'low', persist=True)
+            bankroll.place_bet('2026-06-18', 'Future Match', 'away', 5.0, 0.25, 100, 'low', persist=True)
 
             stats = bankroll.stats()
-            self.assertEqual(stats.pending_stake, 250)
+            self.assertEqual(stats.pending_stake, 150)
             self.assertAlmostEqual(stats.available_for_daily, bankroll.daily_exposure_limit() - 50)
         finally:
             for suffix in ('', '.bak', '.tmp'):
@@ -107,6 +108,17 @@ class CoreRegressionTests(unittest.TestCase):
         self.assertEqual(predictor.get_elo('South Korea'), predictor.get_elo('SouthKorea'))
         self.assertEqual(predictor.get_elo('Saudi Arabia'), predictor.get_elo('SaudiArabia'))
         self.assertEqual(predictor.get_elo('Cape Verde'), predictor.get_elo('CapeVerde'))
+
+    def test_strict_team_lookup_rejects_unknown_team_in_live_mode(self):
+        predictor = PoissonPredictor(os.path.join(ROOT, 'data', 'teams.json'))
+        predictor.strict_team_lookup = True
+        with self.assertRaises(Exception):
+            predictor.predict_match('England', 'NotARealTeam')
+
+    def test_research_mode_can_explicitly_fallback_unknown_team(self):
+        predictor = PoissonPredictor(os.path.join(ROOT, 'data', 'teams.json'))
+        predictor.strict_team_lookup = False
+        self.assertEqual(predictor.get_elo('NotARealTeam'), 1700.0)
 
     def test_predictor_context_flag_is_respected(self):
         predictor = PoissonPredictor(os.path.join(ROOT, 'data', 'teams.json'))
@@ -216,6 +228,36 @@ class CoreRegressionTests(unittest.TestCase):
         self.assertEqual(m.date, '2026-06-12')
         self.assertEqual(m.spf_odds['away'], 4.75)
         self.assertEqual(m.rspf_odds['home'], 3.5)
+
+    def test_live_payload_unknown_team_goes_to_identity_quarantine(self):
+        predictor = PoissonPredictor(os.path.join(ROOT, 'data', 'teams.json'))
+        predictor.strict_team_lookup = True
+        payload = {
+            'code': 0,
+            'data': [{
+                'dateFormat': '2026-06-12 周五',
+                'list': [{
+                    'homeChs': '英格兰',
+                    'awayChs': '不存在队名',
+                    'leagueChs': '世界杯',
+                    'lotteryId': '周五999',
+                    'matchTime': '2026-06-13T03:00:00',
+                    'goalFoot': -1,
+                    'singleSpfFoot': True,
+                    'singleRqspfFoot': False,
+                    'spfWinFoot': 1.61,
+                    'spfEqualFoot': 3.36,
+                    'spfLoseFoot': 4.75,
+                }]
+            }]
+        }
+        matches = parse_live_payload(payload, predictor=predictor)
+        self.assertEqual(matches, [])
+        self.assertEqual(len(predictor.identity_quarantine), 1)
+        item = predictor.identity_quarantine[0]
+        self.assertEqual(item['source'], 'live_api.parse_live_payload')
+        self.assertEqual(item['raw_home'], '英格兰')
+        self.assertEqual(item['raw_away'], '不存在队名')
 
     def test_aggressive_profile_is_workspace_default(self):
         self.assertEqual(DEFAULT_PROFILE_NAME, 'aggressive')
@@ -404,6 +446,57 @@ class CoreRegressionTests(unittest.TestCase):
             reloaded = Bankroll(initial_capital=2000, save_path=path)
             self.assertTrue(reloaded.history[0].review_snapshot)
             self.assertIn('reviewed_at', reloaded.history[0].review_snapshot)
+        finally:
+            for suffix in ('', '.bak', '.tmp'):
+                try:
+                    os.remove(path + suffix)
+                except FileNotFoundError:
+                    pass
+
+    def test_review_orders_can_skip_persist_side_effects(self):
+        fd, path = tempfile.mkstemp(suffix='.json')
+        os.close(fd)
+        try:
+            with open(path, 'w', encoding='utf-8') as f:
+                json.dump({'initial_capital': 2000, 'current_capital': 2000, 'history': []}, f)
+
+            predictor = PoissonPredictor(os.path.join(ROOT, 'data', 'teams.json'))
+            bankroll = Bankroll(initial_capital=2000, save_path=path)
+            detector = ValueDetector(predictor, bankroll)
+            bankroll.place_bet(
+                date='2026-06-18',
+                match='England vs Croatia',
+                bet_type='away',
+                odds=5.25,
+                model_prob=0.269,
+                stake=50,
+                confidence='medium',
+                market='1X2',
+                persist=True,
+            )
+            live_matches = [
+                LiveMatch(
+                    date='2026-06-18',
+                    match_time='2026-06-18T04:00:00',
+                    lottery_id='周三022',
+                    home='England',
+                    away='Croatia',
+                    home_chs='英格兰',
+                    away_chs='克罗地亚',
+                    league='世界杯',
+                    goal=-1,
+                    spf_odds={'home': 1.55, 'draw': 3.40, 'away': 5.25},
+                    rspf_odds=None,
+                    single_spf=True,
+                    single_rqspf=False,
+                    raw={},
+                )
+            ]
+            before = os.path.getmtime(path)
+            reviews = review_pending_orders(bankroll, predictor, detector, live_matches, persist=False)
+            after = os.path.getmtime(path)
+            self.assertEqual(len(reviews), 1)
+            self.assertEqual(before, after)
         finally:
             for suffix in ('', '.bak', '.tmp'):
                 try:

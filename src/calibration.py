@@ -14,7 +14,10 @@ system is known to be fragile:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List, Optional
+from datetime import datetime
+from typing import Dict, List, Optional
+
+from core import read_json_file, write_json_atomically
 
 
 @dataclass
@@ -51,6 +54,39 @@ class ProbabilityCalibrator:
 
     MIN_RELIABILITY = 0.25
     MAX_RELIABILITY = 0.92
+    REGISTRY_PATH = "data/model_registry/calibration.json"
+
+    def __init__(self, registry_path: str = REGISTRY_PATH):
+        self.registry_path = registry_path
+        self.registry = self._load_registry()
+
+    def _load_registry(self) -> Dict:
+        payload = read_json_file(self.registry_path, default=None)
+        if not isinstance(payload, dict):
+            return self._default_registry()
+        markets = payload.get("markets", {})
+        if not isinstance(markets, dict):
+            return self._default_registry()
+        return payload
+
+    def _default_registry(self) -> Dict:
+        return {
+            "schema_version": "v1",
+            "updated_at": datetime.now().isoformat(timespec="seconds"),
+            "generated_by": "ProbabilityCalibrator",
+            "markets": {
+                market: {
+                    "reliability": value,
+                    "sample_count": 0,
+                    "source_window": "bootstrap",
+                    "notes": "code default",
+                }
+                for market, value in self.BASE_RELIABILITY.items()
+            },
+        }
+
+    def save_registry(self) -> None:
+        write_json_atomically(self.registry_path, self.registry, backup=True)
 
     def odds_band(self, odds: float) -> str:
         if odds < 2.0:
@@ -90,7 +126,8 @@ class ProbabilityCalibrator:
         """
         market_key = market if market in self.BASE_RELIABILITY else '1X2'
         band = self.odds_band(odds)
-        reliability = self.BASE_RELIABILITY.get(market_key, 0.68)
+        registry_entry = (self.registry.get("markets", {}) or {}).get(market_key, {})
+        reliability = float(registry_entry.get("reliability", self.BASE_RELIABILITY.get(market_key, 0.68)))
 
         notes: List[str] = []
 

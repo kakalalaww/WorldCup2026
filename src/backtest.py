@@ -86,7 +86,7 @@ class BacktestResult:
 
 @dataclass
 class BankrollReplayReport:
-    """Analytics view over settled bankroll tickets without fabricating match results."""
+    """Ticket replay analytics over settled bankroll history, not a historical market backtest."""
     bankroll_path: str
     initial_capital: float
     current_capital: float
@@ -804,7 +804,7 @@ def format_backtest_report(result: BacktestResult) -> str:
 
 
 def format_bankroll_replay_report(report: BankrollReplayReport) -> str:
-    """Render a settled-ticket analytics report from bankroll history."""
+    """Render a settled-ticket replay analytics report from bankroll history."""
     avg_clv_str = f"{report.avg_clv:+.1%}" if report.avg_clv is not None else "--"
     avg_decision_str = f"{report.avg_decision_score:.3f}" if report.avg_decision_score is not None else "--"
     avg_repriced_stake_str = (
@@ -813,10 +813,11 @@ def format_bankroll_replay_report(report: BankrollReplayReport) -> str:
     )
     lines = [
         "=" * 70,
-        "  BANKROLL REPLAY REPORT",
+        "  BANKROLL TICKET REPLAY REPORT",
         "=" * 70,
         "",
         f"  Source:               {report.bankroll_path}",
+        "  Scope:                settled ticket analytics only (not historical market backtest)",
         "",
         "  CAPITAL & TICKETS",
         "  " + "-" * 50,

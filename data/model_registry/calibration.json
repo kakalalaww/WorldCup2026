@@ -1,0 +1,37 @@
+{
+  "schema_version": "v1",
+  "updated_at": "2026-06-16T00:00:00",
+  "generated_by": "phase2-bootstrap",
+  "markets": {
+    "1X2": {
+      "reliability": 0.82,
+      "sample_count": 8,
+      "source_window": "settled bankroll through 2026-06-16",
+      "notes": "phase2 baseline"
+    },
+    "RSPF": {
+      "reliability": 0.74,
+      "sample_count": 8,
+      "source_window": "settled bankroll through 2026-06-16",
+      "notes": "phase2 baseline"
+    },
+    "over_under": {
+      "reliability": 0.76,
+      "sample_count": 8,
+      "source_window": "settled bankroll through 2026-06-16",
+      "notes": "phase2 baseline"
+    },
+    "btts": {
+      "reliability": 0.74,
+      "sample_count": 8,
+      "source_window": "settled bankroll through 2026-06-16",
+      "notes": "phase2 baseline"
+    },
+    "parlay": {
+      "reliability": 0.55,
+      "sample_count": 8,
+      "source_window": "settled bankroll through 2026-06-16",
+      "notes": "phase2 baseline"
+    }
+  }
+}

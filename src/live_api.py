@@ -13,11 +13,12 @@ from datetime import datetime
 from typing import Dict, Iterable, List, Optional
 
 from core import (
-    CN_TO_EN, get_team_registry, http_get, normalize_team_name,
+    CN_TO_EN, UnknownTeamError, get_team_registry, http_get, normalize_team_name,
     JC_SIMPLE, JC_RESULTS, CACHE_JC_SIMPLE, CACHE_JC_RESULTS,
     UA_DESKTOP, TTL_ODDS, TTL_RESULTS,
 )
 from odds_history import OddsTracker
+from predictor import PoissonPredictor
 
 
 WORLD_CUP_LEAGUE_KEYWORDS = ("世界杯", "world cup", "fifa world cup")
@@ -164,7 +165,7 @@ def load_live_payload(path: str = CACHE_JC_SIMPLE) -> Dict:
         return json.load(f)
 
 
-def parse_live_payload(payload: Dict) -> List[LiveMatch]:
+def parse_live_payload(payload: Dict, predictor: Optional[PoissonPredictor] = None) -> List[LiveMatch]:
     if payload.get("code") not in (0, "0", None):
         raise ValueError(f"Live API returned non-success code: {payload.get('code')}")
 
@@ -177,9 +178,21 @@ def parse_live_payload(payload: Dict) -> List[LiveMatch]:
             match_time = raw.get("matchTime", "")
             home = CN_TO_EN.get(home_chs, home_chs)
             away = CN_TO_EN.get(away_chs, away_chs)
-            # Normalize through core
-            home = normalize_team_name(home)
-            away = normalize_team_name(away)
+            try:
+                home = normalize_team_name(home, strict=True)
+                away = normalize_team_name(away, strict=True)
+            except UnknownTeamError as exc:
+                if predictor is not None:
+                    predictor.quarantine_identity_issue(
+                        source="live_api.parse_live_payload",
+                        raw_home=home_chs,
+                        raw_away=away_chs,
+                        translated_home=home,
+                        translated_away=away,
+                        reason=str(exc),
+                        raw=raw,
+                    )
+                continue
 
             spf = _odds_or_none(
                 raw,
@@ -241,15 +254,16 @@ def get_live_matches(refresh: bool = True,
                      *,
                      world_cup_only: bool = True,
                      teams_path: str = "data/teams.json",
-                     record_history: bool = True) -> List[LiveMatch]:
+                     record_history: bool = True,
+                     predictor: Optional[PoissonPredictor] = None) -> List[LiveMatch]:
     if refresh:
         payload = fetch_live_payload(cache_path=cache_path)
     else:
         payload = load_live_payload(cache_path)
-    matches = parse_live_payload(payload)
+    matches = parse_live_payload(payload, predictor=predictor)
     if world_cup_only:
         matches = filter_world_cup_matches(matches, teams_path=teams_path)
-    if record_history:
+    if record_history and refresh:
         _record_odds_history(matches)
     return matches
 
@@ -302,7 +316,7 @@ def load_live_results(path: str = CACHE_JC_RESULTS) -> List[LiveResult]:
     return parse_live_results(payload)
 
 
-def parse_live_results(payload: Dict) -> List[LiveResult]:
+def parse_live_results(payload: Dict, predictor: Optional[PoissonPredictor] = None) -> List[LiveResult]:
     if payload.get("code") not in (0, "0", None):
         raise ValueError(f"Results API returned non-success code: {payload.get('code')}")
 
@@ -315,8 +329,21 @@ def parse_live_results(payload: Dict) -> List[LiveResult]:
         away_chs = raw.get("awayteamchs", "")
         home = CN_TO_EN.get(home_chs, home_chs)
         away = CN_TO_EN.get(away_chs, away_chs)
-        home = normalize_team_name(home)
-        away = normalize_team_name(away)
+        try:
+            home = normalize_team_name(home, strict=True)
+            away = normalize_team_name(away, strict=True)
+        except UnknownTeamError as exc:
+            if predictor is not None:
+                predictor.quarantine_identity_issue(
+                    source="live_api.parse_live_results",
+                    raw_home=home_chs,
+                    raw_away=away_chs,
+                    translated_home=home,
+                    translated_away=away,
+                    reason=str(exc),
+                    raw=raw,
+                )
+            continue
 
         try:
             goal = int(raw.get("goal", "0").lstrip("+"))

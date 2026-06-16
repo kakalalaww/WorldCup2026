@@ -4,7 +4,7 @@
 > **输出规范:** 队名使用 `English(中文)` 格式，禁止使用国旗emoji及装饰性图标，保持纯文本输出。
 > **总投入金额:** ¥5,000 RMB (已注入¥3,000追加)
 > **风险偏好:** aggressive 进取增长型（可用 `--risk-profile` 回退 conservative/balanced）
-> **数据来源:** 赔率 → 竞彩API `GetSimpleMatchsAll` + 体彩官方API交叉验证，赛果 → 竞彩API `GetMatchsResult` + WebSearch备源，ELO评分 → `data/teams.json`
+> **数据来源:** 赔率 → 竞彩API `GetSimpleMatchsAll` + 体彩官方API交叉验证，赛果 → `src/result_store.py` 统一收口（竞彩API / 传统足彩桥 / 本地缓存 / 内置已知赛果），ELO评分 → `data/teams.json`
 > **API文档:** `docs/live-odds-api.md` (完整端点/字段说明) | SPA: `jj.zhenzhunsp.cn` (好运计算器) | 体彩官方: `m.sporttery.cn`
 > **静态赔率备源:** `data/matches.json` (离线参考，22场)
 > **交叉验证:** `src/sporttery_api.py` — 体彩官方算器API (HAD/HHAD/CRS/TTG/HAFU全市场)
@@ -237,7 +237,7 @@ python src/calibration_diagnostics.py --brief  # 摘要
 
 **两种模式:**
 1. **Walk-forward:** 逐日模拟, 可选赛后ELO更新; 策略: kelly/flat/quarter_kelly
-2. **BankrollReplayReport:** ticket-level分析 (不虚构历史), 输出Grade/Regime breakdown, 平均CLV/决策分数/重定价注额
+2. **BankrollReplayReport:** ticket replay analytics（不虚构历史, 非历史市场回测）, 输出Grade/Regime breakdown, 平均CLV/决策分数/重定价注额
 
 ### 6. 锦标赛模拟 `simulator.py`
 
@@ -306,7 +306,7 @@ results = api.fetch_results_with_fallback()   # 赛果(三级备源)
 ```
 1. 竞彩 GetMatchsResult (主)
 2. 竞彩 GetTraditionaMatchs.czscore (桥)
-3. WebSearch (备)
+3. 本地 manual cache / embedded known_results (备)
 ```
 
 ### 10. 结构化日志 `logger.py` 🆕
@@ -332,7 +332,7 @@ log.warning("Team not found", team="Unknown")
 **方案 — 三级备源:**
 
 1. **竞彩 `GetMatchsResult`** (主, 快速+结构化) — 比赛窗口期及时拉取
-2. **本地缓存 `data/live/known_results.json`** (备) — 从WebSearch预填充
+2. **本地缓存 `data/live/known_results.json`** (备) — 手工补录缓存
 3. **`KNOWN_RESULTS` 硬编码字典** (底) — 代码内嵌已知赛果
 
 **使用:**
@@ -344,7 +344,7 @@ add_manual_result("Spain", "CapeVerde", 0, 0, "2026-06-15", -1)  # 手动添加
 
 **自动轮询:** `CronCreate("47 * * * *", "python main.py --fetch-results")` — 每小时47分自动拉取赛果+结算
 
-**手动添加赛果 (WebSearch):**
+**手动添加赛果 (manual cache):**
 ```bash
 python -c "
 import sys; sys.path.insert(0,'src')

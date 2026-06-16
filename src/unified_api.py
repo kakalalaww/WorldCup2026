@@ -28,6 +28,7 @@ from core import (
     TTL_ODDS, TTL_RESULTS, TTL_STATIC,
     write_json_atomically,
 )
+from result_store import fetch_result_records_with_fallback
 
 
 # ---------------------------------------------------------------------------
@@ -223,51 +224,7 @@ class UnifiedAPI:
         return report
 
     def fetch_results_with_fallback(self) -> List[Dict]:
-        results = []
-
-        # Level 1: 竞彩 GetMatchsResult
-        jc_results = self._fetch_jc_results_raw()
-        if jc_results:
-            for r in jc_results:
-                results.append({
-                    "match_name": self._resolve_match_name(
-                        r.get("hometeamchs", ""), r.get("awayteamchs", "")),
-                    "home_score": r.get("homescore"),
-                    "away_score": r.get("awayscore"),
-                    "half_score": f"{r.get('homehalfscore',0)}-{r.get('awayhalfscore',0)}",
-                    "spf_result": r.get("spf_result"),
-                    "rqspf_result": r.get("rqspf_result"),
-                    "bf_result": r.get("bf_result"),
-                    "jq_result": r.get("jq_result"),
-                    "bqc_result": r.get("bqc_result"),
-                    "lottery_id": r.get("lotteryid", ""),
-                    "source": "jingcai_api",
-                })
-
-        # Level 2: GetTraditionaMatchs scores
-        trad = self._fetch_jc_traditional()
-        for lottery in trad.get("data", []):
-            for m in lottery.get("matchlist", []):
-                czscore = m.get("czscore", "")
-                if czscore and czscore != "":
-                    home_cn = m.get("masterteamname", "").strip()
-                    away_cn = m.get("guestteamname", "").strip()
-                    home_en = translate_team(home_cn)
-                    away_en = translate_team(away_cn)
-                    parts = czscore.split(":")
-                    if len(parts) == 2:
-                        results.append({
-                            "match_name": make_match_key(home_en, away_en),
-                            "home_score": int(parts[0]),
-                            "away_score": int(parts[1]),
-                            "half_score": m.get("czhalfscore", ""),
-                            "spf_result": m.get("result"),
-                            "infohub_match_id": m.get("infohubmatchid"),
-                            "source": "jingcai_traditional",
-                            "lottery_match_num": m.get("matchnum"),
-                        })
-
-        return results
+        return [record.to_public_dict() for record in fetch_result_records_with_fallback()]
 
     # ==================================================================
     # Data fetching (internal)
@@ -580,7 +537,9 @@ class UnifiedAPI:
 
     def _save_unified_cache(self) -> None:
         data = {
+            "schema_version": "v2",
             "updated_at": datetime.now().isoformat(),
+            "generated_by": "UnifiedAPI._save_unified_cache",
             "strategy_version": STRATEGY_VERSION,
             "total_matches": len(self._matches),
             "matches": [
@@ -610,6 +569,7 @@ class UnifiedAPI:
                     "trend_rspf": m.trend_rspf,
                     "data_sources": m.data_sources,
                     "full_score": m.full_score,
+                    "generated_at": datetime.now().isoformat(),
                 }
                 for m in self._matches
             ]

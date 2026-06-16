@@ -44,11 +44,11 @@ def _parse_match_name(match: str) -> Optional[Tuple[str, str]]:
 
 def _selection_prob(pred, bet_type: str, goal: Optional[float] = None) -> Optional[float]:
     if bet_type == "home":
-        return pred.prob_home
+        return pred.exec_prob_home
     if bet_type == "draw":
-        return pred.prob_draw
+        return pred.exec_prob_draw
     if bet_type == "away":
-        return pred.prob_away
+        return pred.exec_prob_away
     if bet_type in ("rspf_home", "rspf_draw", "rspf_away"):
         if goal is None:
             return None
@@ -381,13 +381,15 @@ def _review_parlay_2x1(bet: Bet, predictor: PoissonPredictor,
 
 def review_pending_orders(bankroll: Bankroll, predictor: PoissonPredictor,
                           detector: ValueDetector,
-                          live_matches: List[LiveMatch]) -> List[OrderReview]:
+                          live_matches: List[LiveMatch],
+                          *,
+                          persist: bool = True) -> List[OrderReview]:
     reviews: List[OrderReview] = []
     for bet in bankroll.pending_bets:
         if bet.market == "parlay" or bet.bet_type.startswith("parlay"):
             reviews.append(_review_parlay_2x1(bet, predictor, bankroll, detector, live_matches))
         else:
             reviews.append(_review_single_bet(bet, predictor, bankroll, detector, live_matches))
-    if reviews:
+    if reviews and persist:
         bankroll.save()
     return reviews

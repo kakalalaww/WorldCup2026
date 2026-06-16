@@ -25,6 +25,7 @@ from typing import Dict, Tuple, Optional
 from scipy.stats import poisson
 
 from core import (
+    STRATEGY_VERSION,
     UnknownTeamError,
     TeamRegistry,
     get_team_registry,
@@ -49,13 +50,17 @@ class MatchPrediction:
     expected_goals_away: float
 
     # 1X2 market
-    expected_score: float                  # Expected points for home (1=win, 0.5=draw, 0=loss)
-    prob_home: float
-    prob_draw: float
-    prob_away: float
-    fair_odds_home: float
-    fair_odds_draw: float
-    fair_odds_away: float
+    raw_expected_score: float             # Raw score-matrix implied expected points
+    exec_expected_score: float            # Regularized execution-layer expected points
+    raw_prob_home: float
+    raw_prob_draw: float
+    raw_prob_away: float
+    exec_prob_home: float
+    exec_prob_draw: float
+    exec_prob_away: float
+    exec_fair_odds_home: float
+    exec_fair_odds_draw: float
+    exec_fair_odds_away: float
 
     # Score matrix — top scorelines with probabilities
     score_matrix: Dict[str, float] = field(default_factory=dict)
@@ -72,6 +77,48 @@ class MatchPrediction:
 
     # Exact total goals distribution
     total_goals_dist: Dict[int, float] = field(default_factory=dict)
+
+    # Provenance / governance
+    model_version: str = STRATEGY_VERSION
+    probability_layer: str = "raw+exec"
+    context_applied: bool = False
+    context_components: Tuple[str, ...] = ()
+    identity_resolution_mode: str = "strict"
+
+    @property
+    def expected_score(self) -> float:
+        """Backward-compatible alias: execution-layer expected points."""
+        return self.exec_expected_score
+
+    @property
+    def prob_home(self) -> float:
+        """Backward-compatible alias: execution-layer home win probability."""
+        return self.exec_prob_home
+
+    @property
+    def prob_draw(self) -> float:
+        """Backward-compatible alias: execution-layer draw probability."""
+        return self.exec_prob_draw
+
+    @property
+    def prob_away(self) -> float:
+        """Backward-compatible alias: execution-layer away win probability."""
+        return self.exec_prob_away
+
+    @property
+    def fair_odds_home(self) -> float:
+        """Backward-compatible alias: execution-layer fair odds."""
+        return self.exec_fair_odds_home
+
+    @property
+    def fair_odds_draw(self) -> float:
+        """Backward-compatible alias: execution-layer fair odds."""
+        return self.exec_fair_odds_draw
+
+    @property
+    def fair_odds_away(self) -> float:
+        """Backward-compatible alias: execution-layer fair odds."""
+        return self.exec_fair_odds_away
 
     def most_likely_score(self) -> Tuple[str, float]:
         """Return (score_str, prob) of the most likely exact score."""
@@ -203,6 +250,7 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
         self.context_enricher = None  # Set via set_context_enricher()
         self.use_context = False
         self.strict_team_lookup = False
+        self.identity_quarantine: list[dict] = []
 
     def set_context_enricher(self, enricher):
         """Wire up the context enrichment module for form/injuries/venue/etc.
@@ -237,6 +285,30 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
             if key_lower in (team_lower, resolved_lower):
                 return key
         return None
+
+    def clear_identity_quarantine(self) -> None:
+        self.identity_quarantine.clear()
+
+    def quarantine_identity_issue(
+        self,
+        *,
+        source: str,
+        raw_home: str = "",
+        raw_away: str = "",
+        translated_home: str = "",
+        translated_away: str = "",
+        reason: str = "",
+        raw: Optional[Dict] = None,
+    ) -> None:
+        self.identity_quarantine.append({
+            "source": source,
+            "raw_home": raw_home,
+            "raw_away": raw_away,
+            "translated_home": translated_home,
+            "translated_away": translated_away,
+            "reason": reason,
+            "raw": dict(raw or {}),
+        })
 
     # ------------------------------------------------------------------
     # ELO helpers
@@ -312,6 +384,12 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
 
         Returns (λ_home, λ_away, effective_elo_diff).
         """
+        strict_lookup = self.strict_team_lookup
+        if self._resolve_team_key(home, strict=strict_lookup) is None:
+            raise UnknownTeamError(f"Team '{home}' not found in database")
+        if self._resolve_team_key(away, strict=strict_lookup) is None:
+            raise UnknownTeamError(f"Team '{away}' not found in database")
+
         attack_h, defense_h = self._get_attack_defense_elo(home)
         attack_a, defense_a = self._get_attack_defense_elo(away)
 
@@ -328,6 +406,7 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
 
         context_delta = 0.0
         enricher = getattr(self, 'context_enricher', None)
+        context_components = []
         if context and enricher and getattr(self, 'use_context', False):
             enriched = enricher.enrich_elo_diff(
                 home=home,
@@ -341,6 +420,8 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
             base_no_context = self.get_elo(home) - self.get_elo(away)
             context_delta = enriched - base_no_context
             effective_diff += context_delta
+            if abs(context_delta) > 1e-9:
+                context_components.append("effective_elo_context")
 
         # Attack vs Defense → expected goals
         # Home attack vs Away defense
@@ -367,6 +448,19 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
         λ_away = max(self.MIN_LAMBDA, λ_away)
 
         return λ_home, λ_away, effective_diff
+
+    @staticmethod
+    def _regularize_1x2(raw_home: float, raw_draw: float, raw_away: float) -> Tuple[float, float, float]:
+        """Regularize raw 1X2 probabilities into an execution layer."""
+        α = 0.2
+        n = 1.0
+        exec_home = (raw_home * n + α * 0.38) / (n + α)
+        exec_draw = (raw_draw * n + α * 0.27) / (n + α)
+        exec_away = (raw_away * n + α * 0.35) / (n + α)
+        total = exec_home + exec_draw + exec_away
+        if total <= 0:
+            return 1 / 3, 1 / 3, 1 / 3
+        return exec_home / total, exec_draw / total, exec_away / total
 
     def _dixon_coles_adjustment(self, h: int, a: int,
                                  λ_home: float, λ_away: float) -> float:
@@ -468,26 +562,21 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
         score_dict = self._score_distribution(λ_home, λ_away)
 
         # --- 1X2 ---
-        prob_home = sum(p for (h, a), p in score_dict.items() if h > a)
-        prob_draw = sum(p for (h, a), p in score_dict.items() if h == a)
-        prob_away = sum(p for (h, a), p in score_dict.items() if h < a)
-
-        # Regularisation to avoid extreme probabilities (reduced weight for sharper differentiation)
-        α = 0.2  # regularization weight (pseudo-counts, reduced from 0.5)
-        n = 1.0
-        prob_home = (prob_home * n + α * 0.38) / (n + α)
-        prob_draw = (prob_draw * n + α * 0.27) / (n + α)
-        prob_away = (prob_away * n + α * 0.35) / (n + α)
-        total = prob_home + prob_draw + prob_away
-        prob_home, prob_draw, prob_away = prob_home / total, prob_draw / total, prob_away / total
+        raw_prob_home = sum(p for (h, a), p in score_dict.items() if h > a)
+        raw_prob_draw = sum(p for (h, a), p in score_dict.items() if h == a)
+        raw_prob_away = sum(p for (h, a), p in score_dict.items() if h < a)
+        exec_prob_home, exec_prob_draw, exec_prob_away = self._regularize_1x2(
+            raw_prob_home, raw_prob_draw, raw_prob_away
+        )
 
         # Fair odds
-        fair_home = 1.0 / prob_home if prob_home > 0.002 else 500.0
-        fair_draw = 1.0 / prob_draw if prob_draw > 0.002 else 500.0
-        fair_away = 1.0 / prob_away if prob_away > 0.002 else 500.0
+        fair_home = 1.0 / exec_prob_home if exec_prob_home > 0.002 else 500.0
+        fair_draw = 1.0 / exec_prob_draw if exec_prob_draw > 0.002 else 500.0
+        fair_away = 1.0 / exec_prob_away if exec_prob_away > 0.002 else 500.0
 
-        # Expected score (for ELO update)
-        expected_score = prob_home + 0.5 * prob_draw
+        # Expected score
+        raw_expected_score = raw_prob_home + 0.5 * raw_prob_draw
+        exec_expected_score = exec_prob_home + 0.5 * exec_prob_draw
 
         # --- Top scorelines ---
         top_scores = dict(sorted(score_dict.items(), key=lambda x: x[1], reverse=True)[:12])
@@ -510,24 +599,47 @@ class PoissonPredictor:  # Keeping class name for backward compatibility
             if p > 0.0001:
                 total_goals[total_g] = p
 
+        context_components: Tuple[str, ...] = ()
+        context_applied = bool(
+            context and getattr(self, 'context_enricher', None) and getattr(self, 'use_context', False)
+        )
+        if context_applied:
+            bits = []
+            if context.get('venue_name'):
+                bits.append('venue')
+            if context.get('standings'):
+                bits.append('standings')
+            if context.get('group'):
+                bits.append('group')
+            context_components = tuple(bits)
+
         return MatchPrediction(
             home=home,
             away=away,
             elo_diff=elo_diff,
             expected_goals_home=λ_home,
             expected_goals_away=λ_away,
-            expected_score=expected_score,
-            prob_home=prob_home,
-            prob_draw=prob_draw,
-            prob_away=prob_away,
-            fair_odds_home=fair_home,
-            fair_odds_draw=fair_draw,
-            fair_odds_away=fair_away,
+            raw_expected_score=raw_expected_score,
+            exec_expected_score=exec_expected_score,
+            raw_prob_home=raw_prob_home,
+            raw_prob_draw=raw_prob_draw,
+            raw_prob_away=raw_prob_away,
+            exec_prob_home=exec_prob_home,
+            exec_prob_draw=exec_prob_draw,
+            exec_prob_away=exec_prob_away,
+            exec_fair_odds_home=fair_home,
+            exec_fair_odds_draw=fair_draw,
+            exec_fair_odds_away=fair_away,
             score_matrix=score_matrix,
             full_score_matrix=score_dict,
             over_under=over_under,
             btts=btts,
             total_goals_dist=total_goals,
+            model_version=STRATEGY_VERSION,
+            probability_layer="raw+exec",
+            context_applied=context_applied,
+            context_components=context_components,
+            identity_resolution_mode="strict" if self.strict_team_lookup else "fallback",
         )
 
     # ------------------------------------------------------------------

@@ -41,6 +41,10 @@ class Bet:
     strategy_version: str = "v5"
     raw_match_key: str = ""
     manual_settlement_required: bool = False
+    imported: bool = False
+    source_type: str = "system"
+    import_batch_id: str = ""
+    import_reason: str = ""
 
 
 @dataclass
@@ -157,9 +161,10 @@ class Bankroll:
         if used_backup:
             print("Bankroll recovered from backup.")
 
+        history_payload = data.get("history", [])
         self.initial_capital = float(data.get("initial_capital", self.initial_capital))
         self.current_capital = float(data.get("current_capital", self.initial_capital))
-        self.history = self._deserialize_history(data.get("history", []))
+        self.history = self._deserialize_history(history_payload)
         self._rebuild_runtime_state(persisted_current=self.current_capital)
 
         report = self.validate_integrity()
@@ -199,6 +204,10 @@ class Bankroll:
                     strategy_version=str(raw.get("strategy_version", "v5")),
                     raw_match_key=str(raw.get("raw_match_key", raw.get("match", ""))),
                     manual_settlement_required=bool(raw.get("manual_settlement_required", False)),
+                    imported=bool(raw.get("imported", False)),
+                    source_type=str(raw.get("source_type", "system")),
+                    import_batch_id=str(raw.get("import_batch_id", "")),
+                    import_reason=str(raw.get("import_reason", "")),
                 )
                 if not bet.bet_id:
                     bet.bet_id = self._make_bet_id(bet, i)
@@ -286,6 +295,9 @@ class Bankroll:
             self._equity_curve = report["equity_curve"]
 
         payload = {
+            "schema_version": "v2",
+            "generated_at": datetime.now().isoformat(timespec="seconds"),
+            "generated_by": "Bankroll.save",
             "initial_capital": self.initial_capital,
             "current_capital": self.current_capital,
             "integrity": {
@@ -323,6 +335,10 @@ class Bankroll:
             "source_snapshot_hash": bet.source_snapshot_hash,
             "strategy_version": bet.strategy_version,
             "manual_settlement_required": bet.manual_settlement_required,
+            "imported": bet.imported,
+            "source_type": bet.source_type,
+            "import_batch_id": bet.import_batch_id,
+            "import_reason": bet.import_reason,
         }
 
     # ------------------------------------------------------------------
@@ -466,6 +482,42 @@ class Bankroll:
         used = self.date_exposure(bet_date, include_pending=True) if bet_date else self.pending_exposure + self._daily_stake_total
         return max(0.0, self.daily_exposure_limit() - used)
 
+    def effective_ticket_cap(
+        self,
+        *,
+        confidence: str,
+        bet_date: Optional[str] = None,
+        match: Optional[str] = None,
+        extra_exposure: float = 0.0,
+    ) -> Dict[str, float]:
+        normalized_match = self._normalize_match_name(match) if match else ""
+        max_by_conf = self.max_bet_for_confidence(confidence)
+        max_by_absolute = self.MAX_ABSOLUTE_BET
+        max_by_dynamic_absolute = self.current_capital * self.MAX_ABSOLUTE_BET_PCT
+        max_by_exposure = self.available_daily_exposure(bet_date) - extra_exposure
+        max_by_total_pending = self.available_total_pending_exposure() - extra_exposure
+        max_by_match = (
+            self.current_capital * self.MAX_MATCH_EXPOSURE - self.match_exposure(normalized_match, include_pending=True)
+            if normalized_match else self.current_capital * self.MAX_MATCH_EXPOSURE
+        )
+        effective_max = min(
+            max_by_conf,
+            max_by_absolute,
+            max_by_dynamic_absolute,
+            max_by_exposure,
+            max_by_total_pending,
+            max_by_match,
+        )
+        return {
+            "max_by_confidence": max_by_conf,
+            "max_by_absolute": max_by_absolute,
+            "max_by_dynamic_absolute": max_by_dynamic_absolute,
+            "max_by_exposure": max_by_exposure,
+            "max_by_total_pending": max_by_total_pending,
+            "max_by_match": max_by_match,
+            "effective_max": max(0.0, effective_max),
+        }
+
     def recommended_stake(
         self,
         model_prob: float,
@@ -491,10 +543,12 @@ class Bankroll:
 
         kelly_frac = self.adaptive_kelly_fraction(edge_pct, confidence, model_prob, odds)
         kelly_stake = kelly_full * kelly_frac * self.current_capital
-        max_by_conf = self.max_bet_for_confidence(confidence)
-        max_by_exposure = self.available_daily_exposure(bet_date) - extra_exposure
-        max_by_total_pending = self.available_total_pending_exposure() - extra_exposure
-        effective_max = min(max_by_conf, max_by_exposure, max_by_total_pending, self.MAX_ABSOLUTE_BET)
+        cap = self.effective_ticket_cap(
+            confidence=confidence,
+            bet_date=bet_date,
+            extra_exposure=extra_exposure,
+        )
+        effective_max = cap["effective_max"]
 
         if kelly_stake < self.MIN_BET:
             stake = 0.0
@@ -516,9 +570,7 @@ class Bankroll:
             "current_bankroll": self.current_capital,
             "drawdown_mode": self.drawdown_mode,
             "consecutive_losses": self._consecutive_losses,
-            "max_by_confidence": max_by_conf,
-            "max_by_exposure": max_by_exposure,
-            "max_by_total_pending": max_by_total_pending,
+            **cap,
             "pending_exposure": self.pending_exposure,
             "bet_date": bet_date,
             "risk_profile": self.risk_profile,
@@ -554,18 +606,25 @@ class Bankroll:
             raise ValueError("date is required")
         if not match:
             raise ValueError("match is required")
-        if allow_bypass or not persist:
+        if allow_bypass:
             return
 
-        normalized_match = self._normalize_match_name(match)
-        dynamic_cap = self.current_capital * self.MAX_ABSOLUTE_BET_PCT
-        if stake > dynamic_cap + 1e-6:
-            raise ValueError(f"stake exceeds dynamic absolute cap: {stake:.2f} > {dynamic_cap:.2f}")
-        if self.pending_exposure + stake > self.total_pending_exposure_limit() + 1e-6:
-            raise ValueError("stake exceeds total pending exposure limit")
-        if self.date_exposure(date, include_pending=True) + stake > self.daily_exposure_limit() + 1e-6:
+        cap = self.effective_ticket_cap(
+            confidence=confidence,
+            bet_date=date,
+            match=match,
+        )
+        if stake > cap["max_by_absolute"] + 1e-6:
+            raise ValueError(f"stake exceeds static absolute cap: {stake:.2f} > {cap['max_by_absolute']:.2f}")
+        if stake > cap["max_by_dynamic_absolute"] + 1e-6:
+            raise ValueError(f"stake exceeds dynamic absolute cap: {stake:.2f} > {cap['max_by_dynamic_absolute']:.2f}")
+        if stake > cap["max_by_confidence"] + 1e-6:
+            raise ValueError(f"stake exceeds confidence cap: {stake:.2f} > {cap['max_by_confidence']:.2f}")
+        if stake > cap["max_by_exposure"] + 1e-6:
             raise ValueError("stake exceeds daily exposure limit")
-        if self.match_exposure(normalized_match, include_pending=True) + stake > self.current_capital * self.MAX_MATCH_EXPOSURE + 1e-6:
+        if stake > cap["max_by_total_pending"] + 1e-6:
+            raise ValueError("stake exceeds total pending exposure limit")
+        if stake > cap["max_by_match"] + 1e-6:
             raise ValueError("stake exceeds per-match exposure limit")
 
     def place_bet(
@@ -585,6 +644,11 @@ class Bankroll:
         decision_snapshot: Optional[Dict[str, Any]] = None,
         source_snapshot_hash: str = "",
         strategy_version: str = "v5",
+        imported: bool = False,
+        source_type: str = "system",
+        import_batch_id: str = "",
+        import_reason: str = "",
+        allow_bypass: bool = False,
     ) -> Bet:
         self._validate_bet_inputs(
             date=date,
@@ -596,6 +660,7 @@ class Bankroll:
             confidence=confidence,
             market=market,
             persist=persist,
+            allow_bypass=allow_bypass,
         )
         normalized_match = self._normalize_match_name(match)
         edge_pct = self.edge(model_prob, odds)
@@ -635,6 +700,10 @@ class Bankroll:
             source_snapshot_hash=source_snapshot_hash,
             strategy_version=strategy_version or "v5",
             manual_settlement_required=manual_settlement_required,
+            imported=imported,
+            source_type=source_type or "system",
+            import_batch_id=import_batch_id or "",
+            import_reason=import_reason or "",
         )
         bet.bet_id = self._make_bet_id(bet, len(self.history))
 
@@ -649,7 +718,55 @@ class Bankroll:
             self.save()
         return bet
 
-    def record_external_bet(
+    def record_historical_import(
+        self,
+        *,
+        date: str,
+        match: str,
+        bet_type: str,
+        odds: float,
+        model_prob: float,
+        stake: float,
+        confidence: str = "low",
+        market: str = "1X2",
+        notes: str = "",
+        legs: Optional[List[Dict[str, Any]]] = None,
+        book_snapshot: Optional[Dict[str, Any]] = None,
+        decision_snapshot: Optional[Dict[str, Any]] = None,
+        source_snapshot_hash: str = "",
+        strategy_version: str = "v5",
+        reason: str = "",
+        import_batch_id: str = "",
+    ) -> Bet:
+        if not reason:
+            raise ValueError("record_historical_import requires a reason")
+        bet = self.place_bet(
+            date=date,
+            match=match,
+            bet_type=bet_type,
+            odds=odds,
+            model_prob=model_prob,
+            stake=stake,
+            confidence=confidence,
+            market=market,
+            persist=False,
+            notes=(notes + f"\n[historical-import] {reason}").strip(),
+            legs=legs,
+            book_snapshot=book_snapshot,
+            decision_snapshot=decision_snapshot,
+            source_snapshot_hash=source_snapshot_hash,
+            strategy_version=strategy_version,
+            imported=True,
+            source_type="historical_import",
+            import_batch_id=import_batch_id,
+            import_reason=reason,
+            allow_bypass=True,
+        )
+        self.history.append(bet)
+        self.save()
+        return bet
+
+    def record_live_external_bet(
         self,
         *,
         date: str,
@@ -669,8 +786,8 @@ class Bankroll:
         reason: str = "",
     ) -> Bet:
         if not reason:
-            raise ValueError("record_external_bet requires a reason")
-        bet = self.place_bet(
+            raise ValueError("record_live_external_bet requires a reason")
+        return self.place_bet(
             date=date,
             match=match,
             bet_type=bet_type,
@@ -679,17 +796,17 @@ class Bankroll:
             stake=stake,
             confidence=confidence,
             market=market,
-            persist=False,
-            notes=(notes + f"\n[external-import] {reason}").strip(),
+            persist=True,
+            notes=(notes + f"\n[live-external] {reason}").strip(),
             legs=legs,
             book_snapshot=book_snapshot,
             decision_snapshot=decision_snapshot,
             source_snapshot_hash=source_snapshot_hash,
             strategy_version=strategy_version,
+            imported=False,
+            source_type="live_external",
+            import_reason=reason,
         )
-        self.history.append(bet)
-        self.save()
-        return bet
 
     def update_review_snapshot(self, bet: Bet, snapshot: Dict[str, Any], persist: bool = True) -> None:
         bet.review_snapshot = dict(snapshot or {})

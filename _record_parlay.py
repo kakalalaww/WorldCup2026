@@ -2,7 +2,7 @@
 
 用途：
 - 将已出票但未经过主 CLI 下单入口的串关票，按结构化 legs 安全补录到账本
-- 强制通过 `Bankroll.record_external_bet()`，避免脚本直接改写 JSON 破坏完整性
+- 强制通过 `Bankroll.record_historical_import()`，避免脚本直接改写 JSON 破坏完整性
 
 示例：
   python _record_parlay.py --preset netherlands-ivorycoast-t2
@@ -115,7 +115,7 @@ def main() -> None:
         print(json.dumps(payload, indent=2, ensure_ascii=False))
         return
 
-    bet = bankroll.record_external_bet(
+    bet = bankroll.record_historical_import(
         date=payload["date"],
         match=payload["match"],
         bet_type=payload["bet_type"],
@@ -129,6 +129,7 @@ def main() -> None:
         decision_snapshot=payload["decision_snapshot"],
         reason=args.reason,
         strategy_version="v5",
+        import_batch_id=f"preset:{args.preset}",
     )
     print(
         f"已录入: {bet.bet_id} | {bet.match} | @{bet.odds:.2f} × ¥{bet.stake:.0f} | "

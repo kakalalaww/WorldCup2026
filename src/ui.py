@@ -166,7 +166,8 @@ class TerminalUI:
         rows = []
 
         for p in predictions:
-            model_str = f"{p.get('prob_home', 0):.0%}/{p.get('prob_draw', 0):.0%}/{p.get('prob_away', 0):.0%}"
+            model = p.get('model', p)
+            model_str = f"{model.get('home', p.get('prob_home', 0)):.0%}/{model.get('draw', p.get('prob_draw', 0)):.0%}/{model.get('away', p.get('prob_away', 0)):.0%}"
             edge = p.get('edge', 0)
             conf = p.get('confidence', 'low')
             stake = p.get('recommended_stake', 0)
