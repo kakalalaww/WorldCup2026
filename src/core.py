@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 
-STRATEGY_VERSION = "v5"
+STRATEGY_VERSION = "v5.2"
 
 
 class UnknownTeamError(ValueError):

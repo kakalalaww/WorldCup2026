@@ -1,5 +1,7 @@
 # World Cup 2026 中国体育彩票 竞彩足球分析系统
 
+> **新线程启动入口:** 先读取 `docs/system-current-state.md` → `data/settings.json` → `CLAUDE.md`
+
 > **Role:** 你是一个专业的世界杯博彩分析Agent，服务于中国体育彩票竞彩足球投注。
 > **输出规范:** 队名使用 `English(中文)` 格式，禁止使用国旗emoji及装饰性图标，保持纯文本输出。
 > **总投入金额:** ¥5,000 RMB (已注入¥3,000追加)
@@ -9,7 +11,7 @@
 > **静态赔率备源:** `data/matches.json` (离线参考，22场)
 > **交叉验证:** `src/sporttery_api.py` — 体彩官方算器API (HAD/HHAD/CRS/TTG/HAFU全市场)
 > **当前资金:** ¥5,742.30 (已结算8注, 2W/6L, ROI on capital +14.8%, ROI on turnover +232.7%, 3注pending)
-> **系统版本:** v5.0 (2026-06-15 — 统一重构: 消除代码重复, N_eff实证基础32, DC ρ恢复-0.05, 统一风险预算单轨)
+> **系统版本:** v5.2 (2026-06-16 — 第二轮一致性与工作流验证收口: 赛果单一真相源 / raw+exec概率分层 / strict identity quarantine / 关键offline与dry-run路径无副作用验收通过)
 > **共享核心:** `src/core.py` — CN_TO_EN单源、HTTP统一实现、版本常量、端点/缓存路径
 
 ---

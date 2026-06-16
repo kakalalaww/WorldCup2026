@@ -4,8 +4,19 @@
   "total_budget": 5000,
   "currency": "CNY",
   "updated_at": "2026-06-16T12:00:00+08:00",
-  "version": "v5.1",
-  "notes": "v5.1: 赛果备源系统 — 新建src/results_fetcher.py三级fallback(竞彩API→本地缓存→硬编码), 修复GetMatchsResult只保留数小时赛果导致历史数据丢失的问题, Cron每小时47分自动轮询, 15场已知赛果预填充, known_results.json缓存.",
+  "version": "v5.2",
+  "notes": "v5.2: 第二轮一致性与工作流验证收口 — result_store统一赛果真相源, raw/exec概率分层, strict team lookup+identity quarantine, 统一ticket cap contract, offline/dry-run关键工作流无副作用验证通过.",
+  "agent_bootstrap": {
+    "read_first": [
+      "CLAUDE.md",
+      "AGENTS.md",
+      "data/settings.json",
+      "docs/system-current-state.md"
+    ],
+    "current_branch": "codex/system-remediation",
+    "latest_commit": "accc124",
+    "status": "synced-and-verified"
+  },
   "changes_v5_1": [
     "新增: src/results_fetcher.py — 三级赛果备源 (API → 缓存 → 硬编码KNOWN_RESULTS)",
     "新增: data/live/known_results.json — 15场已知赛果缓存 (A-H组第一轮)",
@@ -14,6 +25,15 @@
     "自动化: Cron '47 * * * *' — 每小时47分自动 python main.py --fetch-results",
     "已知问题: GetMatchsResult API仅在完赛数小时内保留赛果; 体彩官方赛果API受EdgeOne WAF保护(HTTP 567)",
     "手动添加: results_fetcher.add_manual_result(home, away, hs, aws, date, goal)"
+  ],
+  "changes_v5_2": [
+    "统一: src/result_store.py 成为赛果单一真相源，CLI与UnifiedAPI统一读取",
+    "统一: predictor.py 引入 raw/exec 概率分层，1X2执行与比分分布语义分离",
+    "统一: bankroll.py 引入 effective_ticket_cap()，下注/推荐/导入共用同一cap契约",
+    "强化: strict_team_lookup 在线路径默认开启，未知球队进入 identity_quarantine",
+    "强化: --fetch-results --dry-run / --review-orders --offline / --live-snapshot --offline 已验证无状态副作用",
+    "新增: tests/test_invariants.py，覆盖结果真相源/概率不变量/资金契约不变量",
+    "新增: docs/system-current-state.md 作为新线程启动识别入口"
   ],
   "changes_v5": [
     "架构: 新建src/core.py共享层 — CN_TO_EN单源, http_get()统一实现, 版本常量STRATEGY_VERSION='v5'",

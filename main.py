@@ -1,5 +1,5 @@
 """
-World Cup 2026 Betting Analysis System v5.0
+World Cup 2026 Betting Analysis System v5.2
 ============================================
 2026世界杯 中国体育彩票 竞彩足球分析系统 (v5统一重构版)
 
