@@ -4,21 +4,25 @@ import sys
 import tempfile
 import unittest
 from datetime import date
+from io import StringIO
+from types import SimpleNamespace
+from unittest.mock import patch
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SRC = os.path.join(ROOT, 'src')
 sys.path.insert(0, SRC)
 
-from bankroll import Bankroll
-from analyzer import ValueDetector, remove_vig_shin, remove_vig_multiplicative
-from live_api import parse_live_payload
-from predictor import PoissonPredictor
-from calibration import ProbabilityCalibrator
-from decision_engine import DecisionEngine
-from risk_profiles import apply_risk_profile, resolve_profile, DEFAULT_PROFILE_NAME
-from order_review import review_pending_orders
-from live_api import LiveMatch
-from backtest import load_bankroll_replay_report
+from bankroll import Bankroll  # noqa: E402
+from analyzer import ValueDetector, remove_vig_shin, remove_vig_multiplicative  # noqa: E402
+from live_api import parse_live_payload  # noqa: E402
+from predictor import PoissonPredictor  # noqa: E402
+from calibration import ProbabilityCalibrator  # noqa: E402
+from decision_engine import DecisionEngine  # noqa: E402
+from risk_profiles import apply_risk_profile, resolve_profile, DEFAULT_PROFILE_NAME  # noqa: E402
+from order_review import review_pending_orders  # noqa: E402
+from live_api import LiveMatch  # noqa: E402
+from backtest import load_bankroll_replay_report  # noqa: E402
+from ui import export_markdown_report  # noqa: E402
 
 
 class CoreRegressionTests(unittest.TestCase):
@@ -96,6 +100,90 @@ class CoreRegressionTests(unittest.TestCase):
                     os.remove(path + suffix)
                 except FileNotFoundError:
                     pass
+
+    def test_team_registry_aliases_resolve_to_canonical_elo(self):
+        predictor = PoissonPredictor(os.path.join(ROOT, 'data', 'teams.json'))
+        self.assertEqual(predictor.get_elo('South Africa'), predictor.get_elo('SouthAfrica'))
+        self.assertEqual(predictor.get_elo('South Korea'), predictor.get_elo('SouthKorea'))
+        self.assertEqual(predictor.get_elo('Saudi Arabia'), predictor.get_elo('SaudiArabia'))
+        self.assertEqual(predictor.get_elo('Cape Verde'), predictor.get_elo('CapeVerde'))
+
+    def test_predictor_context_flag_is_respected(self):
+        predictor = PoissonPredictor(os.path.join(ROOT, 'data', 'teams.json'))
+
+        class DummyEnricher:
+            def enrich_elo_diff(self, **kwargs):
+                return 9999.0
+
+        predictor.set_context_enricher(DummyEnricher())
+        predictor.use_context = False
+        no_context = predictor.expected_goals('England', 'Croatia', context={'venue_name': 'MetLife Stadium'})
+        predictor.use_context = True
+        with_context = predictor.expected_goals('England', 'Croatia', context={'venue_name': 'MetLife Stadium'})
+        self.assertNotEqual(no_context[2], with_context[2])
+
+    def test_parlay_settlement_uses_structured_legs(self):
+        from main import _settle_parlay_bet
+
+        bet = SimpleNamespace(
+            market='parlay',
+            bet_type='parlay_2x1',
+            legs=[
+                {'match': 'Austria vs Jordan', 'bet_type': 'rspf_home', 'odds': 1.79},
+                {'match': 'Portugal vs DRCongo', 'bet_type': 'rspf_home', 'odds': 2.70},
+            ],
+            odds=4.83,
+        )
+        result_map = {
+            'Austria vs Jordan': SimpleNamespace(
+                is_home_win=True, is_away_win=False, is_draw=False, rqspf_result='胜'
+            ),
+            'Portugal vs DRCongo': SimpleNamespace(
+                is_home_win=True, is_away_win=False, is_draw=False, rqspf_result='胜'
+            ),
+        }
+        settled = _settle_parlay_bet(bet, result_map)
+        self.assertEqual(settled, 'win')
+        self.assertTrue(all(leg.get('status') == 'win' for leg in bet.legs))
+        self.assertGreaterEqual(bet.odds, 1.0)
+
+    def test_export_markdown_contains_pending_and_metadata(self):
+        fd, path = tempfile.mkstemp(suffix='.md')
+        os.close(fd)
+        try:
+            pending_bet = SimpleNamespace(
+                date='2026-06-18',
+                match='England vs Croatia',
+                bet_type='away',
+                odds=5.25,
+                stake=50,
+                result=None,
+            )
+            export_markdown_report(
+                {
+                    'date': '2026-06-18',
+                    'generated_at': '2026-06-16T16:00:00',
+                    'bankroll': 5742.3,
+                    'total_stake': 88,
+                    'bankroll_stats': {'pending_stake': 50},
+                    'pending_bets': [pending_bet],
+                    'source': 'daily_picks',
+                    'strategy_version': 'v5',
+                    'risk_profile': 'aggressive',
+                    'picks': [],
+                },
+                path,
+            )
+            with open(path, 'r', encoding='utf-8') as f:
+                content = f.read()
+            self.assertIn('Pending Bets', content)
+            self.assertIn('Strategy Version: v5', content)
+            self.assertIn('England vs Croatia', content)
+        finally:
+            try:
+                os.remove(path)
+            except FileNotFoundError:
+                pass
 
     def test_live_payload_parser_maps_and_preserves_markets(self):
         payload = {
@@ -263,7 +351,7 @@ class CoreRegressionTests(unittest.TestCase):
             self.assertEqual(saved.decision_snapshot.get('grade'), 'A')
             self.assertIn('score', saved.decision_snapshot)
             self.assertTrue(saved.source_snapshot_hash)
-            self.assertEqual(saved.strategy_version, 'v4')
+            self.assertEqual(saved.strategy_version, 'v5')
         finally:
             for suffix in ('', '.bak', '.tmp'):
                 try:
@@ -344,9 +432,8 @@ class CoreRegressionTests(unittest.TestCase):
                 'single_rqspf': False,
                 'lottery_id': '周三022',
             }
-            bets = detector.analyze_match(match)
             # Portfolio filter should not allow multiple same-match bets
-            from analyzer import PickGenerator
+            from analyzer import PickGenerator  # noqa: E402
             gen = PickGenerator(detector, bankroll)
             result = gen.daily_picks_from_matches('2026-06-18', [match])
             selected = result['picks']
@@ -597,8 +684,7 @@ class CoreRegressionTests(unittest.TestCase):
                     pass
 
     def test_portfolio_optimizer_sorts_by_decision_score_not_edge(self):
-        from portfolio import PortfolioOptimizer
-        predictor = PoissonPredictor(os.path.join(ROOT, 'data', 'teams.json'))
+        from portfolio import PortfolioOptimizer  # noqa: E402
         fd, path = tempfile.mkstemp(suffix='.json')
         os.close(fd)
         try:
@@ -609,11 +695,23 @@ class CoreRegressionTests(unittest.TestCase):
             # Create two value bets: one with higher edge but lower decision score
             class MockVB:
                 pass
-            vb1 = MockVB(); vb1.match = "A vs B"; vb1.bet_type = "away"; vb1.market = "1X2"
-            vb1.odds = 5.0; vb1.edge = 0.4; vb1.recommended_stake = 100
+
+            vb1 = MockVB()
+            vb1.match = "A vs B"
+            vb1.bet_type = "away"
+            vb1.market = "1X2"
+            vb1.odds = 5.0
+            vb1.edge = 0.4
+            vb1.recommended_stake = 100
             vb1.raw_details = {'decision_score': 0.35, 'decision_action': 'small_bet'}
-            vb2 = MockVB(); vb2.match = "C vs D"; vb2.bet_type = "home"; vb2.market = "1X2"
-            vb2.odds = 1.8; vb2.edge = 0.08; vb2.recommended_stake = 100
+
+            vb2 = MockVB()
+            vb2.match = "C vs D"
+            vb2.bet_type = "home"
+            vb2.market = "1X2"
+            vb2.odds = 1.8
+            vb2.edge = 0.08
+            vb2.recommended_stake = 100
             vb2.raw_details = {'decision_score': 0.75, 'decision_action': 'bet'}
             candidates = [vb1, vb2]
             result = optimizer.optimize(candidates, 500)
@@ -627,6 +725,14 @@ class CoreRegressionTests(unittest.TestCase):
                     os.remove(path + suffix)
                 except FileNotFoundError:
                     pass
+
+    def test_cli_backtest_from_bankroll_routes_without_backtest_flag(self):
+        import main as main_module  # noqa: E402
+
+        with patch.object(sys, 'argv', ['main.py', '--backtest-from-bankroll']):
+            with patch('sys.stdout', new_callable=StringIO) as fake_out:
+                main_module.main()
+        self.assertIn('Backtesting Framework', fake_out.getvalue())
 
 
 if __name__ == '__main__':

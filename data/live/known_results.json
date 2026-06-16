@@ -1,0 +1,134 @@
+{
+  "updated": "2026-06-16T11:40:38.700028",
+  "count": 16,
+  "results": [
+    {
+      "home": "Mexico",
+      "away": "SouthAfrica",
+      "home_score": 2,
+      "away_score": 0,
+      "date": "2026-06-12",
+      "goal": 0
+    },
+    {
+      "home": "SouthKorea",
+      "away": "Czechia",
+      "home_score": 2,
+      "away_score": 1,
+      "date": "2026-06-12",
+      "goal": 0
+    },
+    {
+      "home": "Canada",
+      "away": "BosniaHerzegovina",
+      "home_score": 1,
+      "away_score": 1,
+      "date": "2026-06-12",
+      "goal": 0
+    },
+    {
+      "home": "USA",
+      "away": "Paraguay",
+      "home_score": 4,
+      "away_score": 1,
+      "date": "2026-06-13",
+      "goal": -1
+    },
+    {
+      "home": "Qatar",
+      "away": "Switzerland",
+      "home_score": 1,
+      "away_score": 1,
+      "date": "2026-06-13",
+      "goal": 1
+    },
+    {
+      "home": "Brazil",
+      "away": "Morocco",
+      "home_score": 1,
+      "away_score": 1,
+      "date": "2026-06-14",
+      "goal": 0
+    },
+    {
+      "home": "Scotland",
+      "away": "Haiti",
+      "home_score": 1,
+      "away_score": 0,
+      "date": "2026-06-14",
+      "goal": -1
+    },
+    {
+      "home": "Australia",
+      "away": "Turkiye",
+      "home_score": 2,
+      "away_score": 0,
+      "date": "2026-06-13",
+      "goal": 0
+    },
+    {
+      "home": "Germany",
+      "away": "Curacao",
+      "home_score": 7,
+      "away_score": 1,
+      "date": "2026-06-14",
+      "goal": -3
+    },
+    {
+      "home": "IvoryCoast",
+      "away": "Ecuador",
+      "home_score": 1,
+      "away_score": 0,
+      "date": "2026-06-14",
+      "goal": 0
+    },
+    {
+      "home": "Netherlands",
+      "away": "Japan",
+      "home_score": 2,
+      "away_score": 2,
+      "date": "2026-06-14",
+      "goal": 0
+    },
+    {
+      "home": "Sweden",
+      "away": "Tunisia",
+      "home_score": 5,
+      "away_score": 1,
+      "date": "2026-06-14",
+      "goal": -1
+    },
+    {
+      "home": "Spain",
+      "away": "CapeVerde",
+      "home_score": 0,
+      "away_score": 0,
+      "date": "2026-06-15",
+      "goal": -1
+    },
+    {
+      "home": "Belgium",
+      "away": "Egypt",
+      "home_score": 1,
+      "away_score": 1,
+      "date": "2026-06-15",
+      "goal": 0
+    },
+    {
+      "home": "SaudiArabia",
+      "away": "Uruguay",
+      "home_score": 1,
+      "away_score": 1,
+      "date": "2026-06-15",
+      "goal": 1
+    },
+    {
+      "home": "Iran",
+      "away": "NewZealand",
+      "home_score": 2,
+      "away_score": 2,
+      "date": "2026-06-16",
+      "goal": 0
+    }
+  ]
+}

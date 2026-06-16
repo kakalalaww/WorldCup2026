@@ -27,22 +27,18 @@ import json
 import os
 import sys
 import io
-import time
-import hashlib
-from datetime import datetime, date, timedelta
-from typing import Dict, List, Optional, Tuple
+from datetime import datetime, date
+from typing import Dict, List
 from dataclasses import dataclass, field
-from collections import defaultdict
 
 # Fix Windows GBK encoding
 if not isinstance(sys.stdout, io.TextIOWrapper):
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
-import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 from predictor import PoissonPredictor
-from live_api import fetch_live_results, CN_TO_EN
+from live_api import fetch_live_results
 
 
 # ---------------------------------------------------------------------------
@@ -179,12 +175,12 @@ class OddsFetcher:
         if date_str is None:
             date_str = date.today().isoformat()
 
-        print(f"⚠️  sporttery.cn scraping requires JavaScript rendering.")
-        print(f"   Recommended approach:")
-        print(f"   1. Use selenium/playwright to load the page")
-        print(f"   2. Extract odds from the rendered table")
-        print(f"   3. Or use their internal API endpoint")
-        print(f"   For now, use --manual to enter odds manually.")
+        print("⚠️  sporttery.cn scraping requires JavaScript rendering.")
+        print("   Recommended approach:")
+        print("   1. Use selenium/playwright to load the page")
+        print("   2. Extract odds from the rendered table")
+        print("   3. Or use their internal API endpoint")
+        print("   For now, use --manual to enter odds manually.")
         return []
 
     def fetch_500com(self, date_str: str = None) -> List[Dict]:
@@ -194,8 +190,8 @@ class OddsFetcher:
         NOTE: 500.com also has anti-scraping measures.
         This is a scaffold.
         """
-        print(f"⚠️  500.com scraping requires circumventing anti-bot measures.")
-        print(f"   Consider using their mobile API or a third-party odds provider.")
+        print("⚠️  500.com scraping requires circumventing anti-bot measures.")
+        print("   Consider using their mobile API or a third-party odds provider.")
         return []
 
     def manual_entry(self) -> List[Dict]:
@@ -212,7 +208,7 @@ class OddsFetcher:
 
             try:
                 odds_home = float(input(f"   {match_str.split(' vs ')[0]} odds: "))
-                odds_draw = float(input(f"   Draw odds: "))
+                odds_draw = float(input("   Draw odds: "))
                 odds_away = float(input(f"   {match_str.split(' vs ')[1] if ' vs ' in match_str else 'away'} odds: "))
             except ValueError:
                 print("   ❌ Invalid odds, try again")
@@ -278,7 +274,6 @@ class OddsFetcher:
                     # Detect significant movement
                     signal = movement.sharp_signal
                     if signal != 'neutral' and len(movement.snapshots) >= 3:
-                        home_delta = new_odds_data['home'] - old_odds['home']
                         print(f"  📊 {match_name}: {signal} "
                               f"(home: {old_odds['home']:.2f}→{new_odds_data['home']:.2f})")
 

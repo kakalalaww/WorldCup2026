@@ -20,8 +20,7 @@ import json
 import os
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import datetime
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -474,7 +473,7 @@ if __name__ == "__main__":
     print("Fetching sporttery.cn calculator odds...")
     resp = api.fetch_calculator_matches()
     print(f"✅ {resp.total_count} matches | Updated: {resp.last_update}")
-    print(f"   Leagues: {[l['leagueName'] for l in resp.leagues]}")
+    print(f"   Leagues: {[league['leagueName'] for league in resp.leagues]}")
     print()
 
     for m in resp.matches[:4]:

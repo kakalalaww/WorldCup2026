@@ -25,6 +25,7 @@ Thumbs.db
 # Project specific
 *.tmp
 .pytest_cache/
+data/migrations/
 
 # Sensitive data (bankroll backup files beyond the primary one)
 data/bankroll.json.bak*

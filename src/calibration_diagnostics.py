@@ -20,8 +20,8 @@ import json
 import os
 import sys
 import math
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from dataclasses import dataclass
+from typing import List
 
 import numpy as np
 from scipy import stats as sp_stats
@@ -107,14 +107,13 @@ def extract_calibration_points(
 
         # Recompute with CURRENT calibration parameters
         if recompute:
-            new_cal_p, new_rel = recompute_calibrated_prob(
+            new_cal_p, _ = recompute_calibrated_prob(
                 raw_p, market_imp, odds, market, bet_type, is_single,
             )
             new_cal_edge = new_cal_p * odds - 1.0
         else:
             new_cal_p = old_cal_p
             new_cal_edge = old_cal_edge
-            new_rel = float(ds.get("calibration_reliability", 0.0))
 
         won = result == "win"
 
@@ -265,7 +264,7 @@ def format_diagnostics_report(
     ll_cal = log_loss(points, "model_prob_calibrated")
     edge_corr = edge_realized_correlation(points)
 
-    lines.append(f"\n  Scoring (lower Brier/LogLoss = better calibration):")
+    lines.append("\n  Scoring (lower Brier/LogLoss = better calibration):")
     lines.append(f"  {'':<25} {'Brier':>8} {'LogLoss':>8}")
     lines.append(f"  {'Raw model prob':<25} {brier_raw:>8.4f} {ll_raw:>8.4f}")
     lines.append(f"  {'Calibrated prob':<25} {brier_cal:>8.4f} {ll_cal:>8.4f}")
@@ -274,7 +273,7 @@ def format_diagnostics_report(
                  f"{'(good)' if edge_corr > 0.2 else '(weak/negative — recalibrate)' if edge_corr < 0 else '(marginal)'}")
 
     # --- Reliability curve ---
-    lines.append(f"\n  Reliability Curve (calibrated probability → actual win%):")
+    lines.append("\n  Reliability Curve (calibrated probability → actual win%):")
     bins = compute_reliability_curve(points)
     if bins:
         lines.append(f"  {'Bin':<14} {'N':>4} {'Predicted':>10} {'Actual':>10} {'Error':>10} {'Edge':>10} {'Realized':>10}")
@@ -289,7 +288,7 @@ def format_diagnostics_report(
         lines.append("  Insufficient data for reliability bins (need ≥2 points).")
 
     # --- By confidence tier ---
-    lines.append(f"\n  By Confidence Tier:")
+    lines.append("\n  By Confidence Tier:")
     for conf in ("high", "medium", "low"):
         subset = [p for p in points if p.confidence == conf]
         if not subset:
@@ -303,7 +302,7 @@ def format_diagnostics_report(
         )
 
     # --- By market ---
-    lines.append(f"\n  By Market:")
+    lines.append("\n  By Market:")
     markets = sorted(set(p.market for p in points))
     for mkt in markets:
         subset = [p for p in points if p.market == mkt]
@@ -315,7 +314,7 @@ def format_diagnostics_report(
 
     # --- Per-bet detail ---
     if not brief:
-        lines.append(f"\n  Per-Bet Detail:")
+        lines.append("\n  Per-Bet Detail:")
         lines.append(f"  {'Date':<12} {'Match':<28} {'Type':<12} {'Odds':>6} {'Raw P':>7} {'Cal P':>7} {'Outcome':>8} {'P&L':>8}")
         lines.append(f"  {'─'*95}")
         for p in sorted(points, key=lambda x: x.date):

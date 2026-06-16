@@ -18,11 +18,9 @@ This module quantifies "probably."
 
 from __future__ import annotations
 
-import json
 import math
-import os
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List
 
 
 # ---------------------------------------------------------------------------
@@ -222,8 +220,8 @@ class MarketConsensus:
         elif divergence_type == "caution":
             flag = "yellow"
             suggested_action = "caution"
-            message = (f"Model is more bearish than market. "
-                      f"Verify that the bearish signal isn't model error.")
+            message = ("Model is more bearish than market. "
+                      "Verify that the bearish signal isn't model error.")
         elif divergence_type == "likely_value" and gap_percentile in ("extreme", "outlier"):
             flag = "yellow"
             suggested_action = "investigate"

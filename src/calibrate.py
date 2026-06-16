@@ -12,14 +12,13 @@ Features:
   - Validation against held-out tournament data
 """
 
-import json
 import math
 import os
 import sys
 import io
 import itertools
-from dataclasses import dataclass, field
-from typing import Dict, List, Tuple, Optional, Callable
+from dataclasses import dataclass
+from typing import Dict, List, Tuple
 from collections import defaultdict
 
 # Fix Windows GBK encoding for emoji support
@@ -29,8 +28,6 @@ if not isinstance(sys.stderr, io.TextIOWrapper):
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
 
 import numpy as np
-from scipy.stats import poisson
-from scipy.optimize import minimize
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 from predictor import PoissonPredictor, MatchPrediction
@@ -439,8 +436,6 @@ class ModelCalibrator:
         Predict a match using specific ELO values (historical).
         Temporarily inject ELOs into the predictor.
         """
-        # Override get_elo for this prediction
-        original_get_elo = predictor.get_elo
         predictor.teams = {
             home: {'elo': elo_home, 'group': 'X', 'confederation': 'UEFA', 'fifa_rank': 1},
             away: {'elo': elo_away, 'group': 'X', 'confederation': 'UEFA', 'fifa_rank': 1},
@@ -613,21 +608,9 @@ class ModelCalibrator:
             total_combos *= len(v)
 
         results = []
-        best_score = float('-inf') if 'likelihood' in metric or 'accuracy' in metric else float('inf')
-        best_params = None
-
         for i, combo in enumerate(itertools.product(*values)):
             params = dict(zip(keys, combo))
             scores = self.evaluate_params(params, matches)
-
-            if metric == 'brier_score':
-                score = -scores['brier_score']  # negate for minimization
-            elif metric == 'rps':
-                score = -scores['rps']
-            elif metric == 'accuracy':
-                    score = scores['accuracy']
-            else:
-                score = scores['log_likelihood']
 
             results.append(CalibrationResult(
                 params=params.copy(),
@@ -640,11 +623,6 @@ class ModelCalibrator:
                 total_matches=len(matches),
                 train_matches=len(matches),
             ))
-
-            if (('likelihood' in metric or 'accuracy' in metric) and score > best_score) or \
-               (('brier' in metric or 'rps' in metric) and score > best_score):
-                best_score = score
-                best_params = params
 
             if verbose and (i + 1) % max(1, total_combos // 10) == 0:
                 print(f"  Grid search: {i+1}/{total_combos} ({100*(i+1)/total_combos:.0f}%)",
@@ -803,7 +781,7 @@ def main():
     print(f"\n🔧 Grid search ({'quick' if args.quick else 'full'} mode)...")
     start = time.time()
 
-    results = calibrator.grid_search(
+    calibrator.grid_search(
         train_matches, param_grid=param_grid, metric=args.metric)
 
     elapsed = time.time() - start
@@ -834,14 +812,14 @@ def main():
 
     # Backtest
     if args.backtest:
-        print(f"\n💰 BACKTEST (2022, calibrated params):")
+        print("\n💰 BACKTEST (2022, calibrated params):")
         bt_result = calibrator.evaluate_backtest(best, test_matches)
         print(f"  Bets: {bt_result['n_bets']} | ROI: {bt_result['roi']:+.1%} | "
               f"Sharpe: {bt_result['sharpe']:.3f} | Return: {bt_result['total_return']:+.1%}")
 
     # Save recommendation
     best = calibrator.best_params()
-    print(f"\n📝 RECOMMENDED PARAMETERS (copy into predictor.py):")
+    print("\n📝 RECOMMENDED PARAMETERS (copy into predictor.py):")
     print(f"  GOAL_ELO_SENSITIVITY = {best.get('GOAL_ELO_SENSITIVITY', 0.0035)}")
     print(f"  DIXON_COLES_RHO      = {best.get('DIXON_COLES_RHO', -0.055)}")
     print(f"  LEAGUE_AVG_GOALS      = {best.get('LEAGUE_AVG_GOALS', 1.35)}")

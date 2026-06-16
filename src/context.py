@@ -24,8 +24,7 @@ import os
 import sys
 import io
 import math
-from datetime import datetime, date, timedelta
-from typing import Dict, List, Tuple, Optional
+from typing import Dict, List, Optional
 from dataclasses import dataclass, field
 from collections import defaultdict
 
@@ -597,34 +596,39 @@ class MatchContextEnricher:
                         standings: List[Dict] = None,
                         neutral_venue: bool = True) -> float:
         """
-        Calculate the enriched ELO differential including all context factors.
+        Calculate enriched ELO differential including all context factors.
+
+        v5: Returns (effective_diff, warnings).  When context data is missing
+        (empty form/injury databases), the delta is zero and a warning is
+        emitted so the caller knows the enrichment is a no-op.
 
         Returns: effective ELO difference (home - away).
         """
-        # Base ELO difference
         base_diff = self.predictor.get_elo(home) - self.predictor.get_elo(away)
 
         modifiers = []
         explanations = []
 
-        # NOTE:
-        # predictor.py already handles baseline home advantage and host bonus.
-        # This enricher should only add *extra* context beyond the base model.
+        # 1. Recent form — only if data exists for at least one team
+        home_has_form = home in self.form_tracker.teams_form
+        away_has_form = away in self.form_tracker.teams_form
+        if home_has_form or away_has_form:
+            form_mod = (self.form_tracker.get_form_modifier(home) -
+                        self.form_tracker.get_form_modifier(away))
+            if abs(form_mod) > 5:
+                modifiers.append(('Form', form_mod))
 
-        # 1. Recent form
-        form_mod = (self.form_tracker.get_form_modifier(home) -
-                    self.form_tracker.get_form_modifier(away))
-        if abs(form_mod) > 5:
-            modifiers.append(('Form', form_mod))
+        # 2. Injuries — only if data exists
+        home_has_inj = home in self.injury_tracker.injuries
+        away_has_inj = away in self.injury_tracker.injuries
+        if home_has_inj or away_has_inj:
+            home_strength = self.injury_tracker.team_strength_impact(home)
+            away_strength = self.injury_tracker.team_strength_impact(away)
+            injury_mod = (home_strength - away_strength) * 100
+            if abs(injury_mod) > 5:
+                modifiers.append(('Injuries', injury_mod))
 
-        # 2. Injuries
-        home_strength = self.injury_tracker.team_strength_impact(home)
-        away_strength = self.injury_tracker.team_strength_impact(away)
-        injury_mod = (home_strength - away_strength) * 100  # ~20 ELO per 20% strength diff
-        if abs(injury_mod) > 5:
-            modifiers.append(('Injuries', injury_mod))
-
-        # 3. Altitude
+        # 3. Altitude — always computed if venue provided
         if venue_name:
             venue = self.get_venue(venue_name)
             if venue and venue.altitude_m > 500:
@@ -632,23 +636,19 @@ class MatchContextEnricher:
                 if abs(alt_mod) > 5:
                     modifiers.append((f'Altitude ({venue.altitude_m}m)', alt_mod))
 
-        # 4. Travel fatigue
+        # 4. Travel fatigue — always computed (uses hardcoded city coords)
         travel_mod = self.travel_fatigue(home, away)
         if abs(travel_mod) > 5:
             modifiers.append(('Travel', travel_mod))
 
-        # 5. Group scenario / motivation
+        # 5. Group scenario — only if standings provided
         if standings and group:
             scenarios = self.scenario_analyzer.analyze_group(group, standings)
             h_scenario = scenarios.get(home, {})
             a_scenario = scenarios.get(away, {})
-            importance = self.scenario_analyzer.match_importance(
-                home, away, h_scenario, a_scenario)
-
-            # Motivation differential
             h_mot = h_scenario.get('motivation_factor', 1.0)
             a_mot = a_scenario.get('motivation_factor', 1.0)
-            mot_mod = (h_mot - a_mot) * 30  # ~30 ELO per motivation unit
+            mot_mod = (h_mot - a_mot) * 30
             if abs(mot_mod) > 5:
                 modifiers.append(('Motivation', mot_mod))
 

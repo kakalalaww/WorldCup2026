@@ -9,7 +9,8 @@
 > **静态赔率备源:** `data/matches.json` (离线参考，22场)
 > **交叉验证:** `src/sporttery_api.py` — 体彩官方算器API (HAD/HHAD/CRS/TTG/HAFU全市场)
 > **当前资金:** ¥5,742.30 (已结算8注, 2W/6L, ROI on capital +14.8%, ROI on turnover +232.7%, 3注pending)
-> **系统版本:** v4.2 (2026-06-15 — 全系统审计17项修复, ¥10K目标参数校准)
+> **系统版本:** v5.0 (2026-06-15 — 统一重构: 消除代码重复, N_eff实证基础32, DC ρ恢复-0.05, 统一风险预算单轨)
+> **共享核心:** `src/core.py` — CN_TO_EN单源、HTTP统一实现、版本常量、端点/缓存路径
 
 ---
 
@@ -26,8 +27,8 @@ WorldCup2026/
 ├── data/
 │   ├── teams.json              # 48支球队 ELO/FIFA排名/联合会/分组 (A-L)
 │   ├── matches.json            # 22场小组赛 赔率(竞彩1X2)/时间/场地 (静态备源)
-│   ├── settings.json           # 工作区: risk_profile=aggressive, total_budget=5000
-│   ├── bankroll.json           # 持久化资金 (Bet v4格式, 初始¥5000, 当前¥5742)
+│   ├── settings.json           # 工作区: risk_profile=aggressive, total_budget=5000, version=v5.0
+│   ├── bankroll.json           # 持久化资金 (Bet v5格式, 初始¥5000, 当前¥5742)
 │   ├── bankroll.json.bak       # 自动备份 (每次save生成)
 │   ├── attribution.json        # 归因分析数据
 │   ├── context/
@@ -42,7 +43,8 @@ WorldCup2026/
 ├── docs/
 │   └── live-odds-api.md        # 竞彩实时API完整文档 (端点/字段/映射)
 └── src/
-    ├── predictor.py            # v3 泊松预测引擎 (ELO→xG→比分分布)
+    ├── core.py                 # 🆕 v5共享核心 (CN_TO_EN单源, HTTP统一, 版本常量)
+    ├── predictor.py            # v5 泊松预测引擎 (ELO→xG→DC泊松→比分分布)
     ├── bankroll.py             # v2 自适应凯利 + 回撤控制 + 连败保护 (Bet v4)
     ├── analyzer.py             # v2 Shin去水 + 多市场价值发现 + 贝叶斯收缩
     ├── risk_profiles.py        # 4档风格: conservative/balanced/aggressive/paused
@@ -52,6 +54,7 @@ WorldCup2026/
     ├── live_api.py             # 竞彩实时API (重试+退避+缓存TTL)
     ├── sporttery_api.py        # 体彩官方API适配器 (HAD/HHAD/CRS/TTG/HAFU)
     ├── unified_api.py          # 🔴 双源统一API (3次重试+TTL+原子写入+桥接)
+    ├── results_fetcher.py      # 🆕 v5.1 赛果三级备源 (API→缓存→硬编码, Cron自动轮询)
     ├── order_review.py         # 待定注单复查 (CLV/Edge重算/决策快照)
     ├── backtest.py             # Walk-forward回测 + bankroll ticket-level重放
     ├── simulator.py            # 蒙特卡洛锦标赛模拟器 (12组→32强→决赛)
@@ -71,11 +74,11 @@ WorldCup2026/
 
 ## 核心模型说明
 
-### 1. 预测引擎 `predictor.py` — PoissonPredictor v3
+### 1. 预测引擎 `predictor.py` — PoissonPredictor v5
 
-**管道:** ELO评分 → 进攻/防守ELO分解 → 期望进球(λ) → 零膨胀Dixon-Coles泊松 → 完整比分概率矩阵 → 所有市场
+**管道:** ELO评分 → 进攻/防守ELO分解 → 期望进球(λ) → Dixon-Coles泊松(+零膨胀安全底线) → 完整比分概率矩阵 → 所有市场
 
-**关键参数 (2026-06-15 v4.1 重校准后):**
+**关键参数 (v5.0 重校准后):**
 
 | 参数 | 值 | 说明 |
 |------|-----|------|
@@ -84,14 +87,14 @@ WorldCup2026/
 | ELO_SCALE | 400 | 标准ELO换算系数 |
 | LEAGUE_AVG_GOALS | 1.42 | 世界杯场均进球/队 (~2.84总进球) |
 | GOAL_ELO_SENSITIVITY | 0.0050 | ELO差异→进球期望敏感度 |
-| DIXON_COLES_RHO | 0.0 | DC低比分相关性 (校准发现独立泊松最优) |
-| ZERO_INFLATION_BASE | **0.09** | 零膨胀基础概率 |
-| ZERO_INFLATION_DECAY | **0.016** | 零膨胀衰减率 |
-| ZERO_INFLATION_MIN | 0.01 | 最低零膨胀概率 |
+| DIXON_COLES_RHO | **-0.05** | DC低比分相关性 (负值=比独立泊松更少平局) |
+| ZERO_INFLATION_BASE | **0.04** | 零膨胀基础概率 (v5: DC处理主力, ZI仅作安全底线) |
+| ZERO_INFLATION_DECAY | **0.025** | 零膨胀衰减率 (更快衰减) |
+| ZERO_INFLATION_MIN | 0.005 | 最低零膨胀概率 |
 | MAX_GOALS | 8 | 泊松截断上限 |
 | MAX_LAMBDA | 5.5 | xG上限 (防止极端大比分) |
 | MIN_LAMBDA | 0.25 | xG下限 (弱队保留威胁) |
-| ATTACK_DEFENSE_SPREAD | **400** | ELO攻击/防守分解幅度 (v4.2: 100→400, 实质性影响xG) |
+| ATTACK_DEFENSE_SPREAD | **200** | ELO攻击/防守分解幅度 (v5: 400→200, 保守化待验证) |
 | KNOCKOUT_GOAL_REDUCTION | 0.85 | 淘汰赛进球折扣 (matchday≥4) |
 
 **v3 机制:**
@@ -255,7 +258,7 @@ python src/calibration_diagnostics.py --brief  # 摘要
 | `GetSimpleMatchsAll` | 实时赔率 + 单关标识 | `spfWinFoot`, `singleSpfFoot`, `goalFoot` |
 | `GetSinglePassMatchs` ⭐ | 全字段(66) + 赔率趋势 + 英文队名 | `homeEn/awayEn`, `spFtrend*`, 全单关标识 |
 | `GetMatchs` | 基础信息 + 比赛状态 | `homeEn/awayEn`, `footMatchState` (bridge IDs) |
-| `GetMatchsResult` | 完赛赛果 | `homescore`, `spf_result`, `spf_sp` |
+| `GetMatchsResult` | 完赛赛果 | `homescore`, `spf_result`, `spf_sp` | ⚠️ 仅保留数小时 |
 | `GetTraditionaMatchs` 🔑 | 14场传统足彩 + bridge ID | `infohubmatchid`(体彩ID), `czscore`(比分) |
 
 ### 8. 体彩官方API `sporttery_api.py` — 全市场赔率
@@ -319,6 +322,38 @@ log.warning("Team not found", team="Unknown")
 - 双模式输出: 控制台(纯文本) + 文件(JSON结构化)
 - RotatingFileHandler: 2MB×5个备份
 - 惰性初始化: 首次调用自动配置
+
+---
+
+### 11. 赛果备源 `results_fetcher.py` 🆕 (v5.1)
+
+**问题:** 竞彩 `GetMatchsResult` API仅在完赛后数小时内保留赛果。比赛离开"Selling"窗口后API返回空 `data: []`。体彩官方API受WAF保护(HTTP 567)。
+
+**方案 — 三级备源:**
+
+1. **竞彩 `GetMatchsResult`** (主, 快速+结构化) — 比赛窗口期及时拉取
+2. **本地缓存 `data/live/known_results.json`** (备) — 从WebSearch预填充
+3. **`KNOWN_RESULTS` 硬编码字典** (底) — 代码内嵌已知赛果
+
+**使用:**
+```python
+from results_fetcher import fetch_results_with_fallback, add_manual_result
+results = fetch_results_with_fallback()  # API → 缓存 → 硬编码 三级fallback
+add_manual_result("Spain", "CapeVerde", 0, 0, "2026-06-15", -1)  # 手动添加
+```
+
+**自动轮询:** `CronCreate("47 * * * *", "python main.py --fetch-results")` — 每小时47分自动拉取赛果+结算
+
+**手动添加赛果 (WebSearch):**
+```bash
+python -c "
+import sys; sys.path.insert(0,'src')
+from results_fetcher import add_manual_result
+add_manual_result('HomeTeam', 'AwayTeam', home_score, away_score, '2026-06-16', goal)
+"
+```
+
+**已缓存赛果:** 15场 (截至6/16), 覆盖A-H组第一轮全部比赛
 
 ---
 
@@ -466,8 +501,9 @@ Live API (竞彩实时赔率, 重试+缓存TTL)
         → Bankroll.place_bet() [原子写入 .tmp→.bak→bankroll.json]
           → OrderReview [CLV复查→重定价→持久化快照]
 
-赛后反馈闭环 (🆕):
-  --fetch-results → settle pending bets → auto-update ELO → persist teams.json
+赛后反馈闭环 (🆕 v5.1):
+  --fetch-results → API(主) → 本地缓存(备) → 硬编码(底) → 匹配结算pending → auto-update ELO → persist teams.json
+  Cron自动轮询: 每小时47分 (match窗口期内及时捕获API赛果)
   calibration_diagnostics.py → Brier/LogLoss → 校准参数迭代
   dynamic N_eff ← len(settled_bets) 增长
   consecutive_losses ← 风控参与

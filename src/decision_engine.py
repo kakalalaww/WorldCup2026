@@ -118,24 +118,21 @@ class DecisionEngine:
         )
         clv_bias = self.history_clv_bias(market)
 
+        # v5: gap_penalty removed — prob_gap already determines market_regime
+        # (suspect/volatile/stable) which carries its own score adjustment.
         edge_component = self._clamp((calibrated_edge - 0.01) / 0.18, -0.30, 1.00)
         raw_edge_component = self._clamp(raw_edge / 0.25, -0.20, 1.00)
         reliability_component = self._clamp(reliability, 0.0, 1.0)
-        gap_penalty = self._clamp(prob_gap / 0.25, 0.0, 1.0)
         significance_bonus = 0.07 if edge_significant else -0.02
         single_bonus = 0.03 if is_single_available else (-0.04 if is_single_available is False else 0.0)
-        regime_adj = {'stable': 0.06, 'volatile': 0.00, 'suspect': -0.10}[regime]
+        regime_adj = {'stable': 0.06, 'volatile': 0.00, 'suspect': -0.12}[regime]
         clv_adj = 0.40 * clv_bias
-        # Removed longshot_adj and note_penalty: these factors are already
-        # accounted for in ProbabilityCalibrator (reliability) and
-        # _risk_multiplier (stake sizing). Draw adjustment is minimal.
 
         score = (
             0.28  # base intercept
             + 0.24 * edge_component
             + 0.12 * raw_edge_component
             + 0.22 * reliability_component
-            - 0.08 * gap_penalty     # reduced from 0.16 — calibration handles primary gap adj
             + significance_bonus
             + single_bonus
             + regime_adj
@@ -191,7 +188,8 @@ class DecisionEngine:
                 'edge_component': edge_component,
                 'raw_edge_component': raw_edge_component,
                 'reliability_component': reliability_component,
-                'gap_penalty': gap_penalty,
                 'clv_bias': clv_bias,
+                'regime': regime,
+                'single_bonus': single_bonus,
             },
         )

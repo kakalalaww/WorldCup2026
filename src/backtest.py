@@ -20,6 +20,8 @@ import json
 import math
 import os
 import sys
+import tempfile
+import uuid
 from dataclasses import dataclass, field
 from datetime import date as date_cls, timedelta
 from typing import List, Dict, Optional, Tuple, Callable
@@ -33,7 +35,6 @@ from predictor import PoissonPredictor
 from bankroll import Bankroll, Bet
 from analyzer import ValueDetector, remove_vig_shin, remove_vig_multiplicative
 from risk_profiles import apply_risk_profile
-from workspace_config import workspace_default_capital
 
 
 # ---------------------------------------------------------------------------
@@ -157,7 +158,6 @@ class BacktestEngine:
         """
         # Use a unique fresh temp save path to avoid loading stale state from
         # previous backtests or touching the real bankroll.
-        import tempfile, os, uuid
         tmp_path = os.path.join(tempfile.gettempdir(), f'backtest_bankroll_{uuid.uuid4().hex}.json')
         with open(tmp_path, 'w', encoding='utf-8') as f:
             json.dump({
@@ -174,60 +174,46 @@ class BacktestEngine:
         daily_pnl: Dict[str, float] = defaultdict(float)
 
         for match in matches:
-            # --- Generate prediction using current (walk-forward) state ---
-            pred = self.predictor.predict_match(match.home, match.away)
-            implied = self._remove_vig(match.odds)
+            analyzer_match = {
+                'date': match.date,
+                'home': match.home,
+                'away': match.away,
+                'odds': dict(match.odds),
+                'single_spf': True,
+            }
+            candidates = detector.analyze_match(analyzer_match)
+            candidates = [c for c in candidates if c.market == '1X2']
 
-            # --- Check each outcome for value ---
-            outcomes = [
-                ('home', pred.prob_home, match.odds['home'], implied['home']),
-                ('draw', pred.prob_draw, match.odds['draw'], implied['draw']),
-                ('away', pred.prob_away, match.odds['away'], implied['away']),
-            ]
-
-            for bet_type, model_p, mkt_odds, mkt_imp in outcomes:
-                edge = model_p * mkt_odds - 1.0
-
-                if edge < 0.02:  # Minimum edge
-                    continue
-
-                confidence = self._confidence(edge)
-                stake, _, analysis = bankroll.recommended_stake(
-                    model_p, mkt_odds, confidence)
-
+            for value_bet in candidates:
+                stake = value_bet.recommended_stake
                 if strategy == 'flat':
-                    stake = min(self.initial_capital * 0.02, bankroll.max_bet_for_confidence(confidence))
+                    stake = min(
+                        self.initial_capital * 0.02,
+                        bankroll.max_bet_for_confidence(value_bet.confidence),
+                    )
                 elif strategy in ('quarter_kelly', 'fractional'):
-                    # Bankroll.recommended_stake already applies adaptive fractional
-                    # Kelly.  This variant is intentionally more conservative.
                     stake *= 0.50
                 elif strategy != 'kelly':
                     raise ValueError(f"Unknown strategy: {strategy}")
 
+                stake = round(stake, 2)
                 if stake <= 0:
                     continue
 
-                # --- Place bet ---
                 bet = bankroll.place_bet(
                     date=match.date,
-                    match=f"{match.home} vs {match.away}",
-                    bet_type=bet_type,
-                    odds=mkt_odds,
-                    model_prob=model_p,
+                    match=value_bet.match,
+                    bet_type=value_bet.bet_type,
+                    odds=value_bet.odds,
+                    model_prob=value_bet.model_prob,
                     stake=stake,
-                    confidence=confidence,
-                    market='1X2',
+                    confidence=value_bet.confidence,
+                    market=value_bet.market,
                 )
+                bet.edge = value_bet.edge
+                bet.decision_snapshot = dict(value_bet.raw_details or {})
 
-                # --- Determine result ---
-                if bet_type == match.result:
-                    result = 'win'
-                elif bet_type == 'draw' and match.result == 'draw':
-                    result = 'win'
-                else:
-                    result = 'loss'
-
-                # --- Settle ---
+                result = 'win' if value_bet.bet_type == match.result else 'loss'
                 bankroll.settle_bet(bet, result)
                 all_bets.append(bet)
                 equity.append(bankroll.current_capital)
@@ -241,8 +227,14 @@ class BacktestEngine:
                 )
 
         # --- Compute metrics ---
-        return self._compute_metrics(
-            strategy, all_bets, equity, daily_pnl, bankroll)
+        try:
+            return self._compute_metrics(
+                strategy, all_bets, equity, daily_pnl, bankroll)
+        finally:
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
 
     def compare_strategies(self, matches: List[BacktestMatch],
                            strategies: List[str] = None) -> Dict[str, BacktestResult]:
@@ -686,8 +678,6 @@ def generate_synthetic_matches(
         elos = {team: rng.integers(1500, 2000) for team in teams_pool}
 
     matches = []
-    start_date = '2026-01-01'
-
     for i in range(n_matches):
         # Pick two teams
         home, away = rng.choice(teams_pool, size=2, replace=False)

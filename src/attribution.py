@@ -259,9 +259,7 @@ class AttributionEngine:
         outcomes = self.settled_outcomes
         total = len(outcomes)
         wins = [o for o in outcomes if o["result"] == "win"]
-        losses = [o for o in outcomes if o["result"] == "loss"]
         win_count = len(wins)
-        loss_count = len(losses)
 
         # Basic stats
         total_staked = sum(o["stake"] for o in outcomes)

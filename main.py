@@ -1,7 +1,7 @@
 """
-World Cup 2026 Betting Analysis System v3.0
+World Cup 2026 Betting Analysis System v5.0
 ============================================
-2026世界杯 中国体育彩票 竞彩足球分析系统 (升级版)
+2026世界杯 中国体育彩票 竞彩足球分析系统 (v5统一重构版)
 
 Features:
   - Poisson model with Dixon-Coles low-scoring adjustment
@@ -27,24 +27,19 @@ Usage:
 """
 
 import argparse
-import sys
-import os
-import io
 import json
-from datetime import datetime, date
-
-# Fix Windows GBK encoding for emoji support
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
-sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+import os
+import sys
+from datetime import date, datetime
 
 # Ensure src is in path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 from predictor import PoissonPredictor
 from bankroll import Bankroll
-from analyzer import ValueDetector, PickGenerator, ValueBet
+from analyzer import ValueDetector, PickGenerator
 from ui import TerminalUI
-from live_api import get_live_matches, live_matches_to_analyzer_matches, fetch_live_results, map_results_to_bets
+from live_api import get_live_matches, live_matches_to_analyzer_matches, map_results_to_bets
 from order_review import review_pending_orders
 from risk_profiles import (
     apply_generator_profile,
@@ -67,6 +62,28 @@ def _default_capital() -> float:
     return workspace_default_capital(os.path.dirname(__file__), fallback=1000.0)
 
 
+def _ensure_utf8_stdio() -> None:
+    """Avoid import-time stdio mutation; only wrap real console streams."""
+    for stream_name in ("stdout", "stderr"):
+        stream = getattr(sys, stream_name, None)
+        buffer = getattr(stream, "buffer", None)
+        if stream is None or buffer is None:
+            continue
+        encoding = getattr(stream, "encoding", "") or ""
+        if encoding.lower().replace("-", "") == "utf8":
+            continue
+        try:
+            import io
+
+            setattr(
+                sys,
+                stream_name,
+                io.TextIOWrapper(buffer, encoding='utf-8', errors='replace'),
+            )
+        except Exception:
+            continue
+
+
 # ---------------------------------------------------------------------------
 # Component assembly
 # ---------------------------------------------------------------------------
@@ -83,10 +100,8 @@ def build_components(args):
     )
     generator = PickGenerator(detector, bankroll)
     apply_generator_profile(generator, applied_profile.profile)
-    # Always wire context enricher so altitude/travel/injury data is available.
-    # The --use-context flag controls depth, not existence.
     context_enricher = MatchContextEnricher(predictor)
-    setattr(predictor, 'context_enricher', context_enricher)
+    predictor.set_context_enricher(context_enricher)
     predictor.use_context = getattr(args, 'use_context', False)  # controls depth
     return predictor, bankroll, detector, generator, applied_profile
 
@@ -333,32 +348,129 @@ def cmd_stats(args, bankroll: Bankroll):
             print(f"  ¥{val:>8.0f} │{bar}{marker}")
 
 
-def cmd_fetch_results(args, bankroll: Bankroll):
-    """Fetch match results from 竞彩 API and settle matching pending bets."""
-    ui.header("Fetching Match Results", "竞彩 API → GetMatchsResult")
+def _determine_ticket_result(bet, result):
+    if bet.bet_type == 'home':
+        return 'win' if result.is_home_win else 'loss'
+    if bet.bet_type == 'away':
+        return 'win' if result.is_away_win else 'loss'
+    if bet.bet_type == 'draw':
+        return 'win' if result.is_draw else 'loss'
+    if bet.bet_type.startswith('rspf_'):
+        rspf_map = {
+            'rspf_home': 'win' if result.rqspf_result == '胜' else 'loss',
+            'rspf_draw': 'win' if result.rqspf_result == '平' else 'loss',
+            'rspf_away': 'win' if result.rqspf_result == '负' else 'loss',
+        }
+        return rspf_map.get(bet.bet_type)
+    return None
+
+
+def _settle_parlay_bet(bet, result_map):
+    if not bet.legs:
+        return None
+
+    statuses = []
+    normalized_legs = []
+    total_odds = 1.0
+
+    for leg in bet.legs:
+        leg_copy = dict(leg)
+        match_key = leg_copy.get('match')
+        leg_result = result_map.get(match_key) if match_key else None
+        if not leg_result:
+            return None
+
+        selection = type('LegBet', (), {'bet_type': leg_copy.get('bet_type', '')})()
+        ticket_result = _determine_ticket_result(selection, leg_result)
+        if ticket_result is None:
+            return None
+
+        leg_copy['status'] = ticket_result
+        normalized_legs.append(leg_copy)
+        statuses.append(ticket_result)
+
+        try:
+            total_odds *= float(leg_copy.get('odds', 1.0) or 1.0)
+        except (TypeError, ValueError):
+            total_odds *= 1.0
+
+    bet.legs = normalized_legs
+
+    if any(status == 'loss' for status in statuses):
+        return 'loss'
+    if all(status == 'push' for status in statuses):
+        bet.odds = 1.0
+        return 'push'
+
+    win_product = 1.0
+    active_legs = 0
+    for leg in normalized_legs:
+        status = leg.get('status')
+        try:
+            leg_odds = float(leg.get('odds', 1.0) or 1.0)
+        except (TypeError, ValueError):
+            leg_odds = 1.0
+        if status == 'win':
+            active_legs += 1
+            win_product *= leg_odds
+        elif status == 'half_win':
+            active_legs += 1
+            win_product *= (1.0 + (leg_odds - 1.0) / 2.0)
+        elif status == 'half_loss':
+            active_legs += 1
+            win_product *= 0.5
+        elif status == 'push':
+            continue
+
+    if active_legs == 0:
+        bet.odds = 1.0
+        return 'push'
+
+    bet.odds = max(1.0, win_product)
+    if any(status == 'half_loss' for status in statuses):
+        return 'half_loss'
+    if any(status == 'half_win' for status in statuses):
+        return 'half_win'
+    return 'win'
+
+
+def cmd_fetch_results(args, bankroll: Bankroll, predictor: PoissonPredictor):
+    """Fetch match results with multi-tier fallback (API → cache → WebSearch)."""
+    ui.header("Fetching Match Results", "竞彩 API → GetMatchsResult + 本地缓存备源")
 
     try:
-        results = fetch_live_results()
-        ui.success(f"Fetched {len(results)} finished match(es)")
+        from results_fetcher import fetch_results_with_fallback
+        results = fetch_results_with_fallback()
+        src_label = "API + cache" if results else "multi-tier"
+        ui.success(f"Fetched {len(results)} finished match(es) [{src_label}]")
     except Exception as e:
         ui.error(f"Failed to fetch results: {e}")
         return
 
     if not results:
-        ui.info("No finished matches returned by API.")
+        ui.info("No finished matches found (API + cache both empty). "
+                "Try: WebSearch for results, then add via results_fetcher.add_manual_result()")
         return
 
     # Display results
     print()
     for r in results:
-        print(f"  {r.lottery_id:<6} | {r.home_chs} {r.home_score}-{r.away_score} {r.away_chs}")
-        print(f"           SPF: {r.spf_result} @{r.spf_sp:.2f} | "
-              f"RQSPF({r.goal:+d}): {r.rqspf_result} @{r.rqspf_sp:.2f}")
-        print(f"           BF: {r.bf_result} @{r.bf_sp:.2f} | "
-              f"JQ: {r.jq_result} @{r.jq_sp:.2f} | "
-              f"BQC: {r.bqc_result} @{r.bqc_sp:.2f}")
-        print(f"           HT: {r.home_half_score}-{r.away_half_score} | "
-              f"Updated: {r.finished_at[:16]}")
+        # Use English names when Chinese names are empty (WebSearch/cache source)
+        home_display = r.home_chs if r.home_chs else r.home
+        away_display = r.away_chs if r.away_chs else r.away
+        lot_id = r.lottery_id if r.lottery_id else "—"
+        print(f"  {lot_id:<6} | {home_display} {r.home_score}-{r.away_score} {away_display}")
+        if r.spf_sp > 0:
+            print(f"           SPF: {r.spf_result} @{r.spf_sp:.2f} | "
+                  f"RQSPF({r.goal:+d}): {r.rqspf_result} @{r.rqspf_sp:.2f}")
+        else:
+            print(f"           SPF: {r.spf_result} | "
+                  f"RQSPF({r.goal:+d}): {r.rqspf_result} [缓存数据, 无赔率]")
+        if r.home_half_score or r.away_half_score:
+            print(f"           HT: {r.home_half_score}-{r.away_half_score} | "
+                  f"BF: {r.bf_result} | Updated: {r.finished_at[:16]}")
+        else:
+            print(f"           Date: {r.date or r.finished_at or '?'}")
         print()
 
     # Try to match against pending bets
@@ -369,45 +481,61 @@ def cmd_fetch_results(args, bankroll: Bankroll):
 
     result_map = map_results_to_bets(results, pending)
     matched = 0
+    matched_results = []
     for bet in pending:
         key = bet.match
         if key in result_map:
             r = result_map[key]
-            # Determine bet result based on bet_type
-            if bet.bet_type == 'home':
-                bet_result = 'win' if r.is_home_win else 'loss'
-            elif bet.bet_type == 'away':
-                bet_result = 'win' if r.is_away_win else 'loss'
-            elif bet.bet_type == 'draw':
-                bet_result = 'win' if r.is_draw else 'loss'
-            elif bet.bet_type.startswith('rspf_'):
-                rspf_map = {'rspf_home': 'win' if r.rqspf_result == '胜' else 'loss',
-                             'rspf_draw': 'win' if r.rqspf_result == '平' else 'loss',
-                             'rspf_away': 'win' if r.rqspf_result == '负' else 'loss'}
-                bet_result = rspf_map.get(bet.bet_type, 'unknown')
-            elif bet.bet_type.startswith('parlay'):
-                # Parlay: check each leg
-                continue  # handled separately
-            else:
+            bet_result = _determine_ticket_result(bet, r)
+            if bet_result is None:
                 continue
-
             if not args.dry_run:
                 try:
                     bankroll.settle_bet(bet, bet_result)
                     matched += 1
+                    matched_results.append(r)
                     profit_str = f"¥{bet.profit:+.0f}" if bet.profit is not None else "--"
                     emoji = "✅" if bet_result == 'win' else "❌"
                     print(f"  {emoji} Settled: {bet.match} → {bet_result} ({profit_str})")
-                    # Update parlay notes if applicable
-                    _update_parlay_leg_status(bankroll, bet.match, r)
                 except ValueError as e:
                     print(f"  ⚠️  Failed to settle {bet.match}: {e}")
             else:
                 print(f"  🔍 [DRY RUN] {bet.match} → would settle as {bet_result} "
                       f"({r.spf_result} {r.home_score}-{r.away_score})")
 
+    for bet in pending:
+        if bet.result is not None:
+            continue
+        if not (bet.market == 'parlay' or bet.bet_type.startswith('parlay')):
+            continue
+        parlay_result = _settle_parlay_bet(bet, result_map)
+        if parlay_result is None:
+            continue
+        if args.dry_run:
+            print(f"  🔍 [DRY RUN] {bet.match} → would settle as {parlay_result} [parlay]")
+            continue
+        try:
+            bankroll.settle_bet(bet, parlay_result)
+            matched += 1
+            for leg in bet.legs:
+                match_key = leg.get('match')
+                if match_key and match_key in result_map:
+                    matched_results.append(result_map[match_key])
+            profit_str = f"¥{bet.profit:+.0f}" if bet.profit is not None else "--"
+            emoji = "✅" if parlay_result == 'win' else "❌"
+            print(f"  {emoji} Settled parlay: {bet.match} → {parlay_result} ({profit_str})")
+        except ValueError as e:
+            print(f"  ⚠️  Failed to settle parlay {bet.match}: {e}")
+
     if args.dry_run:
-        ui.info(f"Dry run — {len(pending)} pending, {matched} would settle. "
+        would_settle = sum(
+            1 for bet in pending
+            if (
+                (bet.match in result_map and _determine_ticket_result(bet, result_map[bet.match]) is not None)
+                or ((bet.market == 'parlay' or bet.bet_type.startswith('parlay')) and _settle_parlay_bet(bet, result_map) is not None)
+            )
+        )
+        ui.info(f"Dry run — {len(pending)} pending, {would_settle} would settle. "
                 "Re-run without --dry-run to apply.")
     elif matched:
         ui.success(f"Auto-settled {matched} bet(s). "
@@ -419,7 +547,7 @@ def cmd_fetch_results(args, bankroll: Bankroll):
     if not args.dry_run and matched:
         bankroll.save()
         # Auto-update ELO ratings from settled results.
-        _auto_update_elo_from_results(predictor, results)
+        _auto_update_elo_from_results(predictor, matched_results)
 
     # Show ELO changes
     if not args.dry_run and matched:
@@ -428,11 +556,17 @@ def cmd_fetch_results(args, bankroll: Bankroll):
 
 def _auto_update_elo_from_results(predictor: PoissonPredictor, results):
     """Update team ELO ratings based on settled match results."""
-    import shutil
+    from core import write_json_atomically
+
     updated = 0
+    seen = set()
     for r in results:
         if not hasattr(r, 'home') or not hasattr(r, 'away'):
             continue
+        key = (r.home, r.away, getattr(r, 'home_score', None), getattr(r, 'away_score', None))
+        if key in seen:
+            continue
+        seen.add(key)
         try:
             result = ('home' if r.is_home_win else 'away' if r.is_away_win
                       else 'draw' if r.is_draw else None)
@@ -446,34 +580,11 @@ def _auto_update_elo_from_results(predictor: PoissonPredictor, results):
     if updated:
         teams_path = os.path.join(os.path.dirname(__file__), 'data', 'teams.json')
         try:
-            with open(teams_path, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-            for name in data.get('teams', data):
-                if name in predictor.teams:
-                    data['teams'][name]['elo'] = round(predictor.teams[name]['elo'], 1)
-            backup = teams_path.replace('.json', f'_backup_{datetime.now().strftime("%Y%m%d_%H%M%S")}.json')
-            shutil.copy(teams_path, backup)
-            with open(teams_path, 'w', encoding='utf-8') as f:
-                json.dump(data, f, indent=2, ensure_ascii=False)
+            data = predictor.serialize_teams_payload()
+            write_json_atomically(teams_path, data, backup=True)
             print(f"  💾 ELO ratings saved to {teams_path}")
         except Exception as e:
             print(f"  ⚠️  Failed to persist ELO updates: {e}")
-
-
-def _update_parlay_leg_status(bankroll: Bankroll, match_key: str, result):
-    """Update parlay notes when a leg result becomes known."""
-    for bet in bankroll.history:
-        if not bet.bet_type.startswith('parlay'):
-            continue
-        notes = bet.notes or ''
-        if match_key in notes and 'awaiting' in notes.lower():
-            leg_status = 'WON' if (result.is_home_win and 'WIN' in notes.split('leg')[0] if False else True) else 'LOST'
-            # Simple update: mark the match result
-            if match_key in notes:
-                bet.notes = notes.replace(
-                    f'Awaiting {match_key}',
-                    f'{match_key} result: {result.spf_result} {result.home_score}-{result.away_score}'
-                )
 
 
 def cmd_settle(args, bankroll: Bankroll):
@@ -492,7 +603,7 @@ def cmd_settle(args, bankroll: Bankroll):
               f"Expected edge: {bet.model_prob * bet.odds - 1:.1%}")
         print(f"  Confidence: {bet.confidence} | Market: {bet.market}")
 
-        result = input(f"  Result (win/loss/push/half_win/half_loss/skip): ").strip().lower()
+        result = input("  Result (win/loss/push/half_win/half_loss/skip): ").strip().lower()
 
         if result in ('win', 'loss', 'push', 'half_win', 'half_loss'):
             try:
@@ -501,7 +612,7 @@ def cmd_settle(args, bankroll: Bankroll):
             except ValueError as e:
                 print(f"  ❌ {e}")
         else:
-            print(f"  ⏭️  Skipped")
+            print("  ⏭️  Skipped")
 
     stats = bankroll.stats()
     print(f"\n💰 Updated bankroll: ¥{bankroll.current_capital:,.0f} "
@@ -510,7 +621,7 @@ def cmd_settle(args, bankroll: Bankroll):
 
 def cmd_simulate(args):
     """Run Monte Carlo tournament simulation."""
-    from simulator import TournamentSimulator, format_simulation_report
+    from simulator import TournamentSimulator
 
     n = args.n or 10000
     seed = args.seed or 42
@@ -673,9 +784,15 @@ def cmd_export(args):
     data = {
         'date': target_date,
         'bankroll': bankroll.current_capital,
+        'bankroll_stats': vars(bankroll.stats()),
         'picks': result['picks'],
         'pass_matches': result['pass_matches'],
         'total_stake': result['total_stake'],
+        'pending_bets': bankroll.pending_bets,
+        'generated_at': datetime.now().isoformat(timespec='seconds'),
+        'risk_profile': getattr(bankroll, 'risk_profile', 'unknown'),
+        'strategy_version': 'v5',
+        'source': 'daily_picks',
     }
 
     output_path = args.export
@@ -897,6 +1014,7 @@ def cmd_place_bet(args, bankroll: Bankroll):
 # ---------------------------------------------------------------------------
 
 def main():
+    _ensure_utf8_stdio()
     parser = argparse.ArgumentParser(
         description='World Cup 2026 Betting Analysis System v3.0',
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -987,7 +1105,7 @@ Examples:
     # --- Route to appropriate command ---
     if args.simulate:
         cmd_simulate(args)
-    elif args.backtest:
+    elif args.backtest or args.backtest_from_bankroll:
         cmd_backtest(args)
     elif args.export:
         cmd_export(args)
@@ -998,7 +1116,7 @@ Examples:
         if args.place_bet:
             cmd_place_bet(args, bankroll)
         elif args.fetch_results:
-            cmd_fetch_results(args, bankroll)
+            cmd_fetch_results(args, bankroll, predictor)
         elif args.show_profile:
             cmd_profile(args, bankroll, applied_profile)
         elif args.review_orders:

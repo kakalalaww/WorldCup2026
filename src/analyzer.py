@@ -17,10 +17,9 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 import math
-import numpy as np
 
 from predictor import PoissonPredictor, MatchPrediction
-from bankroll import Bankroll, Bet
+from bankroll import Bankroll
 from calibration import ProbabilityCalibrator
 from decision_engine import DecisionEngine
 from portfolio import PortfolioOptimizer
@@ -86,11 +85,9 @@ def remove_vig_shin(odds: Dict[str, float], max_iter: int = 100,
       2. Find z such that sum(1/odds_i * P_i) = 1
       3. Return P_i as true probabilities
     """
-    n = len(odds)
-    if n == 0:
+    if not odds:
         return {}
 
-    odds_list = list(odds.values())
     keys = list(odds.keys())
 
     # Raw implied probabilities
@@ -162,16 +159,11 @@ def remove_vig_power(odds: Dict[str, float], max_iter: int = 100,
 
     More robust than multiplicative for three-outcome markets.
     """
-    n = len(odds)
-    keys = list(odds.keys())
     implied = {k: 1.0 / v for k, v in odds.items()}
     implied_sum = sum(implied.values())
 
     if implied_sum <= 1.001:
         return implied
-
-    # Solve for k such that sum(P_i) = 1 where P_i = implied_i^(1/k) / sum(implied_j^(1/k))
-    target = implied_sum
 
     k_lo, k_hi = 0.5, 2.0
 
@@ -205,10 +197,10 @@ def remove_vig_power(odds: Dict[str, float], max_iter: int = 100,
         else:
             k_lo = k_mid
 
-    k = (k_lo + k_hi) / 2.0
-    raw = {k: v ** (1.0 / k) for k, v in implied.items()}
+    exponent = (k_lo + k_hi) / 2.0
+    raw = {key: value ** (1.0 / exponent) for key, value in implied.items()}
     total = sum(raw.values())
-    return {k: v / total for k, v in raw.items()}
+    return {key: value / total for key, value in raw.items()}
 
 
 # ---------------------------------------------------------------------------
@@ -234,10 +226,13 @@ class ValueDetector:
 
     # Bayesian shrinkage: blend model probability toward market-implied
     # weight=0 means pure model, weight=1 means pure market
-    # v4.2: Weights reduced — calibration already adds market weight (1-reliability).
-    # Net model weight after both layers: (1-0.25) × reliability ≈ 0.75×0.85 = 0.64
-    SHRINKAGE_WEIGHT = 0.25        # 25% market, 75% model (was 0.35; aggressive profile: 0.20)
-    SHRINKAGE_PRIOR_STRENGTH = 30  # Effective sample size of market prior (was 40)
+    # v5: Bayesian shrinkage toward market-implied probability.
+    # With N_eff=32 (aggressive), the model has a small effective sample size,
+    # so shrinkage toward the market (which aggregates global information) is
+    # more important than in v4.x.  Market prior strength=30 gives market ~48%
+    # weight for a new model, decreasing as settled bets accumulate.
+    SHRINKAGE_WEIGHT = 0.25        # 25% market weight in Beta-binomial blend
+    SHRINKAGE_PRIOR_STRENGTH = 30  # Pseudo-counts for market prior
 
     # Edge confidence interval
     EDGE_CI_LEVEL = 0.80           # 80% confidence interval on edge estimates
@@ -423,7 +418,8 @@ class ValueDetector:
         }
 
         # --- Model prediction ---
-        pred = self.predictor.predict_match(home, away, context=context)
+        pred_context = context if getattr(self.predictor, 'use_context', False) else None
+        pred = self.predictor.predict_match(home, away, context=pred_context)
 
         value_bets: List[ValueBet] = []
 
@@ -800,7 +796,7 @@ class ValueDetector:
             'confidence': confidence,
             'single_available': single_available,
             'recommended_stake_now': stake,
-            'strategy_version': 'v4',
+            'strategy_version': 'v5',
         }
 
     # ------------------------------------------------------------------
@@ -997,9 +993,10 @@ class ValueDetector:
                          model_p_raw: float, market_imp: float, edge_ci: Dict) -> Tuple[float, List[str]]:
         """Structural risk haircuts for stake sizing.
 
-        v4.2: Gap-based haircut removed — ProbabilityCalibrator and DecisionEngine
-        now handle model-market divergence. This method only applies structural
-        variance discounts (extreme odds, weak CI, ELO mismatch).
+        v5: Structural variance discounts only (extreme odds, weak CI, ELO mismatch).
+        Model-market gap is handled by DecisionEngine.market_regime.
+        Odds-band calibration adjustments removed — this is the single place
+        where odds-driven stake haircuts live.
         """
         mult = 1.0
         notes: List[str] = []
@@ -1236,7 +1233,7 @@ def main():
                 print(f"   💰 {b.confidence.upper()} {b.bet_type}: "
                       f"Edge={b.edge:+.1%} Stake=¥{b.recommended_stake:.0f}")
         else:
-            print(f"   ✗ No value found")
+            print("   ✗ No value found")
 
 
 if __name__ == '__main__':

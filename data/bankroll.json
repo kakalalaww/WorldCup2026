@@ -1,11 +1,17 @@
 {
   "initial_capital": 5000.0,
   "current_capital": 5742.3,
+  "integrity": {
+    "validated_at": "2026-06-16T17:41:45",
+    "recomputed_capital": 5742.3,
+    "ok": true
+  },
   "history": [
     {
       "bet_id": "fc64049e5e",
       "date": "2026-06-12",
       "match": "Canada vs BosniaHerzegovina",
+      "raw_match_key": "Canada vs BosniaHerzegovina",
       "bet_type": "away",
       "odds": 4.9,
       "stake": 75.0,
@@ -24,12 +30,14 @@
       "review_snapshot": {},
       "decision_snapshot": {},
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "9c851fc59a",
       "date": "2026-06-18",
       "match": "England vs Croatia",
+      "raw_match_key": "England vs Croatia",
       "bet_type": "away",
       "odds": 5.25,
       "stake": 88.0,
@@ -46,26 +54,25 @@
       "legs": [],
       "book_snapshot": {},
       "review_snapshot": {
-        "reviewed_at": "2026-06-15T14:08:51",
+        "reviewed_at": "2026-06-16T17:41:45",
         "status": "watch",
         "current_odds": 5.25,
-        "model_prob_raw": 0.25856295452125183,
-        "model_prob_shrunk": 0.23607097622151735,
+        "model_prob_raw": 0.26558620500598373,
+        "model_prob_shrunk": 0.2461879722692498,
         "market_prob": 0.16859504132231404,
-        "fair_odds_raw": 3.867530063815882,
-        "edge_at_bet": 0.35745551123657204,
-        "edge_live": 0.35745551123657204,
-        "edge_shrunk_at_bet": 0.23937262516296598,
-        "edge_shrunk_live": 0.23937262516296598,
-        "ev_at_bet": 31.45608498881834,
-        "ev_live": 31.45608498881834,
+        "fair_odds_raw": 3.765255804522941,
+        "edge_at_bet": 0.3943275762814147,
+        "edge_live": 0.3943275762814147,
+        "edge_shrunk_at_bet": 0.2924868544135615,
+        "edge_shrunk_live": 0.2924868544135615,
+        "ev_at_bet": 34.700826712764496,
+        "ev_live": 34.700826712764496,
         "clv": 0.0,
-        "recommended_stake_raw": 83.33289248289145,
+        "recommended_stake_raw": 23.1253163223598,
         "warnings": [
           "longshot ticket; model calibration risk is high",
           "longshot odds cap confidence≤medium; high->medium",
-          "longshot odds; stake x85%",
-          "edge CI not significant; stake x85%"
+          "longshot odds; stake x90%"
         ],
         "details": {
           "lottery_id": "周三022",
@@ -73,42 +80,41 @@
           "goal": -1,
           "single_spf": true,
           "single_rqspf": false,
-          "shrinkage_pct": 0.7499999999999996,
+          "shrinkage_pct": 0.8,
           "sizing_confidence_base": "high",
           "sizing_confidence_adjusted": "medium",
-          "sizing_risk_multiplier": 0.7224999999999999
+          "sizing_risk_multiplier": 0.9
         }
       },
       "decision_snapshot": {
-        "scored_at": "2026-06-15T14:08:51",
-        "score": 0.6567046082624193,
-        "grade": "B",
+        "scored_at": "2026-06-16T17:41:45",
+        "score": 0.9204000000000001,
+        "grade": "A",
         "action": "bet",
         "market_regime": "volatile",
-        "stake_multiplier": 0.6396,
+        "stake_multiplier": 0.82,
         "reject_reason": "",
         "notes": [
           "volatile regime",
-          "longshot calibration haircut",
-          "weak edge confidence interval penalty",
           "longshot ticket; model calibration risk is high",
           "longshot odds cap confidence≤medium; high->medium",
-          "longshot odds; stake x85%",
-          "edge CI not significant; stake x85%"
+          "longshot odds; stake x90%"
         ],
-        "calibrated_prob": 0.2144786770537723,
-        "calibration_reliability": 0.6799999999999999,
+        "calibrated_prob": 0.23222124469880134,
+        "calibration_reliability": 0.82,
         "odds_used": 5.25,
         "market_prob_used": 0.16859504132231404,
-        "edge_live_calibrated": 0.1260130545323046
+        "edge_live_calibrated": 0.21916153466870703
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "a49877c11e",
       "date": "2026-06-13",
       "match": "Australia vs Turkiye",
+      "raw_match_key": "Australia vs Turkiye",
       "bet_type": "home",
       "odds": 5.15,
       "stake": 54.0,
@@ -182,12 +188,14 @@
         "edge_live_calibrated": 0.11058670847226293
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "891f351173",
       "date": "2026-06-14",
       "match": "Germany -3 x Australia WIN",
+      "raw_match_key": "Germany -3 x Australia WIN",
       "bet_type": "parlay_2x1",
       "odds": 9.79,
       "stake": 80.0,
@@ -277,12 +285,14 @@
         "edge_live_calibrated": 0.12049397371462423
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "236e3d1cda",
       "date": "2026-06-14",
       "match": "Netherlands vs Japan",
+      "raw_match_key": "Netherlands vs Japan",
       "bet_type": "correct_score_1-1",
       "odds": 4.5,
       "stake": 20.0,
@@ -340,15 +350,17 @@
         "confidence": "low",
         "single_available": null,
         "recommended_stake_now": 0.0,
-        "strategy_version": "v4"
+        "strategy_version": "v5"
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "c88d6185dc",
       "date": "2026-06-14",
       "match": "IvoryCoast vs Ecuador",
+      "raw_match_key": "IvoryCoast vs Ecuador",
       "bet_type": "correct_score_1-2",
       "odds": 8.0,
       "stake": 20.0,
@@ -406,15 +418,17 @@
         "confidence": "low",
         "single_available": null,
         "recommended_stake_now": 0.0,
-        "strategy_version": "v4"
+        "strategy_version": "v5"
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "fb16d28b5b",
       "date": "2026-06-14",
       "match": "Sweden vs Tunisia",
+      "raw_match_key": "Sweden vs Tunisia",
       "bet_type": "correct_score_2-1",
       "odds": 5.5,
       "stake": 20.0,
@@ -472,15 +486,17 @@
         "confidence": "low",
         "single_available": null,
         "recommended_stake_now": 0.0,
-        "strategy_version": "v4"
+        "strategy_version": "v5"
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "cef6ba4bfc",
       "date": "2026-06-14",
       "match": "Netherlands T2 x IvoryCoast +1",
+      "raw_match_key": "Netherlands T2 x IvoryCoast +1",
       "bet_type": "parlay_2x1",
       "odds": 4.63,
       "stake": 25.0,
@@ -498,13 +514,15 @@
         {
           "match": "Netherlands vs Japan",
           "bet_type": "total_goals_2",
-          "odds": 3.15
+          "odds": 3.15,
+          "status": "pending"
         },
         {
           "match": "IvoryCoast vs Ecuador",
           "bet_type": "rspf_home",
           "goal": 1.0,
-          "odds": 1.47
+          "odds": 1.47,
+          "status": "pending"
         }
       ],
       "book_snapshot": {},
@@ -527,12 +545,14 @@
         "odds_used": 4.63
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "acdca893de",
       "date": "2026-06-14",
       "match": "Netherlands T3 x IvoryCoast +1",
+      "raw_match_key": "Netherlands T3 x IvoryCoast +1",
       "bet_type": "parlay_2x1",
       "odds": 4.85,
       "stake": 25.0,
@@ -550,13 +570,15 @@
         {
           "match": "Netherlands vs Japan",
           "bet_type": "total_goals_3",
-          "odds": 3.3
+          "odds": 3.3,
+          "status": "pending"
         },
         {
           "match": "IvoryCoast vs Ecuador",
           "bet_type": "rspf_home",
           "goal": 1.0,
-          "odds": 1.47
+          "odds": 1.47,
+          "status": "pending"
         }
       ],
       "book_snapshot": {},
@@ -579,12 +601,14 @@
         "odds_used": 4.85
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "687ed14605",
       "date": "2026-06-15",
       "match": "Austria -1 x Portugal -2",
+      "raw_match_key": "Austria -1 x Portugal -2",
       "bet_type": "parlay_2x1",
       "odds": 4.83,
       "stake": 64.0,
@@ -603,72 +627,95 @@
           "match": "Austria vs Jordan",
           "bet_type": "rspf_home",
           "goal": -1,
-          "odds": 1.79
+          "odds": 1.79,
+          "status": "pending"
         },
         {
           "match": "Portugal vs DRCongo",
           "bet_type": "rspf_home",
           "goal": -2,
-          "odds": 2.7
+          "odds": 2.7,
+          "status": "pending"
         }
       ],
       "book_snapshot": {},
       "review_snapshot": {
-        "reviewed_at": "2026-06-15T14:08:51",
+        "reviewed_at": "2026-06-16T17:41:45",
         "status": "watch",
-        "current_odds": null,
-        "model_prob_raw": 0.252,
-        "model_prob_shrunk": null,
+        "current_odds": 4.788,
+        "model_prob_raw": 0.3960856726538847,
+        "model_prob_shrunk": 0.3416433618838839,
         "market_prob": null,
-        "fair_odds_raw": 3.9682539682539684,
-        "edge_at_bet": 0.21716000000000002,
-        "edge_live": null,
-        "edge_shrunk_at_bet": null,
-        "edge_shrunk_live": null,
-        "ev_at_bet": 13.898240000000001,
-        "ev_live": null,
-        "clv": null,
+        "fair_odds_raw": 2.5247063174482443,
+        "edge_at_bet": 0.9130937989182633,
+        "edge_live": 0.8964582006668003,
+        "edge_shrunk_at_bet": 0.6501374378991591,
+        "edge_shrunk_live": 0.635788416700036,
+        "ev_at_bet": 58.43800313076885,
+        "ev_live": 57.37332484267522,
+        "clv": 0.00877192982456143,
         "recommended_stake_raw": null,
         "warnings": [
-          "malformed parlay leg skipped: {'match': 'Austria vs Jordan', 'bet_type': 'rspf_home', 'goal': -1, 'odds': 1.79}",
-          "malformed parlay leg skipped: {'match': 'Portugal vs DRCongo', 'bet_type': 'rspf_home', 'goal': -2, 'odds': 2.7}",
           "parlay variance is high; avoid adding exposure until CLV/sample validates model"
         ],
         "details": {
-          "legs": []
+          "legs": [
+            {
+              "match": "Austria vs Jordan",
+              "bet_type": "rspf_home",
+              "goal": -1,
+              "odds": 1.8,
+              "model_prob_raw": 0.7255873851574134,
+              "market_prob": 0.4919588292055324,
+              "model_prob_shrunk": 0.6788616739670372,
+              "edge_raw": 0.3060572932833441,
+              "edge_shrunk": 0.221951013140667,
+              "shrinkage_pct": 0.8000000000000002
+            },
+            {
+              "match": "Portugal vs DRCongo",
+              "bet_type": "rspf_home",
+              "goal": -2,
+              "odds": 2.66,
+              "model_prob_raw": 0.5458827988967249,
+              "market_prob": 0.33276464924578975,
+              "model_prob_shrunk": 0.5032591689665378,
+              "edge_raw": 0.4520482450652883,
+              "edge_shrunk": 0.33866938945099045,
+              "shrinkage_pct": 0.7999999999999997
+            }
+          ]
         }
       },
       "decision_snapshot": {
-        "scored_at": "2026-06-15T14:08:51",
-        "score": 0.5019992951534349,
-        "grade": "C",
-        "action": "small_bet",
-        "market_regime": "volatile",
-        "stake_multiplier": 0.39359999999999995,
+        "scored_at": "2026-06-16T17:41:45",
+        "score": 0.6967850782252136,
+        "grade": "B",
+        "action": "bet",
+        "market_regime": "suspect",
+        "stake_multiplier": 0.46799999999999997,
         "reject_reason": "",
         "notes": [
-          "historical CLV support +1.7%",
-          "volatile regime",
-          "longshot calibration haircut",
-          "weak edge confidence interval penalty",
-          "parlay compounding variance penalty",
-          "malformed parlay leg skipped: {'match': 'Austria vs Jordan', 'bet_type': 'rspf_home', 'goal': -1, 'odds': 1.79}",
-          "malformed parlay leg skipped: {'match': 'Portugal vs DRCongo', 'bet_type': 'rspf_home', 'goal': -2, 'odds': 2.7}",
+          "suspect regime",
+          "wide model-market gap 18.7%",
+          "parlay compounding variance",
           "parlay variance is high; avoid adding exposure until CLV/sample validates model"
         ],
-        "calibrated_prob": 0.22232596273291924,
-        "calibration_reliability": 0.34,
-        "odds_used": 4.83,
-        "market_prob_used": 0.20703933747412007,
-        "edge_live_calibrated": 0.07383439999999997
+        "calibrated_prob": 0.2712657802525098,
+        "calibration_reliability": 0.47000000000000003,
+        "odds_used": 4.788,
+        "market_prob_used": 0.20885547201336674,
+        "edge_live_calibrated": 0.2988205558490169
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "c7df2c5abf",
       "date": "2026-01-01",
       "match": "CAPITAL_INJECTION",
+      "raw_match_key": "CAPITAL_INJECTION",
       "bet_type": "injection",
       "odds": 1.0,
       "stake": 0.0,
@@ -698,12 +745,14 @@
         ]
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "6069a44dae",
       "date": "2026-01-01",
       "match": "CAPITAL_INJECTION_2",
+      "raw_match_key": "CAPITAL_INJECTION_2",
       "bet_type": "injection",
       "odds": 1.0,
       "stake": 0.0,
@@ -733,12 +782,14 @@
         ]
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     },
     {
       "bet_id": "71575218bb",
       "date": "2026-06-18",
       "match": "England vs Croatia",
+      "raw_match_key": "England vs Croatia",
       "bet_type": "away",
       "odds": 5.25,
       "stake": 60.0,
@@ -755,26 +806,25 @@
       "legs": [],
       "book_snapshot": {},
       "review_snapshot": {
-        "reviewed_at": "2026-06-15T14:08:51",
+        "reviewed_at": "2026-06-16T17:41:45",
         "status": "watch",
         "current_odds": 5.25,
-        "model_prob_raw": 0.25856295452125183,
-        "model_prob_shrunk": 0.23607097622151735,
+        "model_prob_raw": 0.26558620500598373,
+        "model_prob_shrunk": 0.2461879722692498,
         "market_prob": 0.16859504132231404,
-        "fair_odds_raw": 3.867530063815882,
-        "edge_at_bet": 0.35745551123657204,
-        "edge_live": 0.35745551123657204,
-        "edge_shrunk_at_bet": 0.23937262516296598,
-        "edge_shrunk_live": 0.23937262516296598,
-        "ev_at_bet": 21.447330674194323,
-        "ev_live": 21.447330674194323,
+        "fair_odds_raw": 3.765255804522941,
+        "edge_at_bet": 0.3943275762814147,
+        "edge_live": 0.3943275762814147,
+        "edge_shrunk_at_bet": 0.2924868544135615,
+        "edge_shrunk_live": 0.2924868544135615,
+        "ev_at_bet": 23.659654576884883,
+        "ev_live": 23.659654576884883,
         "clv": 0.0,
-        "recommended_stake_raw": 83.33289248289145,
+        "recommended_stake_raw": 23.1253163223598,
         "warnings": [
           "longshot ticket; model calibration risk is high",
           "longshot odds cap confidence≤medium; high->medium",
-          "longshot odds; stake x85%",
-          "edge CI not significant; stake x85%"
+          "longshot odds; stake x90%"
         ],
         "details": {
           "lottery_id": "周三022",
@@ -782,37 +832,161 @@
           "goal": -1,
           "single_spf": true,
           "single_rqspf": false,
-          "shrinkage_pct": 0.7499999999999996,
+          "shrinkage_pct": 0.8,
           "sizing_confidence_base": "high",
           "sizing_confidence_adjusted": "medium",
-          "sizing_risk_multiplier": 0.7224999999999999
+          "sizing_risk_multiplier": 0.9
         }
       },
       "decision_snapshot": {
-        "scored_at": "2026-06-15T14:08:51",
-        "score": 0.6567046082624193,
-        "grade": "B",
+        "scored_at": "2026-06-16T17:41:45",
+        "score": 0.9204000000000001,
+        "grade": "A",
         "action": "bet",
         "market_regime": "volatile",
-        "stake_multiplier": 0.6396,
+        "stake_multiplier": 0.82,
         "reject_reason": "",
         "notes": [
           "volatile regime",
-          "longshot calibration haircut",
-          "weak edge confidence interval penalty",
           "longshot ticket; model calibration risk is high",
           "longshot odds cap confidence≤medium; high->medium",
-          "longshot odds; stake x85%",
-          "edge CI not significant; stake x85%"
+          "longshot odds; stake x90%"
         ],
-        "calibrated_prob": 0.2144786770537723,
-        "calibration_reliability": 0.6799999999999999,
+        "calibrated_prob": 0.23222124469880134,
+        "calibration_reliability": 0.82,
         "odds_used": 5.25,
         "market_prob_used": 0.16859504132231404,
-        "edge_live_calibrated": 0.1260130545323046
+        "edge_live_calibrated": 0.21916153466870703
       },
       "source_snapshot_hash": "",
-      "strategy_version": "v4"
+      "strategy_version": "v5",
+      "manual_settlement_required": false
+    },
+    {
+      "bet_id": "eee04f5e42",
+      "date": "2026-06-15",
+      "match": "Portugal -2 x Austria -1 x Colombia -1",
+      "raw_match_key": "Portugal -2 x Austria -1 x Colombia -1",
+      "bet_type": "parlay_3x1",
+      "odds": 9.19,
+      "stake": 138.0,
+      "model_prob": 0.2087,
+      "kelly_fraction": 0.024,
+      "edge": 0.917,
+      "confidence": "high",
+      "market": "parlay",
+      "result": null,
+      "profit": null,
+      "placed_at": "2026-06-15T18:31:55.812386",
+      "settled_at": null,
+      "notes": "PT-2(38%) AT-1(22%) CO-1(13%) | 3leg最优 | 凯利2.4% | 模型20.9% | 公平4.79 | 校准E+55%",
+      "legs": [
+        {
+          "match": "Portugal vs DRCongo",
+          "bet_type": "rspf_home",
+          "goal": -2,
+          "odds": 2.66,
+          "status": "pending"
+        },
+        {
+          "match": "Austria vs Jordan",
+          "bet_type": "rspf_home",
+          "goal": -1,
+          "odds": 1.79,
+          "status": "pending"
+        },
+        {
+          "match": "Uzbekistan vs Colombia",
+          "bet_type": "rspf_away",
+          "goal": 1,
+          "odds": 1.93,
+          "status": "pending"
+        }
+      ],
+      "book_snapshot": {},
+      "review_snapshot": {
+        "reviewed_at": "2026-06-16T17:41:45",
+        "status": "watch",
+        "current_odds": 9.24084,
+        "model_prob_raw": 0.2435384041773879,
+        "model_prob_shrunk": 0.19939973399280234,
+        "market_prob": null,
+        "fair_odds_raw": 4.106128572935965,
+        "edge_at_bet": 1.2381179343901945,
+        "edge_live": 1.2504994268585734,
+        "edge_shrunk_at_bet": 0.8324835553938534,
+        "edge_shrunk_live": 0.8426210378700476,
+        "ev_at_bet": 170.86027494584684,
+        "ev_live": 172.56892090648313,
+        "clv": -0.005501664350859969,
+        "recommended_stake_raw": null,
+        "warnings": [
+          "parlay variance is high; avoid adding exposure until CLV/sample validates model"
+        ],
+        "details": {
+          "legs": [
+            {
+              "match": "Portugal vs DRCongo",
+              "bet_type": "rspf_home",
+              "goal": -2,
+              "odds": 2.66,
+              "model_prob_raw": 0.5458827988967249,
+              "market_prob": 0.33276464924578975,
+              "model_prob_shrunk": 0.5032591689665378,
+              "edge_raw": 0.4520482450652883,
+              "edge_shrunk": 0.33866938945099045,
+              "shrinkage_pct": 0.7999999999999997
+            },
+            {
+              "match": "Austria vs Jordan",
+              "bet_type": "rspf_home",
+              "goal": -1,
+              "odds": 1.8,
+              "model_prob_raw": 0.7255873851574134,
+              "market_prob": 0.4919588292055324,
+              "model_prob_shrunk": 0.6788616739670372,
+              "edge_raw": 0.3060572932833441,
+              "edge_shrunk": 0.221951013140667,
+              "shrinkage_pct": 0.8000000000000002
+            },
+            {
+              "match": "Uzbekistan vs Colombia",
+              "bet_type": "rspf_away",
+              "goal": 1,
+              "odds": 1.93,
+              "model_prob_raw": 0.614862947567915,
+              "market_prob": 0.4587921482798714,
+              "model_prob_shrunk": 0.5836487877103064,
+              "edge_raw": 0.18668548880607605,
+              "edge_shrunk": 0.12644216028089117,
+              "shrinkage_pct": 0.8000000000000004
+            }
+          ]
+        }
+      },
+      "decision_snapshot": {
+        "scored_at": "2026-06-16T17:41:45",
+        "score": 0.6960442973420485,
+        "grade": "B",
+        "action": "bet",
+        "market_regime": "suspect",
+        "stake_multiplier": 0.46799999999999997,
+        "reject_reason": "",
+        "notes": [
+          "suspect regime",
+          "wide model-market gap 13.5%",
+          "parlay compounding variance",
+          "parlay variance is high; avoid adding exposure until CLV/sample validates model"
+        ],
+        "calibrated_prob": 0.15107196832743802,
+        "calibration_reliability": 0.47000000000000003,
+        "odds_used": 9.24084,
+        "market_prob_used": 0.10821527047324701,
+        "edge_live_calibrated": 0.3960318877989224
+      },
+      "source_snapshot_hash": "",
+      "strategy_version": "v5",
+      "manual_settlement_required": false
     }
   ]
 }

@@ -18,8 +18,8 @@ Dependencies (optional but recommended):
 import sys
 import os
 import time
+from datetime import datetime
 from typing import List, Dict, Optional, Callable, Any
-from dataclasses import dataclass
 
 # Try to import Rich; fall back gracefully
 try:
@@ -30,14 +30,8 @@ try:
         Progress, SpinnerColumn, TextColumn, BarColumn,
         TimeElapsedColumn, TimeRemainingColumn, TaskProgressColumn,
     )
-    from rich.layout import Layout
     from rich.live import Live
-    from rich.text import Text
-    from rich.style import Style
-    from rich.box import Box, ROUNDED, HEAVY, SIMPLE
-    from rich.columns import Columns
-    from rich.markdown import Markdown as RichMarkdown
-    from rich import print as rprint
+    from rich.box import ROUNDED, SIMPLE
     HAS_RICH = True
 except ImportError:
     HAS_RICH = False
@@ -233,10 +227,6 @@ class TerminalUI:
     def bankroll_dashboard(self, stats):
         """Display a bankroll status dashboard."""
         if self.use_rich:
-            mode = getattr(stats, 'drawdown_mode', 'normal') if hasattr(stats, 'current_drawdown') else 'normal'
-            if hasattr(stats, 'current_drawdown'):
-                mode = 'emergency' if stats.current_drawdown >= 0.25 else 'cautious' if stats.current_drawdown >= 0.15 else 'normal'
-
             panel_items = [
                 f"[bold]💰 Capital:[/bold] [green]¥{stats.current_capital:,.0f}[/green]",
                 f"[bold]📈 Growth:[/bold] {'[green]' if stats.growth >= 0 else '[red]'}{stats.growth:+.1%}[/]",
@@ -456,6 +446,27 @@ class TerminalUI:
 
 def export_html_report(data: Dict, output_path: str):
     """Export analysis results as an HTML report."""
+    picks = data.get('picks', [])
+    pending = data.get('pending_bets', [])
+    bankroll_stats = data.get('bankroll_stats', {})
+    generated_at = data.get('generated_at') or datetime.now().isoformat(timespec='seconds')
+
+    def _pick_rows(items):
+        rows = []
+        for pick in items:
+            match = getattr(pick, 'match', pick.get('match', '?'))
+            bet_type = getattr(pick, 'bet_type', pick.get('bet_type', '?'))
+            market = getattr(pick, 'market', pick.get('market', '1X2'))
+            odds = getattr(pick, 'odds', pick.get('odds', 0))
+            edge = getattr(pick, 'edge', pick.get('edge', 0))
+            confidence = getattr(pick, 'confidence', pick.get('confidence', 'low'))
+            stake = getattr(pick, 'recommended_stake', pick.get('recommended_stake', 0))
+            rows.append(
+                f"<tr><td>{match}</td><td>{bet_type}</td><td>{market}</td>"
+                f"<td>{odds:.2f}</td><td>{edge:+.1%}</td><td>{confidence}</td><td>¥{stake:.0f}</td></tr>"
+            )
+        return "\n".join(rows) or "<tr><td colspan='7'>No picks</td></tr>"
+
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -480,10 +491,37 @@ def export_html_report(data: Dict, output_path: str):
     </style>
 </head>
 <body>
-    <h1>🏆 World Cup 2026 — Betting Analysis Report</h1>
-    <p>Generated: {data.get('date', 'N/A')}</p>
-    <p>Bankroll: ¥{data.get('bankroll', 0):,.0f}</p>
-    <!-- Dynamic content would go here -->
+    <h1>World Cup 2026 Betting Analysis Report</h1>
+    <p>Generated At: {generated_at}</p>
+    <p>Analysis Date: {data.get('date', 'N/A')}</p>
+    <div class="kpi"><div class="value">¥{data.get('bankroll', 0):,.0f}</div><div class="label">Bankroll</div></div>
+    <div class="kpi"><div class="value">¥{data.get('total_stake', 0):,.0f}</div><div class="label">Planned Stake</div></div>
+    <div class="kpi"><div class="value">¥{bankroll_stats.get('pending_stake', 0):,.0f}</div><div class="label">Pending Exposure</div></div>
+    <div class="kpi"><div class="value">{bankroll_stats.get('pending', len(pending))}</div><div class="label">Pending Bets</div></div>
+
+    <h2>Value Picks</h2>
+    <table>
+      <thead><tr><th>Match</th><th>Selection</th><th>Market</th><th>Odds</th><th>Edge</th><th>Confidence</th><th>Stake</th></tr></thead>
+      <tbody>{_pick_rows(picks)}</tbody>
+    </table>
+
+    <h2>Pending Bets</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Match</th><th>Type</th><th>Odds</th><th>Stake</th><th>Status</th></tr></thead>
+      <tbody>
+        {"".join(
+            f"<tr><td>{bet.date}</td><td>{bet.match}</td><td>{bet.bet_type}</td><td>{bet.odds:.2f}</td><td>¥{bet.stake:.0f}</td><td>{bet.result or 'pending'}</td></tr>"
+            for bet in pending
+        ) or "<tr><td colspan='6'>No pending bets</td></tr>"}
+      </tbody>
+    </table>
+
+    <h2>Metadata</h2>
+    <ul>
+      <li>Source: {data.get('source', 'daily_picks')}</li>
+      <li>Risk Profile: {data.get('risk_profile', 'unknown')}</li>
+      <li>Strategy Version: {data.get('strategy_version', 'v5')}</li>
+    </ul>
 </body>
 </html>"""
 
@@ -495,10 +533,16 @@ def export_html_report(data: Dict, output_path: str):
 
 def export_markdown_report(data: Dict, output_path: str):
     """Export analysis as a Markdown report."""
+    pending = data.get('pending_bets', [])
+    bankroll_stats = data.get('bankroll_stats', {})
     lines = [
-        "# 🏆 World Cup 2026 Betting Report",
+        "# World Cup 2026 Betting Report",
         f"**Date:** {data.get('date', 'N/A')}",
+        f"**Generated At:** {data.get('generated_at') or datetime.now().isoformat(timespec='seconds')}",
         f"**Bankroll:** ¥{data.get('bankroll', 0):,.0f}",
+        f"**Planned Stake:** ¥{data.get('total_stake', 0):,.0f}",
+        f"**Pending Exposure:** ¥{bankroll_stats.get('pending_stake', 0):,.0f}",
+        f"**Risk Profile:** {data.get('risk_profile', 'unknown')}",
         "",
         "## Value Bets",
         "",
@@ -518,6 +562,28 @@ def export_markdown_report(data: Dict, output_path: str):
             f"- **Stake:** ¥{stake:.0f}",
             "",
         ]
+
+    lines += [
+        "## Pending Bets",
+        "",
+        "| Date | Match | Type | Odds | Stake | Status |",
+        "|---|---|---:|---:|---:|---|",
+    ]
+    if pending:
+        for bet in pending:
+            lines.append(
+                f"| {bet.date} | {bet.match} | {bet.bet_type} | {bet.odds:.2f} | ¥{bet.stake:.0f} | {bet.result or 'pending'} |"
+            )
+    else:
+        lines.append("| - | No pending bets | - | - | - | - |")
+
+    lines += [
+        "",
+        "## Metadata",
+        "",
+        f"- Source: {data.get('source', 'daily_picks')}",
+        f"- Strategy Version: {data.get('strategy_version', 'v5')}",
+    ]
 
     os.makedirs(os.path.dirname(output_path) or '.', exist_ok=True)
     with open(output_path, 'w', encoding='utf-8') as f:

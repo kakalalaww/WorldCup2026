@@ -20,18 +20,17 @@ accounts for:
 """
 
 import json
-import math
 import os
 import sys
 import time
-from dataclasses import dataclass, field
-from typing import Dict, List, Tuple, Optional, Set
-from collections import defaultdict, Counter
+from dataclasses import dataclass
+from typing import Dict, List, Tuple
+from collections import defaultdict
 
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-from predictor import PoissonPredictor, MatchPrediction
+from predictor import PoissonPredictor
 
 
 # ---------------------------------------------------------------------------
@@ -217,7 +216,6 @@ class WorldCupStructure:
 
         # Build 32-team bracket
         # Round of 32 pairings: winners vs thirds/runners, cross-group
-        bracket = []
         teams_placed = []
 
         # Place winners
@@ -633,7 +631,7 @@ def main():
 
     n_sims = args.quick if args.quick > 0 else args.simulations
 
-    print(f"\n🌍 World Cup 2026 Monte Carlo Simulator")
+    print("\n🌍 World Cup 2026 Monte Carlo Simulator")
     print(f"   Running {n_sims:,} simulations...\n")
 
     predictor = PoissonPredictor()

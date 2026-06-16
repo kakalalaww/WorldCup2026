@@ -14,7 +14,7 @@ system is known to be fragile:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import List, Optional
 
 
 @dataclass
@@ -30,31 +30,27 @@ class CalibrationAdjustment:
 
 
 class ProbabilityCalibrator:
-    """Lightweight market-aware probability calibration."""
+    """Lightweight market-aware probability calibration (v5: simplified).
+
+    v5 changes:
+      - Removed gap_penalty — gap is handled exclusively by DecisionEngine.regime.
+      - Removed odds_band reliability adjustments — those are handled by
+        _risk_multiplier (stake sizing) and _risk_adjusted_confidence (tier capping).
+      - Calibration now does ONE thing: reliability-weighted blend of model and market.
+      - Structural penalties (non-single, parlay variance, RSPF complexity) remain
+        because they reflect genuine differences in market efficiency, not edge noise.
+    """
 
     BASE_RELIABILITY = {
-        '1X2': 0.85,       # further raised (empirical: raw model Brier 0.165 is very good)
-        'RSPF': 0.78,      # raised
-        'over_under': 0.80, # raised
-        'btts': 0.78,      # raised
-        'parlay': 0.60,    # raised
-    }
-
-    ODDS_RELIABILITY_ADJ = {
-        'lt2': +0.04,      # minimal adjustments — raw model is well-calibrated
-        '2_3': +0.01,
-        '3_4': -0.01,
-        '4_6': -0.02,
-        '6_10': -0.04,
-        '10p': -0.06,
+        '1X2': 0.82,          # v5: lowered — model has 8 data points, not 200
+        'RSPF': 0.74,
+        'over_under': 0.76,
+        'btts': 0.74,
+        'parlay': 0.55,
     }
 
     MIN_RELIABILITY = 0.25
     MAX_RELIABILITY = 0.92
-    LARGE_GAP_THRESHOLD = 0.12
-    EXTREME_GAP_THRESHOLD = 0.18
-    GAP_MAX_PENALTY = 0.04          # Reduced from 0.08 — gap also affects regime + score
-    GAP_PENALTY_FACTOR = 0.15       # Reduced from 0.30 — milder discount per % gap
 
     def odds_band(self, odds: float) -> str:
         if odds < 2.0:
@@ -84,37 +80,36 @@ class ProbabilityCalibrator:
         edge_significant: bool = True,
         is_single_available: Optional[bool] = None,
     ) -> CalibrationAdjustment:
+        """v5: Reliability-weighted blend of model and market probability.
+
+        Only structural market-efficiency penalties apply here.
+        Edge/noise concerns (gap, odds bands, weak CI) are handled by:
+          - DecisionEngine.classify_market_regime (gap → regime)
+          - _risk_multiplier (odds → stake haircut)
+          - _risk_adjusted_confidence (CI → confidence cap)
+        """
         market_key = market if market in self.BASE_RELIABILITY else '1X2'
         band = self.odds_band(odds)
         reliability = self.BASE_RELIABILITY.get(market_key, 0.68)
-        reliability += self.ODDS_RELIABILITY_ADJ.get(band, 0.0)
 
         notes: List[str] = []
-        prob_gap = abs(model_prob - market_prob)
 
-        if odds >= 4.0:
-            notes.append("longshot calibration haircut")
-        if prob_gap >= self.LARGE_GAP_THRESHOLD:
-            reliability -= min(self.GAP_MAX_PENALTY, prob_gap * self.GAP_PENALTY_FACTOR)
-            notes.append(f"model-market gap penalty ({prob_gap:.1%})")
-        if prob_gap >= self.EXTREME_GAP_THRESHOLD:
-            reliability -= 0.04
-            notes.append("extreme divergence extra penalty")
-        if not edge_significant:
-            reliability -= 0.03
-            notes.append("weak edge confidence interval penalty")
+        # Structural penalties only — market efficiency, not edge noise
         if is_single_available is False:
             reliability -= 0.05
             notes.append("non-single market penalty")
         if market_key == 'RSPF':
             reliability -= 0.03
-            notes.append("handicap market complexity penalty")
+            notes.append("handicap market complexity")
         if market_key == 'parlay':
             reliability -= 0.08
-            notes.append("parlay compounding variance penalty")
+            notes.append("parlay compounding variance")
         if bet_type in ('draw', 'rspf_draw'):
             reliability -= 0.02
-            notes.append("draw calibration penalty")
+            notes.append("draw calibration discount")
+        if not edge_significant:
+            reliability -= 0.02
+            notes.append("weak CI discount")
 
         reliability = max(self.MIN_RELIABILITY, min(self.MAX_RELIABILITY, reliability))
         model_weight = reliability

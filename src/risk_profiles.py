@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import os
 from dataclasses import dataclass, field
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 
 DEFAULT_PROFILE_NAME = "aggressive"
@@ -49,7 +49,7 @@ CONSERVATIVE = RiskProfile(
         "KELLY_BASE": 0.15,
         "KELLY_MAX": 0.40,
         "KELLY_EDGE_SCALE": 0.08,
-        "UNCERTAINTY_N_EFF": 128,
+        "UNCERTAINTY_N_EFF": 48,  # v5: conservative base — grows with settled bets
         "UNCERTAINTY_MIN_DISCOUNT": 0.25,
         "MAX_BET_PCT_HIGH": 0.06,
         "MAX_BET_PCT_MEDIUM": 0.04,
@@ -105,7 +105,7 @@ BALANCED = RiskProfile(
         "KELLY_BASE": 0.20,
         "KELLY_MAX": 0.48,
         "KELLY_EDGE_SCALE": 0.07,
-        "UNCERTAINTY_N_EFF": 112,
+        "UNCERTAINTY_N_EFF": 40,  # v5: balanced base
         "UNCERTAINTY_MIN_DISCOUNT": 0.30,
         "MAX_BET_PCT_HIGH": 0.07,
         "MAX_BET_PCT_MEDIUM": 0.045,
@@ -155,16 +155,16 @@ BALANCED = RiskProfile(
 
 AGGRESSIVE = RiskProfile(
     name="aggressive",
-    label="Aggressive / value-growth (v4.2 ¥10K-targeted)",
+    label="Aggressive / value-growth (v5 unified risk budget)",
     description=(
-        "v4.2: 合并冗余折扣层, 提升Kelly基数, 扩大敞口上限。"
+        "v5: 统一风险预算, 移除冗余折扣层, N_eff实证基础32, DC ρ=-0.05, "
         "目标: 80场内从¥5742→¥10,000。仍保留回撤自动降级和连败保护。"
     ),
     bankroll={
         "KELLY_BASE": 0.35,              # 0.25→0.35: 更强的Edge→Kelly转换
         "KELLY_MAX": 0.65,               # 0.55→0.65: 强信号上限提升
         "KELLY_EDGE_SCALE": 0.05,        # 保持: Edge→Kelly映射陡峭度
-        "UNCERTAINTY_N_EFF": 96,
+        "UNCERTAINTY_N_EFF": 32,  # v5: aggressive base — lowest prior, fastest learning
         "UNCERTAINTY_MIN_DISCOUNT": 0.40, # 0.35→0.40: 提高不确定性折扣下限
         "MAX_BET_PCT_HIGH": 0.14,        # 0.10→0.14: ¥804@¥5742
         "MAX_BET_PCT_MEDIUM": 0.08,      # 0.06→0.08: ¥459@¥5742

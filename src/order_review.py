@@ -302,6 +302,11 @@ def _review_parlay_2x1(bet: Bet, predictor: PoissonPredictor,
         away = leg.get("away")
         bet_type = leg.get("bet_type")
         stored_goal = leg.get("goal")
+        # v5: support legs stored with 'match' field (e.g. "Austria vs Jordan")
+        if (not home or not away) and leg.get("match"):
+            parsed_leg = _parse_match_name(str(leg["match"]))
+            if parsed_leg:
+                home, away = parsed_leg
         if not home or not away or not bet_type:
             warnings.append(f"malformed parlay leg skipped: {leg}")
             continue
